@@ -1,0 +1,35 @@
+name: Sync Google reviews
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 11 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch latest Google Business Profile reviews
+        env:
+          GBP_CLIENT_ID: ${{ secrets.GBP_CLIENT_ID }}
+          GBP_CLIENT_SECRET: ${{ secrets.GBP_CLIENT_SECRET }}
+          GBP_REFRESH_TOKEN: ${{ secrets.GBP_REFRESH_TOKEN }}
+          GBP_ACCOUNT_ID: ${{ secrets.GBP_ACCOUNT_ID }}
+          GBP_LOCATION_ID: ${{ secrets.GBP_LOCATION_ID }}
+        run: node scripts/sync-google-reviews.mjs
+      - name: Render reviews and structured data
+        run: node scripts/build-content.mjs
+      - name: Commit updated reviews
+        run: |
+          git config user.name "Google Reviews Bot"
+          git config user.email "reviews-bot@users.noreply.github.com"
+          git add dist/data/reviews.json dist/index.html
+          git diff --cached --quiet || git commit -m "Update Google reviews"
+          git push

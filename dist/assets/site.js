@@ -62,8 +62,6 @@ modal?.addEventListener('close',()=>{document.body.style.overflow=''});
 modal?.querySelector('.modal-copy .button')?.addEventListener('click',()=>modal.close());
 
 const next=document.querySelector('.review-next'),prev=document.querySelector('.review-prev');
-next?.addEventListener('click',()=>document.querySelector('.review-slide')?.animate([{opacity:.35,transform:'translateX(12px)'},{opacity:1,transform:'none'}],{duration:350}));
-prev?.addEventListener('click',()=>document.querySelector('.review-slide')?.animate([{opacity:.35,transform:'translateX(-12px)'},{opacity:1,transform:'none'}],{duration:350}));
 
 // Keep the loader brief and remove it entirely after the first reveal.
 window.addEventListener('load',()=>setTimeout(()=>{
@@ -124,11 +122,21 @@ diplomaModal?.querySelector('.diploma-close')?.addEventListener('click',()=>dipl
 diplomaModal?.addEventListener('click',e=>{if(e.target===diplomaModal)diplomaModal.close()});
 diplomaModal?.addEventListener('close',()=>{document.body.style.overflow=''});
 
-// Reviews move automatically; controls restart the same polished transition.
-const reviewSlide=document.querySelector('.review-slide');
-function rotateReview(){if(!reviewSlide)return;reviewSlide.classList.remove('is-rotating');void reviewSlide.offsetWidth;reviewSlide.classList.add('is-rotating')}
-setInterval(rotateReview,5600);
-next?.addEventListener('click',rotateReview);prev?.addEventListener('click',rotateReview);
+// Reviews rotate automatically and remain keyboard-accessible.
+const reviewSlides=[...document.querySelectorAll('.review-slide')];
+let reviewIndex=0;
+function showReview(index,direction=1){
+  if(!reviewSlides.length)return;
+  const current=reviewSlides[reviewIndex];
+  reviewIndex=(index+reviewSlides.length)%reviewSlides.length;
+  const incoming=reviewSlides[reviewIndex];
+  current?.classList.remove('active','is-rotating');
+  incoming.classList.add('active');
+  incoming.animate([{opacity:0,transform:`translateX(${direction*44}px)`},{opacity:1,transform:'translateX(0)'}],{duration:520,easing:'ease',fill:'both'});
+}
+let reviewTimer=reviewSlides.length>1?setInterval(()=>showReview(reviewIndex+1,1),5600):null;
+function manualReview(step){if(reviewTimer)clearInterval(reviewTimer);showReview(reviewIndex+step,step);if(reviewSlides.length>1)reviewTimer=setInterval(()=>showReview(reviewIndex+1,1),5600)}
+next?.addEventListener('click',()=>manualReview(1));prev?.addEventListener('click',()=>manualReview(-1));
 
 // Official contact destinations supplied by the client.
 document.querySelectorAll('.whatsapp-float').forEach(link=>link.href='https://wa.me/573171398481?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20valoraci%C3%B3n%20con%20el%20Dr.%20Daniel%20Medina');

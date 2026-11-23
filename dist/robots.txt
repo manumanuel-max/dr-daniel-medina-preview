@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dr-daniel-medina-preview.xredfox.chatgpt.site/sitemap.xml
