@@ -64,3 +64,71 @@ modal?.querySelector('.modal-copy .button')?.addEventListener('click',()=>modal.
 const next=document.querySelector('.review-next'),prev=document.querySelector('.review-prev');
 next?.addEventListener('click',()=>document.querySelector('.review-slide')?.animate([{opacity:.35,transform:'translateX(12px)'},{opacity:1,transform:'none'}],{duration:350}));
 prev?.addEventListener('click',()=>document.querySelector('.review-slide')?.animate([{opacity:.35,transform:'translateX(-12px)'},{opacity:1,transform:'none'}],{duration:350}));
+
+// Keep the loader brief and remove it entirely after the first reveal.
+window.addEventListener('load',()=>setTimeout(()=>{
+  const loader=document.querySelector('.site-loader');
+  loader?.classList.add('loaded');
+  setTimeout(()=>loader?.remove(),650);
+},520));
+
+// Portfolio-inspired localized glow, kept subtle for the medical brand.
+document.querySelectorAll('.procedure-card,.category-panel,.trust-item').forEach(card=>{
+  card.classList.add('glow-card');
+  card.addEventListener('pointermove',event=>{
+    const rect=card.getBoundingClientRect();
+    card.style.setProperty('--mx',`${event.clientX-rect.left}px`);
+    card.style.setProperty('--my',`${event.clientY-rect.top}px`);
+  });
+});
+
+// All secondary procedures behave like the featured cards.
+const genericText={
+  es:{kicker:'Procedimiento personalizado',intro:'Cada caso comienza con una valoración médica individual.',what:'La indicación, la técnica y el alcance del procedimiento se definen según tu anatomía, antecedentes y objetivos.',plan:'Durante la consulta se revisan alternativas, beneficios, limitaciones, riesgos y tiempos estimados de recuperación.',gallery:'La galería está preparada para incorporar casos autorizados de antes y después.'},
+  en:{kicker:'Personalized procedure',intro:'Every case begins with an individual medical assessment.',what:'The indication, technique and scope are defined according to your anatomy, medical history and goals.',plan:'During consultation, alternatives, benefits, limitations, risks and estimated recovery times are reviewed.',gallery:'The gallery is ready to include authorized before-and-after cases.'}
+};
+document.querySelectorAll('.procedure-links li').forEach((item,index)=>{
+  const slug=`secondary-${index}`;
+  const category=item.closest('.category-panel')?.querySelector('h2')?.textContent||'';
+  const title=item.textContent.trim();
+  procedures[slug]={
+    kicker:{es:category,en:category},title:{es:title,en:title},
+    intro:{es:genericText.es.intro,en:genericText.en.intro},
+    sections:[
+      {title:{es:'¿En qué consiste?',en:'What does it involve?'},body:{es:genericText.es.what,en:genericText.en.what}},
+      {title:{es:'Planeación y seguridad',en:'Planning and safety'},body:{es:genericText.es.plan,en:genericText.en.plan}},
+      {title:{es:'Resultados reales',en:'Real results'},body:{es:genericText.es.gallery,en:genericText.en.gallery}}
+    ]
+  };
+  item.dataset.procedure=slug; item.tabIndex=0; item.setAttribute('role','button');
+  item.setAttribute('aria-label',`${title}: abrir información`);
+  item.addEventListener('click',()=>openProcedure(slug));
+  item.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProcedure(slug)}});
+});
+
+// Diploma and career gallery.
+const diplomaModal=document.querySelector('#diploma-modal');
+const diplomaImages=['diploma-1.jpg','diploma-2.jpg','diploma-3.jpg','diploma-4.jpg','diploma-5.jpg'];
+let diplomaIndex=0;
+function showDiploma(index){
+  if(!diplomaModal)return;
+  diplomaIndex=(index+diplomaImages.length)%diplomaImages.length;
+  diplomaModal.querySelector('.diploma-stage img').src=`assets/${diplomaImages[diplomaIndex]}`;
+  diplomaModal.querySelector('#diploma-counter').textContent=`${diplomaIndex+1} / ${diplomaImages.length}`;
+}
+function openDiplomas(index=0){if(!diplomaModal)return;showDiploma(index);diplomaModal.showModal();document.body.style.overflow='hidden'}
+document.querySelectorAll('[data-gallery-index]').forEach(trigger=>trigger.addEventListener('click',()=>openDiplomas(Number(trigger.dataset.galleryIndex)||0)));
+diplomaModal?.querySelector('.diploma-prev')?.addEventListener('click',()=>showDiploma(diplomaIndex-1));
+diplomaModal?.querySelector('.diploma-next')?.addEventListener('click',()=>showDiploma(diplomaIndex+1));
+diplomaModal?.querySelector('.diploma-close')?.addEventListener('click',()=>diplomaModal.close());
+diplomaModal?.addEventListener('click',e=>{if(e.target===diplomaModal)diplomaModal.close()});
+diplomaModal?.addEventListener('close',()=>{document.body.style.overflow=''});
+
+// Reviews move automatically; controls restart the same polished transition.
+const reviewSlide=document.querySelector('.review-slide');
+function rotateReview(){if(!reviewSlide)return;reviewSlide.classList.remove('is-rotating');void reviewSlide.offsetWidth;reviewSlide.classList.add('is-rotating')}
+setInterval(rotateReview,5600);
+next?.addEventListener('click',rotateReview);prev?.addEventListener('click',rotateReview);
+
+// Official contact destinations supplied by the client.
+document.querySelectorAll('.whatsapp-float').forEach(link=>link.href='https://wa.me/573171398481?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20valoraci%C3%B3n%20con%20el%20Dr.%20Daniel%20Medina');

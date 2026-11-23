@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/otros-procedimientos", "destination": "/otros-procedimientos.html" }
+  ]
+}
