@@ -21,9 +21,9 @@ const procedures={
     title:{es:'Liposucción de alta definición',en:'High-definition liposuction'},
     intro:{es:'No se trata solo de reducir volumen, sino de trabajar la forma.',en:'It is not only about reducing volume, but about shaping form.'},
     sections:[
-      {title:{es:'¿En qué consiste?',en:'What does it involve?'},body:{es:'Es una modalidad de liposucción orientada a mejorar el contorno mediante la extracción selectiva de grasa subcutánea, prestando especial atención a las transiciones y relieves naturales del cuerpo.',en:'A liposuction approach designed to improve contour through selective removal of subcutaneous fat, with special attention to natural transitions and body relief.'}},
-      {title:{es:'Zonas que puede tratar',en:'Areas that may be treated'},body:{es:'Abdomen, cintura, espalda, flancos, brazos y muslos, según la anatomía, la distribución de grasa y la calidad de la piel.',en:'Abdomen, waist, back, flanks, arms and thighs, depending on anatomy, fat distribution and skin quality.'}},
-      {title:{es:'Recuperación y resultados',en:'Recovery and results'},body:{es:'La inflamación disminuye progresivamente y los tejidos se adaptan con el tiempo. La cantidad de grasa que puede retirarse siempre tiene límites médicos.',en:'Swelling decreases progressively and tissues adapt over time. The amount of fat that may be removed always has medical limits.'}}
+      {title:{es:'¿Qué es la liposucción de alta definición?',en:'What is high-definition liposuction?'},body:{es:'Es una modalidad de liposucción orientada a mejorar el contorno corporal mediante la extracción selectiva de grasa subcutánea. A diferencia de una liposucción enfocada principalmente en reducir depósitos grasos, la alta definición presta especial atención a las transiciones y relieves naturales del cuerpo.',en:'It is a form of liposuction aimed at improving body contour through the selective removal of subcutaneous fat. Unlike liposuction focused mainly on reducing fat deposits, high definition pays special attention to the body’s natural transitions and contours.'}},
+      {title:{es:'Zonas que puede tratar',en:'Areas that may be treated'},body:{es:'Abdomen, cintura, espalda, flancos, brazos, muslos y otras zonas que resulten apropiadas después de una valoración.',en:'Abdomen, waist, back, flanks, arms, thighs and other areas considered appropriate after an assessment.'}},
+      {title:{es:'Recuperación y resultados',en:'Recovery and results'},body:{es:'Es habitual presentar inflamación, hematomas y sensibilidad durante la recuperación. El resultado se aprecia progresivamente a medida que disminuye la inflamación y los tejidos se adaptan.',en:'Swelling, bruising and sensitivity are common during recovery. Results become progressively visible as swelling decreases and tissues adapt.'}}
     ]
   },
   ribs:{
@@ -31,17 +31,17 @@ const procedures={
     intro:{es:'La armonía de la cintura comienza con una evaluación de su estructura.',en:'Waist harmony begins with an evaluation of its structure.'},
     sections:[
       {title:{es:'¿En qué consiste?',en:'What does it involve?'},body:{es:'Es una intervención que puede modificar la configuración de las costillas inferiores para buscar un cambio en el contorno de la cintura.',en:'An intervention that may modify the configuration of the lower ribs to seek a change in waist contour.'}},
-      {title:{es:'Un enfoque estructural',en:'A structural approach'},body:{es:'Actúa sobre componentes óseos del contorno. No reemplaza la liposucción ni trata depósitos de grasa; la técnica depende de una evaluación anatómica individual.',en:'It acts on structural components of the contour. It does not replace liposuction or treat fat deposits; technique depends on an individual anatomical assessment.'}},
-      {title:{es:'Seguridad',en:'Safety'},body:{es:'Requiere especial cautela. La evidencia a largo plazo es limitada y deben explicarse durante la consulta sus posibles riesgos, beneficios y alternativas.',en:'It requires special caution. Long-term evidence is limited, and potential risks, benefits and alternatives must be explained during consultation.'}}
+      {title:{es:'La diferencia',en:'The difference'},body:{es:'Actúa sobre componentes estructurales del contorno. No reemplaza la liposucción ni trata depósitos de grasa. La técnica depende de una evaluación anatómica individual.',en:'It acts on structural components of the contour. It does not replace liposuction or treat fat deposits. The technique depends on an individual anatomical assessment.'}},
+      {title:{es:'Seguridad',en:'Safety'},body:{es:'Es un procedimiento que requiere especial cautela. La evidencia científica de seguridad y eficacia a largo plazo sigue siendo limitada.',en:'This procedure requires special caution. Scientific evidence regarding long-term safety and effectiveness remains limited.'}}
     ]
   },
   mom:{
     kicker:{es:'Athletic Mom',en:'Athletic Mom'},title:{es:'Mommy makeover',en:'Mommy makeover'},
-    intro:{es:'Una planeación integral para abordar los cambios corporales posteriores al embarazo.',en:'A comprehensive plan addressing body changes after pregnancy.'},
+    intro:{es:'Cada cuerpo tiene una historia y cada paciente merece un enfoque único.',en:'Every body has a story and every patient deserves a unique approach.'},
     sections:[
-      {title:{es:'Un plan combinado',en:'A combined plan'},body:{es:'Puede integrar alternativas para el abdomen, el contorno y las mamas. No es una técnica única: la combinación se define según la anatomía, las prioridades y el estado de salud.',en:'It may integrate options for the abdomen, contour and breasts. It is not a single technique: the combination is defined according to anatomy, priorities and health.'}},
-      {title:{es:'Objetivo',en:'Goal'},body:{es:'Tratar de manera coordinada cambios como exceso de piel, alteraciones de la pared abdominal, depósitos de grasa o cambios mamarios.',en:'To address changes such as excess skin, abdominal wall alterations, fat deposits or breast changes in a coordinated way.'}},
-      {title:{es:'Valoración individual',en:'Individual assessment'},body:{es:'La posibilidad de combinar procedimientos depende de los tiempos quirúrgicos seguros, los antecedentes médicos y las condiciones particulares de cada paciente.',en:'Combining procedures depends on safe operating times, medical history and each patient’s individual circumstances.'}}
+      {title:{es:'Valoración personalizada',en:'Personalized assessment'},body:{es:'Un espacio para conocer las expectativas, necesidades, antecedentes y objetivos de cada paciente.',en:'A space to understand each patient’s expectations, needs, medical history and goals.'}},
+      {title:{es:'Planeación del procedimiento',en:'Procedure planning'},body:{es:'Evaluación de las alternativas disponibles y elaboración de un plan individualizado, teniendo en cuenta las características de cada paciente y el criterio médico.',en:'Assessment of available alternatives and creation of an individualized plan, considering each patient’s characteristics and medical judgment.'}},
+      {title:{es:'Seguridad',en:'Safety'},body:{es:'En algunos casos es posible combinar procedimientos. Sin embargo, esto depende de la evaluación médica, tu estado de salud y las condiciones de seguridad necesarias.',en:'In some cases, procedures may be combined. However, this depends on the medical assessment, your health and the necessary safety conditions.'}}
     ]
   }
 };
@@ -82,7 +82,7 @@ document.querySelectorAll('.procedure-card,.category-panel,.trust-item').forEach
 
 // All secondary procedures behave like the featured cards.
 const genericText={
-  es:{kicker:'Procedimiento personalizado',intro:'Cada caso comienza con una valoración médica individual.',what:'La indicación, la técnica y el alcance del procedimiento se definen según tu anatomía, antecedentes y objetivos.',plan:'Durante la consulta se revisan alternativas, beneficios, limitaciones, riesgos y tiempos estimados de recuperación.',gallery:'La galería está preparada para incorporar casos autorizados de antes y después.'},
+  es:{kicker:'Valoración personalizada',intro:'Cada paciente tiene características y objetivos diferentes.',what:'Durante la valoración, el Dr. Daniel Medina evaluará tu caso, escuchará tus expectativas y determinará qué alternativas pueden ser apropiadas para ti.',plan:'Es importante conocer el procedimiento, sus beneficios, riesgos, limitaciones, tiempos de recuperación y cuidados necesarios.',gallery:'Únicamente se utilizarán imágenes autorizadas para su publicación, respetando la privacidad de los pacientes.'},
   en:{kicker:'Personalized procedure',intro:'Every case begins with an individual medical assessment.',what:'The indication, technique and scope are defined according to your anatomy, medical history and goals.',plan:'During consultation, alternatives, benefits, limitations, risks and estimated recovery times are reviewed.',gallery:'The gallery is ready to include authorized before-and-after cases.'}
 };
 document.querySelectorAll('.procedure-links li').forEach((item,index)=>{
