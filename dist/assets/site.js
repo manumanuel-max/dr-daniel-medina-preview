@@ -1,3 +1,4 @@
+const fontStyle=document.createElement('style');fontStyle.textContent=`@font-face{font-family:Aguila;src:url('assets/aguila-regular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}h1,h2,h3,.trust strong,.procedure-card>span,.review-placeholder>span,.review-placeholder p,.accordion summary{font-family:Aguila,Georgia,'Times New Roman',serif}`;document.head.appendChild(fontStyle);
 const button=document.querySelector('.lang');let language=localStorage.getItem('dm-lang')||'es';
 function applyLanguage(){document.documentElement.lang=language;document.querySelectorAll('[data-es]').forEach(el=>{el.textContent=el.dataset[language]});if(button){button.querySelectorAll('span').forEach((el,i)=>el.classList.toggle('active',(language==='es'&&i===0)||(language==='en'&&i===1)))}}
 button?.addEventListener('click',()=>{language=language==='es'?'en':'es';localStorage.setItem('dm-lang',language);applyLanguage()});applyLanguage();
