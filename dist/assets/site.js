@@ -106,13 +106,35 @@ document.querySelectorAll('.procedure-links li').forEach((item,index)=>{
 
 // Diploma and career gallery.
 const diplomaModal=document.querySelector('#diploma-modal');
-const diplomaImages=['diploma-1.jpg','diploma-2.jpg','diploma-3.jpg','diploma-4.jpg','diploma-5.jpg'];
+const diplomaImages=['diploma-1.webp','diploma-2.webp','diploma-3.webp','diploma-4.webp','diploma-5.webp'];
 let diplomaIndex=0;
-function showDiploma(index){
+let diplomaSwapToken=0;
+const preloadDiplomas=()=>diplomaImages.forEach(file=>{
+  const image=new Image();
+  image.src=`assets/${file}`;
+  image.decode?.().catch(()=>{});
+});
+if('requestIdleCallback' in window)requestIdleCallback(preloadDiplomas,{timeout:1200});
+else setTimeout(preloadDiplomas,700);
+
+async function showDiploma(index){
   if(!diplomaModal)return;
-  diplomaIndex=(index+diplomaImages.length)%diplomaImages.length;
-  diplomaModal.querySelector('.diploma-stage img').src=`assets/${diplomaImages[diplomaIndex]}`;
+  const nextIndex=(index+diplomaImages.length)%diplomaImages.length;
+  const display=diplomaModal.querySelector('.diploma-stage img');
+  const nextSrc=`assets/${diplomaImages[nextIndex]}`;
+  const token=++diplomaSwapToken;
+  const incoming=new Image();
+  incoming.src=nextSrc;
+  try{await incoming.decode()}catch{await new Promise(resolve=>{incoming.onload=resolve;incoming.onerror=resolve})}
+  if(token!==diplomaSwapToken)return;
+  display.classList.add('is-swapping');
+  await new Promise(resolve=>setTimeout(resolve,110));
+  if(token!==diplomaSwapToken)return;
+  diplomaIndex=nextIndex;
+  display.src=nextSrc;
+  display.alt=`Trayectoria y formación del Dr. Daniel Medina, imagen ${diplomaIndex+1}`;
   diplomaModal.querySelector('#diploma-counter').textContent=`${diplomaIndex+1} / ${diplomaImages.length}`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>display.classList.remove('is-swapping')));
 }
 function openDiplomas(index=0){if(!diplomaModal)return;showDiploma(index);diplomaModal.showModal();document.body.style.overflow='hidden'}
 document.querySelectorAll('[data-gallery-index]').forEach(trigger=>trigger.addEventListener('click',()=>openDiplomas(Number(trigger.dataset.galleryIndex)||0)));
