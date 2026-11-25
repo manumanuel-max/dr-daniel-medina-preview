@@ -19,12 +19,24 @@
 .hero{gap:2vw;padding-right:0}
 .hero-photo{overflow:visible;isolation:isolate}
 .hero-photo:before{display:none}
-.hero-photo img{
+.hero-photo .hero-background{
   border-radius:0;
   filter:none;
   object-position:47% center;
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.18) 8%,#000 34%,#000 100%);
   mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.18) 8%,#000 34%,#000 100%);
+}
+.hero-photo .hero-cutout{
+  position:absolute;
+  z-index:3;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:47% center;
+  border-radius:0;
+  filter:none;
+  pointer-events:none;
 }
 .hero-photo:after{
   content:"";
@@ -35,7 +47,7 @@
   pointer-events:none;
   background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.82) 34%,rgba(255,255,255,0) 100%);
 }
-.hero-photo figcaption{z-index:3}
+.hero-photo figcaption{z-index:4}
 .credentials{display:grid;grid-template-columns:repeat(4,minmax(135px,1fr));width:min(820px,100%)}
 .credentials button{height:112px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
 .credentials img{
@@ -59,17 +71,19 @@
 
 @media(max-width:1000px){
   .hero{padding-right:0}
-  .hero-photo img{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 24%);mask-image:linear-gradient(90deg,transparent 0%,#000 24%)}
+  .hero-photo .hero-background{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 24%);mask-image:linear-gradient(90deg,transparent 0%,#000 24%)}
+  .hero-photo .hero-cutout{object-position:47% center}
   .credentials{grid-template-columns:repeat(2,minmax(135px,1fr))}
 }
 @media(max-width:600px){
   .hero{padding-right:0}
   .hero-photo{min-height:500px}
-  .hero-photo img{
+  .hero-photo .hero-background{
     object-position:53% center;
     -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 88%,transparent 100%);
     mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 88%,transparent 100%);
   }
+  .hero-photo .hero-cutout{object-position:53% center}
   .hero-photo:after{inset:0 0 auto;width:100%;height:20%;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,0) 100%)}
   .credentials{grid-template-columns:1fr 1fr;gap:.75rem}
   .credentials button{height:96px;padding:.8rem}
