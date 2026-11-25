@@ -14,3 +14,63 @@
 .procedure-modal{overflow:hidden!important;max-width:1180px;max-height:min(90vh,860px)}.procedure-modal[open]{grid-template-columns:minmax(0,42%) minmax(0,58%);width:min(1180px,94vw)}.procedure-modal>*{min-width:0}.procedure-modal .modal-gallery{min-width:0;min-height:0;height:min(90vh,860px);overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain}.procedure-modal .modal-copy{min-width:0;max-height:min(90vh,860px);overflow-y:auto;overflow-x:hidden;padding:3.2rem clamp(1.4rem,3.2vw,3.6rem)}.procedure-modal .modal-copy h2{font-size:clamp(2.15rem,3.5vw,4.25rem);overflow-wrap:anywhere}.procedure-modal .modal-intro{font-size:1rem}.procedure-modal .modal-detail{gap:.65rem;margin:1.25rem 0}.procedure-modal .modal-detail section{padding-top:.7rem}.procedure-modal .modal-detail strong{font-size:1.05rem}.procedure-modal .modal-detail p{font-size:.9rem;line-height:1.5;margin-bottom:0}.procedure-modal .gallery-note{margin-bottom:1rem}
 @media(max-width:1000px){.hero-title{font-size:clamp(2.8rem,7.5vw,5rem)}.faq{grid-template-columns:1fr}.faq .section-heading{position:static}.diploma-stage{grid-template-columns:36px 1fr 36px}.category-panel:nth-child(even){margin-left:0}.procedure-modal[open]{grid-template-columns:minmax(0,40%) minmax(0,60%)}}
 @media(max-width:600px){.hero{padding-top:2.2rem}.hero-title{font-size:2.75rem}.hero-photo{min-height:460px}.section{padding-top:4.5rem;padding-bottom:4.5rem}.faq .section-heading h2{font-size:2.35rem}.accordion summary{font-size:1.02rem}.trust-item{border-left:0;border-top:1px solid #666}.diploma-stage{grid-template-columns:1fr}.diploma-stage button{position:absolute;top:50%}.diploma-prev{left:1rem}.diploma-next{right:1rem}.diploma-caption{padding:1rem 0 0}.before-after{min-height:320px}.procedure-modal{overflow-y:auto!important}.procedure-modal[open]{display:block;width:94vw;max-height:90vh}.procedure-modal .modal-gallery{height:230px;grid-template-columns:1.4fr .8fr;grid-template-rows:1fr;overflow-x:auto}.procedure-modal .modal-copy{max-height:none;overflow:visible;padding:2rem 1.25rem}.procedure-modal .modal-copy h2{font-size:2.35rem}}
+
+/* Portrait and institutional identity refinement */
+.hero{gap:2vw;padding-right:0}
+.hero-photo{overflow:visible;isolation:isolate}
+.hero-photo:before{display:none}
+.hero-photo img{
+  border-radius:0;
+  filter:none;
+  object-position:47% center;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.18) 8%,#000 34%,#000 100%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.18) 8%,#000 34%,#000 100%);
+}
+.hero-photo:after{
+  content:"";
+  position:absolute;
+  z-index:2;
+  inset:0 auto 0 0;
+  width:27%;
+  pointer-events:none;
+  background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.82) 34%,rgba(255,255,255,0) 100%);
+}
+.hero-photo figcaption{z-index:3}
+.credentials{display:grid;grid-template-columns:repeat(4,minmax(135px,1fr));width:min(820px,100%)}
+.credentials button{height:112px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
+.credentials img{
+  width:100%;
+  max-width:170px;
+  max-height:68px;
+  object-fit:contain;
+  filter:grayscale(1) contrast(1.1)!important;
+  opacity:.78!important;
+  mix-blend-mode:multiply;
+}
+.credentials button:hover img{
+  filter:grayscale(0) contrast(1.05) drop-shadow(0 0 8px rgba(70,70,70,.2))!important;
+  opacity:1!important;
+}
+.credentials button:nth-child(2) img,.credentials button:nth-child(3) img{max-width:185px;max-height:76px}
+.credentials button:nth-child(4) img{max-width:145px;max-height:66px;mix-blend-mode:normal}
+.site-header .brand,.site-loader img,footer img{background:transparent}
+.site-header .brand img{background:transparent}
+.site-loader img{filter:brightness(0);opacity:.86}
+
+@media(max-width:1000px){
+  .hero{padding-right:0}
+  .hero-photo img{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 24%);mask-image:linear-gradient(90deg,transparent 0%,#000 24%)}
+  .credentials{grid-template-columns:repeat(2,minmax(135px,1fr))}
+}
+@media(max-width:600px){
+  .hero{padding-right:0}
+  .hero-photo{min-height:500px}
+  .hero-photo img{
+    object-position:53% center;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 88%,transparent 100%);
+    mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 88%,transparent 100%);
+  }
+  .hero-photo:after{inset:0 0 auto;width:100%;height:20%;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,0) 100%)}
+  .credentials{grid-template-columns:1fr 1fr;gap:.75rem}
+  .credentials button{height:96px;padding:.8rem}
+}
