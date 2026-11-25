@@ -106,40 +106,37 @@ document.querySelectorAll('.procedure-links li').forEach((item,index)=>{
 
 // Diploma and career gallery.
 const diplomaModal=document.querySelector('#diploma-modal');
-const diplomaImages=['diploma-1.webp','diploma-2.webp','diploma-3.webp','diploma-4.webp','diploma-5.webp'];
+const diplomaViewport=diplomaModal?.querySelector('.diploma-viewport');
+const diplomaSlides=[...(diplomaModal?.querySelectorAll('.diploma-slide')||[])];
+const diplomaDots=[...(diplomaModal?.querySelectorAll('.diploma-dot')||[])];
 let diplomaIndex=0;
-let diplomaSwapToken=0;
-const preloadDiplomas=()=>diplomaImages.forEach(file=>{
-  const image=new Image();
-  image.src=`assets/${file}`;
-  image.decode?.().catch(()=>{});
-});
-if('requestIdleCallback' in window)requestIdleCallback(preloadDiplomas,{timeout:1200});
-else setTimeout(preloadDiplomas,700);
-
-async function showDiploma(index){
-  if(!diplomaModal)return;
-  const nextIndex=(index+diplomaImages.length)%diplomaImages.length;
-  const display=diplomaModal.querySelector('.diploma-stage img');
-  const nextSrc=`assets/${diplomaImages[nextIndex]}`;
-  const token=++diplomaSwapToken;
-  const incoming=new Image();
-  incoming.src=nextSrc;
-  try{await incoming.decode()}catch{await new Promise(resolve=>{incoming.onload=resolve;incoming.onerror=resolve})}
-  if(token!==diplomaSwapToken)return;
-  display.classList.add('is-swapping');
-  await new Promise(resolve=>setTimeout(resolve,110));
-  if(token!==diplomaSwapToken)return;
-  diplomaIndex=nextIndex;
-  display.src=nextSrc;
-  display.alt=`Trayectoria y formación del Dr. Daniel Medina, imagen ${diplomaIndex+1}`;
-  diplomaModal.querySelector('#diploma-counter').textContent=`${diplomaIndex+1} / ${diplomaImages.length}`;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>display.classList.remove('is-swapping')));
+function setDiplomaState(index){
+  diplomaIndex=(index+diplomaSlides.length)%diplomaSlides.length;
+  diplomaDots.forEach((dot,i)=>{dot.classList.toggle('active',i===diplomaIndex);dot.toggleAttribute('aria-current',i===diplomaIndex)});
+  diplomaModal.querySelector('#diploma-counter').textContent=`${diplomaIndex+1} / ${diplomaSlides.length}`;
 }
-function openDiplomas(index=0){if(!diplomaModal)return;showDiploma(index);diplomaModal.showModal();document.body.style.overflow='hidden'}
+function showDiploma(index,behavior='smooth'){
+  if(!diplomaViewport||!diplomaSlides.length)return;
+  const nextIndex=(index+diplomaSlides.length)%diplomaSlides.length;
+  setDiplomaState(nextIndex);
+  diplomaViewport.scrollTo({left:diplomaSlides[nextIndex].offsetLeft,behavior});
+}
+function openDiplomas(index=0){if(!diplomaModal)return;diplomaModal.showModal();document.body.style.overflow='hidden';requestAnimationFrame(()=>showDiploma(index,'auto'))}
 document.querySelectorAll('[data-gallery-index]').forEach(trigger=>trigger.addEventListener('click',()=>openDiplomas(Number(trigger.dataset.galleryIndex)||0)));
 diplomaModal?.querySelector('.diploma-prev')?.addEventListener('click',()=>showDiploma(diplomaIndex-1));
 diplomaModal?.querySelector('.diploma-next')?.addEventListener('click',()=>showDiploma(diplomaIndex+1));
+diplomaDots.forEach((dot,index)=>dot.addEventListener('click',()=>showDiploma(index)));
+let diplomaScrollFrame;
+diplomaViewport?.addEventListener('scroll',()=>{
+  cancelAnimationFrame(diplomaScrollFrame);
+  diplomaScrollFrame=requestAnimationFrame(()=>{
+    const center=diplomaViewport.scrollLeft+diplomaViewport.clientWidth/2;
+    let nearest=0;
+    diplomaSlides.forEach((slide,index)=>{if(Math.abs(slide.offsetLeft+slide.clientWidth/2-center)<Math.abs(diplomaSlides[nearest].offsetLeft+diplomaSlides[nearest].clientWidth/2-center))nearest=index});
+    setDiplomaState(nearest);
+  });
+},{passive:true});
+diplomaViewport?.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();showDiploma(diplomaIndex-1)}if(e.key==='ArrowRight'){e.preventDefault();showDiploma(diplomaIndex+1)}});
 diplomaModal?.querySelector('.diploma-close')?.addEventListener('click',()=>diplomaModal.close());
 diplomaModal?.addEventListener('click',e=>{if(e.target===diplomaModal)diplomaModal.close()});
 diplomaModal?.addEventListener('close',()=>{document.body.style.overflow=''});
