@@ -109,8 +109,21 @@ const diplomaModal=document.querySelector('#diploma-modal');
 const diplomaViewport=diplomaModal?.querySelector('.diploma-viewport');
 const diplomaSlides=[...(diplomaModal?.querySelectorAll('.diploma-slide')||[])];
 const diplomaDots=[...(diplomaModal?.querySelectorAll('.diploma-dot')||[])];
+const diplomaTrack=diplomaModal?.querySelector('.diploma-track');
+if(diplomaTrack&&diplomaSlides.length>1){
+  const lastClone=diplomaSlides.at(-1).cloneNode(true);
+  const firstClone=diplomaSlides[0].cloneNode(true);
+  lastClone.dataset.clone='last';
+  firstClone.dataset.clone='first';
+  lastClone.setAttribute('aria-hidden','true');
+  firstClone.setAttribute('aria-hidden','true');
+  diplomaTrack.prepend(lastClone);
+  diplomaTrack.append(firstClone);
+}
+const diplomaPhysicalSlides=[...(diplomaTrack?.querySelectorAll('.diploma-slide')||[])];
 let diplomaIndex=0;
 let diplomaAnimationFrame=0;
+let diplomaSettleTimer=0;
 function setDiplomaState(index){
   diplomaIndex=(index+diplomaSlides.length)%diplomaSlides.length;
   diplomaDots.forEach((dot,i)=>{dot.classList.toggle('active',i===diplomaIndex);dot.toggleAttribute('aria-current',i===diplomaIndex)});
@@ -120,7 +133,8 @@ function showDiploma(index,behavior='quick'){
   if(!diplomaViewport||!diplomaSlides.length)return;
   const nextIndex=(index+diplomaSlides.length)%diplomaSlides.length;
   setDiplomaState(nextIndex);
-  const destination=diplomaSlides[nextIndex].offsetLeft;
+  const physicalIndex=index<0?0:index>=diplomaSlides.length?diplomaPhysicalSlides.length-1:nextIndex+1;
+  const destination=diplomaPhysicalSlides[physicalIndex].offsetLeft;
   cancelAnimationFrame(diplomaAnimationFrame);
   if(behavior==='auto'||matchMedia('(prefers-reduced-motion: reduce)').matches){diplomaViewport.scrollLeft=destination;return}
   const start=diplomaViewport.scrollLeft;
@@ -132,8 +146,17 @@ function showDiploma(index,behavior='quick'){
     const eased=1-Math.pow(1-progress,3);
     diplomaViewport.scrollLeft=start+distance*eased;
     if(progress<1)diplomaAnimationFrame=requestAnimationFrame(animate);
+    else settleDiplomaLoop();
   };
   diplomaAnimationFrame=requestAnimationFrame(animate);
+}
+function settleDiplomaLoop(){
+  if(!diplomaViewport||diplomaPhysicalSlides.length<3)return;
+  const center=diplomaViewport.scrollLeft+diplomaViewport.clientWidth/2;
+  let nearest=0;
+  diplomaPhysicalSlides.forEach((slide,index)=>{if(Math.abs(slide.offsetLeft+slide.clientWidth/2-center)<Math.abs(diplomaPhysicalSlides[nearest].offsetLeft+diplomaPhysicalSlides[nearest].clientWidth/2-center))nearest=index});
+  if(nearest===0)diplomaViewport.scrollLeft=diplomaPhysicalSlides[diplomaSlides.length].offsetLeft;
+  else if(nearest===diplomaPhysicalSlides.length-1)diplomaViewport.scrollLeft=diplomaPhysicalSlides[1].offsetLeft;
 }
 function openDiplomas(index=0){if(!diplomaModal)return;diplomaModal.showModal();document.body.style.overflow='hidden';requestAnimationFrame(()=>showDiploma(index,'auto'))}
 document.querySelectorAll('[data-gallery-index]').forEach(trigger=>trigger.addEventListener('click',()=>openDiplomas(Number(trigger.dataset.galleryIndex)||0)));
@@ -143,12 +166,14 @@ diplomaDots.forEach((dot,index)=>dot.addEventListener('click',()=>showDiploma(in
 let diplomaScrollFrame;
 diplomaViewport?.addEventListener('scroll',()=>{
   cancelAnimationFrame(diplomaScrollFrame);
+  clearTimeout(diplomaSettleTimer);
   diplomaScrollFrame=requestAnimationFrame(()=>{
     const center=diplomaViewport.scrollLeft+diplomaViewport.clientWidth/2;
     let nearest=0;
-    diplomaSlides.forEach((slide,index)=>{if(Math.abs(slide.offsetLeft+slide.clientWidth/2-center)<Math.abs(diplomaSlides[nearest].offsetLeft+diplomaSlides[nearest].clientWidth/2-center))nearest=index});
-    setDiplomaState(nearest);
+    diplomaPhysicalSlides.forEach((slide,index)=>{if(Math.abs(slide.offsetLeft+slide.clientWidth/2-center)<Math.abs(diplomaPhysicalSlides[nearest].offsetLeft+diplomaPhysicalSlides[nearest].clientWidth/2-center))nearest=index});
+    setDiplomaState((nearest-1+diplomaSlides.length)%diplomaSlides.length);
   });
+  diplomaSettleTimer=setTimeout(settleDiplomaLoop,90);
 },{passive:true});
 diplomaViewport?.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();showDiploma(diplomaIndex-1)}if(e.key==='ArrowRight'){e.preventDefault();showDiploma(diplomaIndex+1)}});
 diplomaModal?.querySelector('.diploma-close')?.addEventListener('click',()=>diplomaModal.close());
