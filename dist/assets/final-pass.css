@@ -134,7 +134,7 @@
   .hero-copy{padding-bottom:.5rem}
   .hero-title{font-size:2.45rem;line-height:1.01}
   .hero-actions{margin-top:1.35rem}
-  .hero-photo{min-height:420px}
+  .hero-photo{min-height:420px;margin-left:-1.2rem;width:calc(100% + 1.2rem)}
   .diploma-stage{min-height:58vh}
   .diploma-slide{min-height:0;height:58vh}
   .diploma-slide img{height:100%}
