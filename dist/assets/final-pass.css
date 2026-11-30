@@ -94,9 +94,9 @@
 .hero{min-height:min(820px,calc(100vh - 94px));padding-top:2.5vw}
 .hero-copy{padding-bottom:2vw}
 .hero-title{font-size:clamp(2.65rem,4vw,4.85rem);line-height:1.02;max-width:820px}
-.accent-word{padding:0 .09em}
+.accent-word{padding:.12em .16em .16em;line-height:1;vertical-align:0}
 .accent-dark{color:#fff;text-shadow:0 0 1px rgba(255,255,255,.35)}
-.accent-dark:before{height:.94em;bottom:-.04em;left:-.16em;right:-.16em}
+.accent-dark:before{top:48%;bottom:auto;height:1.38em;left:-.1em;right:-.1em;transform:translateY(-50%) rotate(-1.2deg);border-radius:50% / 55%}
 .hero-photo{min-height:570px}
 
 .review-collapsible{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
