@@ -1,0 +1,247 @@
+const fontStyle=document.createElement('style');
+fontStyle.textContent=`@font-face{font-family:Aguila;src:url('assets/aguila-regular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}h1,h2,h3,.trust strong,.procedure-card>span,.quote,.accordion summary{font-family:Aguila,Georgia,'Times New Roman',serif}`;
+document.head.appendChild(fontStyle);
+
+const button=document.querySelector('.lang');
+let language=localStorage.getItem('dm-lang')||'es';
+function applyLanguage(){
+  document.documentElement.lang=language;
+  document.querySelectorAll('[data-es]').forEach(el=>{el.textContent=el.dataset[language]});
+  button?.querySelectorAll('span').forEach((el,i)=>el.classList.toggle('active',(language==='es'&&i===0)||(language==='en'&&i===1)));
+}
+button?.addEventListener('click',()=>{language=language==='es'?'en':'es';localStorage.setItem('dm-lang',language);applyLanguage()});
+applyLanguage();
+
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+const procedures={
+  lipo:{
+    kicker:{es:'Body definition',en:'Body definition'},
+    title:{es:'Liposucción 360 de alta definición (HD) en Bogotá',en:'360 high-definition (HD) liposuction in Bogotá'},
+    intro:{es:'Retira la grasa localizada y define el contorno natural de tu músculo, con un plan hecho para tu cuerpo por un cirujano plástico certificado.',en:'Remove localized fat and define your muscles’ natural contours with a plan designed for your body by a certified plastic surgeon.'},
+    sections:[
+      {title:{es:'¿Qué es la liposucción HD?',en:'What is HD liposuction?'},body:{es:'La liposucción HD es una cirugía en la que retiramos el exceso de grasa profunda y, en las zonas donde se marcan los músculos, definimos sus sombras naturales. Así logramos un cuerpo esculpido y atlético, acorde con tu actividad física.',en:'HD liposuction removes excess deep fat and defines the natural shadows in areas where muscles are visible, creating a sculpted, athletic contour suited to your level of physical activity.'}},
+      {title:{es:'Tecnologías',en:'Technologies'},body:{es:'Combino tres tecnologías: VASER, que ablanda la grasa con ultrasonido; MicroAire, una cánula con vibración que facilita un trabajo suave y uniforme; y tecnología de retracción, que ayuda a que la piel se adapte al nuevo contorno.',en:'Three technologies are combined: VASER ultrasound, MicroAire power-assisted cannula and skin-retraction technology to help the skin adapt to the new contour.'}},
+      {title:{es:'Candidatos',en:'Candidates'},body:{es:'No es un tratamiento para bajar de peso. Está pensada para personas cerca de su peso ideal que tienen grasa que no se va con dieta ni ejercicio y quieren un resultado atlético pero natural.',en:'This is not a weight-loss treatment. It is intended for people near their ideal weight who have localized fat that does not improve with diet or exercise and want an athletic yet natural result.'}}
+    ]
+  },
+  ribs:{
+    kicker:{es:'B-Waist',en:'B-Waist'},title:{es:'Remodelación costal',en:'Rib remodeling'},
+    intro:{es:'Reduce tu cintura modificando la curva de tus costillas flotantes, sin retirarlas, con un plan de seguridad hecho por un cirujano plástico certificado.',en:'Reduce your waist by changing the curve of the floating ribs without removing them, under a safety plan designed by a certified plastic surgeon.'},
+    sections:[
+      {title:{es:'¿Qué es la remodelación costal?',en:'What is rib remodeling?'},body:{es:'La remodelación costal es una cirugía que reduce la medida de la cintura cambiando la curva de las últimas costillas, normalmente la 10, 11 y 12. No se retiran: se hace una fractura parcial y controlada de su capa externa para que se inclinen hacia adentro y sanen en esa nueva posición.',en:'Rib remodeling reduces waist circumference by changing the curve of the lower ribs, usually ribs 10, 11 and 12. They are not removed; a controlled partial fracture allows them to incline inward and heal in a new position.'}},
+      {title:{es:'Técnica B-Waist',en:'B-Waist technique'},body:{es:'Se realiza por punciones o incisiones muy pequeñas en la espalda. Se utiliza un piezótomo, un instrumento ultrasónico que corta el hueso con precisión y protege los tejidos blandos, y ecografía en tiempo real para visualizar la costilla y la pleura.',en:'It is performed through punctures or very small back incisions using a piezotome and real-time ultrasound to visualize the rib and pleura.'}},
+      {title:{es:'Recuperación',en:'Recovery'},body:{es:'Después de la cirugía usas un corsé durante varios meses para guiar las costillas mientras sanan en su nueva forma. No es un tratamiento para bajar de peso.',en:'After surgery, a corset is worn for several months to guide the ribs as they heal in their new position. This is not a weight-loss treatment.'}}
+    ]
+  },
+  mom:{
+    kicker:{es:'Athletic Mom',en:'Athletic Mom'},title:{es:'Mommy makeover',en:'Mommy makeover'},
+    intro:{es:'Recupera tu abdomen firme y la posición de tus mamas después de la maternidad, con una técnica especial pensada para recuperar las características atléticas que tenías antes del embarazo.',en:'Restore abdominal firmness and breast position after motherhood with a technique designed to recover the athletic characteristics you had before pregnancy.'},
+    sections:[
+      {title:{es:'¿Qué es Athletic Mom?',en:'What is Athletic Mom?'},body:{es:'El Mommy Makeover es una combinación de cirugías, en un solo tiempo quirúrgico, que corrige los cambios que dejan el embarazo y la lactancia: piel sobrante y flacidez en el abdomen, diástasis, grasa localizada y pérdida de volumen o caída de las mamas.',en:'A Mommy Makeover combines surgeries in a single operative session to address changes from pregnancy and breastfeeding, including excess abdominal skin, diastasis, localized fat and breast volume loss or sagging.'}},
+      {title:{es:'Abdomen',en:'Abdomen'},body:{es:'Con la técnica Athletic Mom buscamos un abdomen atlético. Unimos los músculos separados, retiramos la piel sobrante con la técnica que necesite tu abdomen y combinamos la cirugía con liposucción HD para marcar las sombras naturales del abdomen y la cintura.',en:'Athletic Mom seeks an athletic abdomen by repairing separated muscles, removing excess skin with the appropriate technique and combining surgery with HD liposuction to define natural abdominal and waist contours.'}},
+      {title:{es:'Mamas',en:'Breasts'},body:{es:'En las mamas, según tu caso, se hace aumento con implantes, levantamiento o ambos. El plan se diseña contigo en la valoración. No es un tratamiento para bajar de peso.',en:'Depending on your case, breast surgery may include implants, a lift or both. The plan is designed with you during consultation. This is not a weight-loss treatment.'}}
+    ]
+  }
+};
+
+const modal=document.querySelector('#procedure-modal');
+function openProcedure(key){
+  const data=procedures[key]; if(!modal||!data)return;
+  modal.querySelector('.modal-kicker').textContent=data.kicker[language];
+  modal.querySelector('.modal-title').textContent=data.title[language];
+  modal.querySelector('.modal-intro').textContent=data.intro[language];
+  modal.querySelector('.modal-detail').innerHTML=data.sections.map(s=>`<section><strong>${s.title[language]}</strong><p>${s.body[language]}</p></section>`).join('');
+  modal.showModal(); document.body.style.overflow='hidden';
+}
+document.querySelectorAll('[data-procedure]').forEach(card=>card.addEventListener('click',()=>openProcedure(card.dataset.procedure)));
+modal?.querySelector('.modal-close')?.addEventListener('click',()=>modal.close());
+modal?.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+modal?.addEventListener('close',()=>{document.body.style.overflow=''});
+modal?.querySelector('.modal-copy .button')?.addEventListener('click',()=>modal.close());
+
+const next=document.querySelector('.review-next'),prev=document.querySelector('.review-prev');
+
+// Keep long reviews compact while preserving their complete original text.
+document.querySelectorAll('.review-slide>p').forEach(text=>{
+  if(text.textContent.trim().length<260)return;
+  text.classList.add('review-collapsible');
+  const more=document.createElement('button');
+  more.type='button';
+  more.className='review-more';
+  more.textContent=language==='es'?'Ver más':'Read more';
+  more.setAttribute('aria-expanded','false');
+  more.addEventListener('click',()=>{
+    const expanded=text.classList.toggle('expanded');
+    more.textContent=expanded?(language==='es'?'Ver menos':'Read less'):(language==='es'?'Ver más':'Read more');
+    more.setAttribute('aria-expanded',String(expanded));
+  });
+  text.insertAdjacentElement('afterend',more);
+});
+
+// Keep the loader brief and remove it entirely after the first reveal.
+window.addEventListener('load',()=>setTimeout(()=>{
+  const loader=document.querySelector('.site-loader');
+  loader?.classList.add('loaded');
+  setTimeout(()=>loader?.remove(),650);
+},520));
+
+// Portfolio-inspired localized glow, kept subtle for the medical brand.
+document.querySelectorAll('.procedure-card,.category-panel,.trust-item').forEach(card=>{
+  card.classList.add('glow-card');
+  card.addEventListener('pointermove',event=>{
+    const rect=card.getBoundingClientRect();
+    card.style.setProperty('--mx',`${event.clientX-rect.left}px`);
+    card.style.setProperty('--my',`${event.clientY-rect.top}px`);
+  });
+});
+
+// Approved summaries from the client's content document.
+const approvedSecondary={
+  'Abdominoplastia':{es:['¿Qué es la abdominoplastia?','La abdominoplastia trata el exceso de piel y algunas alteraciones de la pared abdominal para mejorar el contorno del abdomen.'],en:['What is abdominoplasty?','Abdominoplasty treats excess skin and certain changes in the abdominal wall to improve abdominal contour.']},
+  'Cirugía de lipedema':{es:['¿En qué consiste la cirugía para el lipedema?','El lipedema es una enfermedad crónica en la que se acumula grasa de forma desproporcionada, a menudo con dolor, sensibilidad y tendencia a los morados.'],en:['What does lipedema surgery involve?','Lipedema is a chronic condition involving disproportionate fat accumulation, often with pain, sensitivity and a tendency to bruise.']},
+  'Aumento de glúteos':{es:['¿En qué consiste el aumento de glúteos?','El aumento de glúteos reúne procedimientos que modifican el volumen o la forma de los glúteos, respetando las proporciones de tu cuerpo y tu anatomía.'],en:['What does gluteal augmentation involve?','Gluteal augmentation includes procedures that modify gluteal volume or shape while respecting your anatomy and body proportions.']},
+  'Mamoplastia de aumento':{es:['Proporción, volumen y naturalidad en equilibrio.','La mamoplastia de aumento busca modificar el tamaño y la forma de los senos mediante técnicas seleccionadas según la anatomía y los objetivos de cada paciente.'],en:['Balanced proportion, volume and naturalness.','Breast augmentation modifies breast size and shape using techniques selected according to each patient’s anatomy and goals.']},
+  'Pexia mamaria con o sin implantes':{es:['Recuperar la posición y armonía del busto.','La pexia mamaria es una cirugía destinada a elevar y remodelar los senos cuando existe caída o pérdida de firmeza.'],en:['Restoring breast position and harmony.','A breast lift elevates and reshapes the breasts when sagging or loss of firmness is present.']},
+  'Reducción mamaria':{es:['Menos volumen, una proporción más cómoda para ti.','La reducción mamaria permite disminuir el tamaño de los senos mediante la extracción de tejido mamario, grasa y piel, cuando corresponde.'],en:['Less volume and a more comfortable proportion.','Breast reduction decreases breast size by removing breast tissue, fat and skin when appropriate.']},
+  'Explantación mamaria':{es:['Una decisión personal que merece orientación y confianza.','La explantación mamaria consiste en retirar implantes de seno por razones médicas, personales o estéticas.'],en:['A personal decision that deserves guidance and trust.','Breast explant surgery removes breast implants for medical, personal or aesthetic reasons.']},
+  'Resección de ginecomastia masculina':{es:['Un contorno pectoral acorde con tu anatomía.','La ginecomastia se caracteriza por el aumento del tejido glandular mamario masculino. Cuando está indicado, puede tratarse mediante cirugía.'],en:['A chest contour suited to your anatomy.','Gynecomastia involves enlarged male breast gland tissue and may be treated surgically when indicated.']},
+  'Cirugía de párpados (blefaroplastia)':{es:['Una mirada más descansada, respetando tu expresión.','La blefaroplastia permite tratar el exceso de piel y, cuando corresponde, las bolsas grasas de los párpados.'],en:['A more rested look while preserving your expression.','Blepharoplasty treats excess eyelid skin and, when appropriate, eyelid fat pads.']},
+  'Liposucción de papada':{es:['Definición del perfil desde la armonía facial.','La liposucción submentoniana busca reducir determinados depósitos de grasa ubicados debajo del mentón para mejorar el contorno de esa región.'],en:['Profile definition through facial harmony.','Submental liposuction reduces selected fat deposits beneath the chin to improve the contour of that area.']},
+  'Lifting facial':{es:['Rejuvenecer sin perder tu expresión.','El lifting facial trata determinados signos de envejecimiento mediante el reposicionamiento de tejidos y la corrección del exceso de piel.'],en:['Rejuvenation without losing your expression.','A facelift addresses selected signs of aging by repositioning tissues and correcting excess skin.']},
+  'Otoplastia':{es:['Armonía en los detalles de tu perfil.','La otoplastia permite modificar la forma, posición o proyección de las orejas cuando existe una indicación estética o reconstructiva.'],en:['Harmony in the details of your profile.','Otoplasty modifies ear shape, position or projection when there is an aesthetic or reconstructive indication.']},
+  'Bichectomía':{es:['La definición facial comienza con una buena indicación.','La bichectomía permite retirar parte de las bolsas adiposas bucales, también llamadas bolsas de Bichat, en pacientes seleccionados.'],en:['Facial definition begins with proper indication.','Buccal fat removal partially removes the Bichat fat pads in selected patients.']},
+  'Toxina botulínica (Botox)':{es:['Suavizar las líneas, conservar tu expresión.','La toxina botulínica permite relajar temporalmente determinados músculos responsables de las arrugas de expresión.'],en:['Soften lines while preserving your expression.','Botulinum toxin temporarily relaxes selected muscles responsible for expression lines.']},
+  'Ácido hialurónico':{es:['Armonía facial en cada proporción.','Los rellenos de ácido hialurónico se utilizan en indicaciones seleccionadas para restaurar volumen, modificar contornos o mejorar determinadas líneas faciales.'],en:['Facial harmony in every proportion.','Hyaluronic acid fillers are used in selected indications to restore volume, modify contours or improve certain facial lines.']},
+  'Bioestimuladores de colágeno':{es:['Un enfoque gradual para la calidad de la piel.','Los bioestimuladores se utilizan en determinadas indicaciones estéticas para favorecer respuestas del tejido relacionadas con la producción de colágeno.'],en:['A gradual approach to skin quality.','Biostimulators are used in selected aesthetic indications to promote tissue responses related to collagen production.']},
+  'Plasma rico en plaquetas (PRP)':{es:['Un tratamiento que utiliza componentes de tu propia sangre.','El plasma rico en plaquetas es un preparado obtenido de la sangre del paciente que concentra plaquetas y otros componentes utilizados en determinados protocolos médicos y estéticos.'],en:['A treatment using components from your own blood.','Platelet-rich plasma is prepared from the patient’s blood and concentrates platelets and other components used in selected medical and aesthetic protocols.']},
+  'Skinboosters e hidratación profunda':{es:['Hidratación y calidad de la piel desde un enfoque personalizado.','Los skinboosters comprenden diferentes formulaciones y técnicas destinadas a mejorar determinadas características de hidratación y apariencia cutánea.'],en:['Personalized hydration and skin quality.','Skinboosters include different formulations and techniques intended to improve selected aspects of skin hydration and appearance.']},
+  'Tratamientos para mejorar la calidad y textura de la piel':{es:['El cuidado de la piel comienza por comprender sus necesidades.','La apariencia cutánea puede verse influida por el envejecimiento, la exposición solar, el acné, la hidratación y otras condiciones individuales.'],en:['Skin care begins with understanding its needs.','Skin appearance may be influenced by aging, sun exposure, acne, hydration and other individual conditions.']}
+};
+document.querySelectorAll('.procedure-links li').forEach((item,index)=>{
+  const slug=`secondary-${index}`;
+  const category=item.closest('.category-panel')?.querySelector('h2')?.textContent||'';
+  const title=item.textContent.trim();
+  const approved=approvedSecondary[title];
+  if(!approved)return;
+  procedures[slug]={
+    kicker:{es:category,en:category},title:{es:title,en:title},
+    intro:{es:approved.es[0],en:approved.en[0]},
+    sections:[
+      {title:{es:category,en:category},body:{es:approved.es[1],en:approved.en[1]}}
+    ]
+  };
+  item.dataset.procedure=slug; item.tabIndex=0; item.setAttribute('role','button');
+  item.setAttribute('aria-label',`${title}: abrir información`);
+  item.addEventListener('click',()=>openProcedure(slug));
+  item.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProcedure(slug)}});
+});
+
+// Diploma and career gallery.
+const diplomaModal=document.querySelector('#diploma-modal');
+const diplomaViewport=diplomaModal?.querySelector('.diploma-viewport');
+const diplomaSlides=[...(diplomaModal?.querySelectorAll('.diploma-slide')||[])];
+const diplomaDots=[...(diplomaModal?.querySelectorAll('.diploma-dot')||[])];
+const diplomaTrack=diplomaModal?.querySelector('.diploma-track');
+if(diplomaTrack&&diplomaSlides.length>1){
+  const lastClone=diplomaSlides.at(-1).cloneNode(true);
+  const firstClone=diplomaSlides[0].cloneNode(true);
+  lastClone.dataset.clone='last';
+  firstClone.dataset.clone='first';
+  lastClone.setAttribute('aria-hidden','true');
+  firstClone.setAttribute('aria-hidden','true');
+  diplomaTrack.prepend(lastClone);
+  diplomaTrack.append(firstClone);
+}
+const diplomaPhysicalSlides=[...(diplomaTrack?.querySelectorAll('.diploma-slide')||[])];
+let diplomaIndex=0;
+let diplomaAnimationFrame=0;
+let diplomaSettleTimer=0;
+function setDiplomaState(index){
+  diplomaIndex=(index+diplomaSlides.length)%diplomaSlides.length;
+  diplomaDots.forEach((dot,i)=>{dot.classList.toggle('active',i===diplomaIndex);dot.toggleAttribute('aria-current',i===diplomaIndex)});
+  diplomaModal.querySelector('#diploma-counter').textContent=`${diplomaIndex+1} / ${diplomaSlides.length}`;
+}
+function showDiploma(index,behavior='quick'){
+  if(!diplomaViewport||!diplomaSlides.length)return;
+  const nextIndex=(index+diplomaSlides.length)%diplomaSlides.length;
+  setDiplomaState(nextIndex);
+  const physicalIndex=index<0?0:index>=diplomaSlides.length?diplomaPhysicalSlides.length-1:nextIndex+1;
+  const destination=diplomaPhysicalSlides[physicalIndex].offsetLeft;
+  cancelAnimationFrame(diplomaAnimationFrame);
+  if(behavior==='auto'||matchMedia('(prefers-reduced-motion: reduce)').matches){diplomaViewport.scrollLeft=destination;return}
+  const start=diplomaViewport.scrollLeft;
+  const distance=destination-start;
+  const started=performance.now();
+  const duration=180;
+  const animate=now=>{
+    const progress=Math.min(1,(now-started)/duration);
+    const eased=1-Math.pow(1-progress,3);
+    diplomaViewport.scrollLeft=start+distance*eased;
+    if(progress<1)diplomaAnimationFrame=requestAnimationFrame(animate);
+    else settleDiplomaLoop();
+  };
+  diplomaAnimationFrame=requestAnimationFrame(animate);
+}
+function settleDiplomaLoop(){
+  if(!diplomaViewport||diplomaPhysicalSlides.length<3)return;
+  const center=diplomaViewport.scrollLeft+diplomaViewport.clientWidth/2;
+  let nearest=0;
+  diplomaPhysicalSlides.forEach((slide,index)=>{if(Math.abs(slide.offsetLeft+slide.clientWidth/2-center)<Math.abs(diplomaPhysicalSlides[nearest].offsetLeft+diplomaPhysicalSlides[nearest].clientWidth/2-center))nearest=index});
+  if(nearest===0)diplomaViewport.scrollLeft=diplomaPhysicalSlides[diplomaSlides.length].offsetLeft;
+  else if(nearest===diplomaPhysicalSlides.length-1)diplomaViewport.scrollLeft=diplomaPhysicalSlides[1].offsetLeft;
+}
+function openDiplomas(index=0){if(!diplomaModal)return;diplomaModal.showModal();document.body.style.overflow='hidden';requestAnimationFrame(()=>showDiploma(index,'auto'))}
+document.querySelectorAll('[data-gallery-index]').forEach(trigger=>trigger.addEventListener('click',()=>openDiplomas(Number(trigger.dataset.galleryIndex)||0)));
+diplomaModal?.querySelector('.diploma-prev')?.addEventListener('click',()=>showDiploma(diplomaIndex-1));
+diplomaModal?.querySelector('.diploma-next')?.addEventListener('click',()=>showDiploma(diplomaIndex+1));
+diplomaDots.forEach((dot,index)=>dot.addEventListener('click',()=>showDiploma(index)));
+// Reuse each image as a soft backdrop so all aspect ratios feel intentional.
+diplomaPhysicalSlides.forEach(slide=>{
+  const image=slide.querySelector('img');
+  if(image)slide.style.setProperty('--slide-image',`url("${image.getAttribute('src')}")`);
+});
+let diplomaScrollFrame;
+diplomaViewport?.addEventListener('scroll',()=>{
+  cancelAnimationFrame(diplomaScrollFrame);
+  clearTimeout(diplomaSettleTimer);
+  diplomaScrollFrame=requestAnimationFrame(()=>{
+    const center=diplomaViewport.scrollLeft+diplomaViewport.clientWidth/2;
+    let nearest=0;
+    diplomaPhysicalSlides.forEach((slide,index)=>{if(Math.abs(slide.offsetLeft+slide.clientWidth/2-center)<Math.abs(diplomaPhysicalSlides[nearest].offsetLeft+diplomaPhysicalSlides[nearest].clientWidth/2-center))nearest=index});
+    setDiplomaState((nearest-1+diplomaSlides.length)%diplomaSlides.length);
+  });
+  diplomaSettleTimer=setTimeout(settleDiplomaLoop,90);
+},{passive:true});
+diplomaViewport?.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();showDiploma(diplomaIndex-1)}if(e.key==='ArrowRight'){e.preventDefault();showDiploma(diplomaIndex+1)}});
+diplomaModal?.querySelector('.diploma-close')?.addEventListener('click',()=>diplomaModal.close());
+diplomaModal?.addEventListener('click',e=>{if(e.target===diplomaModal)diplomaModal.close()});
+diplomaModal?.addEventListener('close',()=>{document.body.style.overflow=''});
+
+// Reviews rotate automatically and remain keyboard-accessible.
+const reviewSlides=[...document.querySelectorAll('.review-slide')];
+let reviewIndex=0;
+function showReview(index,direction=1){
+  if(!reviewSlides.length)return;
+  const current=reviewSlides[reviewIndex];
+  reviewIndex=(index+reviewSlides.length)%reviewSlides.length;
+  const incoming=reviewSlides[reviewIndex];
+  current?.classList.remove('active','is-rotating');
+  incoming.classList.add('active');
+  incoming.animate([{opacity:0,transform:`translateX(${direction*44}px)`},{opacity:1,transform:'translateX(0)'}],{duration:520,easing:'ease',fill:'both'});
+}
+let reviewTimer=reviewSlides.length>1?setInterval(()=>showReview(reviewIndex+1,1),5600):null;
+function manualReview(step){if(reviewTimer)clearInterval(reviewTimer);showReview(reviewIndex+step,step);if(reviewSlides.length>1)reviewTimer=setInterval(()=>showReview(reviewIndex+1,1),5600)}
+next?.addEventListener('click',()=>manualReview(1));prev?.addEventListener('click',()=>manualReview(-1));
+
+// FAQ behaves as a true accordion; mobile starts fully collapsed for scanning.
+const faqItems=[...document.querySelectorAll('.accordion details')];
+if(matchMedia('(max-width: 600px)').matches)faqItems.forEach(item=>item.open=false);
+faqItems.forEach(item=>item.addEventListener('toggle',()=>{
+  if(!item.open)return;
+  faqItems.forEach(other=>{if(other!==item)other.open=false});
+}));
+
+// Official contact destinations supplied by the client.
+document.querySelectorAll('.whatsapp-float').forEach(link=>link.href='https://wa.me/573171398481?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20valoraci%C3%B3n%20con%20el%20Dr.%20Daniel%20Medina');
