@@ -63,6 +63,23 @@ modal?.querySelector('.modal-copy .button')?.addEventListener('click',()=>modal.
 
 const next=document.querySelector('.review-next'),prev=document.querySelector('.review-prev');
 
+// Keep long reviews compact while preserving their complete original text.
+document.querySelectorAll('.review-slide>p').forEach(text=>{
+  if(text.textContent.trim().length<260)return;
+  text.classList.add('review-collapsible');
+  const more=document.createElement('button');
+  more.type='button';
+  more.className='review-more';
+  more.textContent=language==='es'?'Ver más':'Read more';
+  more.setAttribute('aria-expanded','false');
+  more.addEventListener('click',()=>{
+    const expanded=text.classList.toggle('expanded');
+    more.textContent=expanded?(language==='es'?'Ver menos':'Read less'):(language==='es'?'Ver más':'Read more');
+    more.setAttribute('aria-expanded',String(expanded));
+  });
+  text.insertAdjacentElement('afterend',more);
+});
+
 // Keep the loader brief and remove it entirely after the first reveal.
 window.addEventListener('load',()=>setTimeout(()=>{
   const loader=document.querySelector('.site-loader');
@@ -180,6 +197,11 @@ document.querySelectorAll('[data-gallery-index]').forEach(trigger=>trigger.addEv
 diplomaModal?.querySelector('.diploma-prev')?.addEventListener('click',()=>showDiploma(diplomaIndex-1));
 diplomaModal?.querySelector('.diploma-next')?.addEventListener('click',()=>showDiploma(diplomaIndex+1));
 diplomaDots.forEach((dot,index)=>dot.addEventListener('click',()=>showDiploma(index)));
+// Reuse each image as a soft backdrop so all aspect ratios feel intentional.
+diplomaPhysicalSlides.forEach(slide=>{
+  const image=slide.querySelector('img');
+  if(image)slide.style.setProperty('--slide-image',`url("${image.getAttribute('src')}")`);
+});
 let diplomaScrollFrame;
 diplomaViewport?.addEventListener('scroll',()=>{
   cancelAnimationFrame(diplomaScrollFrame);
@@ -212,6 +234,14 @@ function showReview(index,direction=1){
 let reviewTimer=reviewSlides.length>1?setInterval(()=>showReview(reviewIndex+1,1),5600):null;
 function manualReview(step){if(reviewTimer)clearInterval(reviewTimer);showReview(reviewIndex+step,step);if(reviewSlides.length>1)reviewTimer=setInterval(()=>showReview(reviewIndex+1,1),5600)}
 next?.addEventListener('click',()=>manualReview(1));prev?.addEventListener('click',()=>manualReview(-1));
+
+// FAQ behaves as a true accordion; mobile starts fully collapsed for scanning.
+const faqItems=[...document.querySelectorAll('.accordion details')];
+if(matchMedia('(max-width: 600px)').matches)faqItems.forEach(item=>item.open=false);
+faqItems.forEach(item=>item.addEventListener('toggle',()=>{
+  if(!item.open)return;
+  faqItems.forEach(other=>{if(other!==item)other.open=false});
+}));
 
 // Official contact destinations supplied by the client.
 document.querySelectorAll('.whatsapp-float').forEach(link=>link.href='https://wa.me/573171398481?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20valoraci%C3%B3n%20con%20el%20Dr.%20Daniel%20Medina');
