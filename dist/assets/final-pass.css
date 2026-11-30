@@ -98,6 +98,7 @@
 .accent-dark{color:#fff;text-shadow:0 0 1px rgba(255,255,255,.35)}
 .accent-dark:before{top:48%;bottom:auto;height:1.38em;left:-.1em;right:-.1em;transform:translateY(-50%) rotate(-1.2deg);border-radius:50% / 55%}
 .hero-photo{min-height:570px}
+.hero-photo:after{display:none}
 
 .review-collapsible{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
 .review-collapsible.expanded{display:block}
