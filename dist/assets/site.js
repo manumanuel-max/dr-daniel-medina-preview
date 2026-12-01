@@ -62,7 +62,7 @@ function escapeProcedureText(value=''){
   return value.replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 }
 function cleanProcedureText(value=''){
-  return value.replace(/^(Título en la página|Intro en la página|Texto corto|Texto|Frase):\s*/i,'').replace(/^\[|\]$/g,'').trim();
+  return value.replace(/^\s*\d+\.\s*/,'').replace(/^(Título en la página|Intro en la página|Texto corto|Texto|Frase):\s*/i,'').replace(/^\[|\]$/g,'').trim();
 }
 function approvedDetailGroups(key,data){
   if(language!=='es')return null;
@@ -82,11 +82,17 @@ function approvedDetailGroups(key,data){
 }
 function renderApprovedDetails(groups){
   return groups.map((group,index)=>{
+    const isFaq=/preguntas frecuentes/i.test(cleanProcedureText(group.title));
     const blocks=group.blocks.map(block=>{
       if(block.type==='subhead')return `<h4>${escapeProcedureText(cleanProcedureText(block.text))}</h4>`;
       if(block.type==='list')return `<ul>${block.items.filter(item=>!/^Para la web/i.test(item)).map(item=>`<li>${escapeProcedureText(cleanProcedureText(item))}</li>`).join('')}</ul>`;
       if(/^Para la web/i.test(block.text))return '';
-      return `<p>${escapeProcedureText(cleanProcedureText(block.text))}</p>`;
+      const text=cleanProcedureText(block.text);
+      if(isFaq&&text.includes('?')){
+        const questionEnd=text.indexOf('?')+1;
+        return `<p class="procedure-faq-item"><strong>${escapeProcedureText(text.slice(0,questionEnd))}</strong><span>${escapeProcedureText(text.slice(questionEnd).trim())}</span></p>`;
+      }
+      return `<p>${escapeProcedureText(text)}</p>`;
     }).join('');
     if(!blocks)return '';
     return `<details class="procedure-detail-group"${index===0?' open':''}><summary>${escapeProcedureText(cleanProcedureText(group.title))}</summary><div class="procedure-detail-content">${blocks}</div></details>`;
