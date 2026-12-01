@@ -3195,6 +3195,140 @@ Object.assign(window.approvedProcedureDetails,{
   ]
 });
 
+window.approvedProcedureDetails['Abdominoplastia']=[
+  {
+    "title": "Abdominoplastia",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Abdominoplastia en Bogotá"
+      },
+      {
+        "type": "p",
+        "text": "Frase: Cuando el cambio que buscas va más allá de la grasa localizada."
+      },
+      {
+        "type": "p",
+        "text": "La abdominoplastia trata el exceso de piel y algunas alteraciones de la pared abdominal para mejorar el contorno del abdomen."
+      },
+      {
+        "type": "subhead",
+        "text": "¿Qué es la abdominoplastia?"
+      },
+      {
+        "type": "p",
+        "text": "Es una cirugía que retira la piel sobrante del abdomen y, cuando está indicado, repara la separación de los músculos rectos abdominales (diástasis) uniendo su fascia. Según tu caso puede ser minilipectomía, lipectomía reversa o lipectomía completa."
+      },
+      {
+        "type": "p",
+        "text": "Se considera en personas con cambios en el abdomen después de embarazos, cambios importantes de peso o pérdida de elasticidad de la piel."
+      },
+      {
+        "type": "subhead",
+        "text": "La diferencia: no todo abdomen necesita una liposucción"
+      },
+      {
+        "type": "list",
+        "items": [
+          "La liposucción retira depósitos de grasa.",
+          "La abdominoplastia trata sobre todo la piel sobrante y puede corregir la pared abdominal.",
+          "En algunos casos ambos procedimientos se combinan.",
+          "La elección depende de la valoración médica."
+        ]
+      },
+      {
+        "type": "subhead",
+        "text": "Zonas que trata"
+      },
+      {
+        "type": "p",
+        "text": "Abdomen superior e inferior, exceso de piel abdominal y diástasis de rectos cuando hay indicación de corregirla."
+      },
+      {
+        "type": "subhead",
+        "text": "Datos rápidos"
+      },
+      {
+        "type": "p",
+        "text": "Dato"
+      },
+      {
+        "type": "p",
+        "text": "Para la web"
+      },
+      {
+        "type": "p",
+        "text": "Duración de la cirugía"
+      },
+      {
+        "type": "p",
+        "text": "[4 horas]"
+      },
+      {
+        "type": "p",
+        "text": "Anestesia"
+      },
+      {
+        "type": "p",
+        "text": "[general]"
+      },
+      {
+        "type": "p",
+        "text": "Hospitalización"
+      },
+      {
+        "type": "p",
+        "text": "[1 noche mandatorio]"
+      },
+      {
+        "type": "p",
+        "text": "Regreso al trabajo"
+      },
+      {
+        "type": "p",
+        "text": "[7-10 dias]"
+      },
+      {
+        "type": "p",
+        "text": "Uso de faja"
+      },
+      {
+        "type": "p",
+        "text": "24 horas al día durante 2 meses"
+      },
+      {
+        "type": "p",
+        "text": "Resultado final"
+      },
+      {
+        "type": "p",
+        "text": "hasta 12 meses, cuando madura la cicatriz]"
+      },
+      {
+        "type": "subhead",
+        "text": "Seguridad"
+      },
+      {
+        "type": "p",
+        "text": "La valoración revisa tu estado de salud, tus cirugías anteriores, tu riesgo de trombosis, cómo cicatrizas y tus expectativas sobre las cicatrices."
+      },
+      {
+        "type": "subhead",
+        "text": "Recuperación y resultados"
+      },
+      {
+        "type": "p",
+        "text": "La recuperación incluye restricciones temporales de actividad y controles médicos. La inflamación baja poco a poco, mientras las cicatrices siguen mejorando durante meses."
+      },
+      {
+        "type": "p",
+        "text": "Galería de antes y después, con autorización de cada paciente."
+      }
+    ]
+  }
+];
+
+
 Object.assign(window.approvedProcedureDetails,{
   "Cirugía de lipedema": [
     {

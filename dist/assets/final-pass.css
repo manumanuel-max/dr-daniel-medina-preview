@@ -193,6 +193,9 @@
 .procedure-modal .procedure-faq-item{display:grid;gap:.22rem;margin:.85rem 0}
 .procedure-modal .procedure-faq-item strong{display:block;color:#252525;font-family:var(--sans);font-size:.92rem;font-weight:700;line-height:1.45}
 .procedure-modal .procedure-faq-item span{display:block}
+.procedure-modal .procedure-key-label{color:#292929;font-family:var(--sans);font-weight:700}
+.procedure-modal .procedure-data-label{margin-top:.85rem;margin-bottom:.15rem;color:#292929}
+.procedure-modal .procedure-data-label+ p{margin-top:.1rem}
 .procedure-modal .procedure-detail-group summary:focus-visible{outline:2px solid #595959;outline-offset:3px;border-radius:4px}
 .procedure-modal .modal-detail:has(.procedure-detail-group){display:block;margin-top:1.4rem}
 

@@ -64,6 +64,14 @@ function escapeProcedureText(value=''){
 function cleanProcedureText(value=''){
   return value.replace(/^\s*\d+\.\s*/,'').replace(/^(Título en la página|Intro en la página|Texto corto|Texto|Frase):\s*/i,'').replace(/^\[|\]$/g,'').trim();
 }
+function formatProcedureEmphasis(value=''){
+  const text=cleanProcedureText(value);
+  const colon=text.indexOf(':');
+  if(colon>0&&colon<64){
+    return `<strong class="procedure-key-label">${escapeProcedureText(text.slice(0,colon+1))}</strong> ${escapeProcedureText(text.slice(colon+1).trim())}`;
+  }
+  return escapeProcedureText(text);
+}
 function approvedDetailGroups(key,data){
   if(language!=='es')return null;
   const sourceKey=key.startsWith('secondary-')?(procedureDetailAliases[data.title.es]||data.title.es):key;
@@ -83,16 +91,18 @@ function approvedDetailGroups(key,data){
 function renderApprovedDetails(groups){
   return groups.map((group,index)=>{
     const isFaq=/preguntas frecuentes/i.test(cleanProcedureText(group.title));
-    const blocks=group.blocks.map(block=>{
+    const isDataGroup=/datos (clave|rápidos)/i.test(cleanProcedureText(group.title));
+    const blocks=group.blocks.map((block,blockIndex)=>{
       if(block.type==='subhead')return `<h4>${escapeProcedureText(cleanProcedureText(block.text))}</h4>`;
-      if(block.type==='list')return `<ul>${block.items.filter(item=>!/^Para la web/i.test(item)).map(item=>`<li>${escapeProcedureText(cleanProcedureText(item))}</li>`).join('')}</ul>`;
-      if(/^Para la web/i.test(block.text))return '';
+      if(block.type==='list')return `<ul>${block.items.filter(item=>!/^Para la web/i.test(item)).map(item=>`<li>${formatProcedureEmphasis(item)}</li>`).join('')}</ul>`;
+      if(/^(Para la web|Dato$)/i.test(block.text))return '';
       const text=cleanProcedureText(block.text);
+      if(isDataGroup&&block.type==='p'&&blockIndex%2===0)return `<p class="procedure-data-label"><strong>${escapeProcedureText(text)}</strong></p>`;
       if(isFaq&&text.includes('?')){
         const questionEnd=text.indexOf('?')+1;
         return `<p class="procedure-faq-item"><strong>${escapeProcedureText(text.slice(0,questionEnd))}</strong><span>${escapeProcedureText(text.slice(questionEnd).trim())}</span></p>`;
       }
-      return `<p>${escapeProcedureText(text)}</p>`;
+      return `<p>${formatProcedureEmphasis(text)}</p>`;
     }).join('');
     if(!blocks)return '';
     return `<details class="procedure-detail-group"${index===0?' open':''}><summary>${escapeProcedureText(cleanProcedureText(group.title))}</summary><div class="procedure-detail-content">${blocks}</div></details>`;
