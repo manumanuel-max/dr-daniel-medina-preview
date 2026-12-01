@@ -62,7 +62,9 @@ function openProcedure(key){
       const base=file.replace(/\.jpg$/,'');
       return ['before','after'].map(stage=>{
         const label=language==='es'?(stage==='before'?'Antes':'Después'):(stage==='before'?'Before':'After');
-        return `<figure class="result-photo result-photo-${stage}"><div class="result-photo-crop"><img src="assets/results/${base}-${stage}.webp" alt="${label}, resultado ${index+1}" loading="lazy"><span>${label}</span></div></figure>`;
+        const action=language==='es'?(stage==='before'?'Ver después':'Ver antes'):(stage==='before'?'See after':'See before');
+        const direction=stage==='before'?'next':'prev';
+        return `<figure class="result-photo result-photo-${stage}"><div class="result-photo-crop"><img src="assets/results/${base}-${stage}.webp" alt="${label}, resultado ${index+1}" loading="lazy"><span>${label}</span><button class="result-toggle" type="button" data-result-direction="${direction}">${stage==='before'?'→':'←'} ${action}</button></div></figure>`;
       });
     }).join('');
   }else{
@@ -76,6 +78,13 @@ modal?.querySelector('.modal-close')?.addEventListener('click',()=>modal.close()
 modal?.addEventListener('click',e=>{if(e.target===modal)modal.close()});
 modal?.addEventListener('close',()=>{document.body.style.overflow=''});
 modal?.querySelector('.modal-copy .button')?.addEventListener('click',()=>modal.close());
+modal?.querySelector('.modal-gallery')?.addEventListener('click',event=>{
+  const button=event.target.closest('[data-result-direction]');
+  if(!button)return;
+  const current=button.closest('.result-photo');
+  const target=button.dataset.resultDirection==='next'?current?.nextElementSibling:current?.previousElementSibling;
+  target?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});
+});
 
 const next=document.querySelector('.review-next'),prev=document.querySelector('.review-prev');
 
