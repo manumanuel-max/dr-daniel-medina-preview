@@ -1,0 +1,48 @@
+name: Weekly SEO and GEO maintenance
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Mondays at 8:00 a.m. in Bogota (UTC-5).
+    - cron: "0 13 * * 1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-seo-geo
+  cancel-in-progress: false
+
+jobs:
+  maintain:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Rebuild approved structured content
+        run: node scripts/build-content.mjs
+
+      - name: Audit SEO and GEO
+        run: node scripts/audit-seo-geo.mjs
+
+      - name: Upload the audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-geo-report
+          path: seo-geo-report.md
+          retention-days: 90
+
+      - name: Commit safe generated updates
+        run: |
+          git config user.name "SEO and GEO Bot"
+          git config user.email "seo-geo-bot@users.noreply.github.com"
+          git add dist/index.html
+          git diff --cached --quiet || git commit -m "Maintain SEO and GEO structured content"
+          git push

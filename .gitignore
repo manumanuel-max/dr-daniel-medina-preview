@@ -1,6 +1,7 @@
 .DS_Store
 Thumbs.db
 *.log
+seo-geo-report.md
 .vercel
 .env
 .env.*

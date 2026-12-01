@@ -50,6 +50,17 @@ Nunca se deben guardar credenciales en archivos del repositorio.
 - `llms.txt` con identidad, servicios, credenciales y fuentes canónicas.
 - Reseñas renderizadas en el HTML para que buscadores y asistentes no dependan únicamente de JavaScript.
 
+## Mantenimiento semanal independiente
+
+GitHub Actions ejecuta `.github/workflows/weekly-seo-geo.yml` todos los lunes a las 8:00 a. m. de Bogotá. El flujo no depende de ChatGPT ni de un computador encendido:
+
+- regenera el contenido estructurado aprobado desde los datos del repositorio;
+- audita metadatos, URL canónica, Open Graph, Twitter Cards, encabezados, JSON-LD, recursos, `robots.txt`, `sitemap.xml` y `llms.txt`;
+- guarda el reporte como artefacto de GitHub durante 90 días;
+- crea un commit únicamente cuando el generador produce un cambio real.
+
+También se puede ejecutar manualmente en **GitHub → Actions → Weekly SEO and GEO maintenance → Run workflow**.
+
 Antes de conectar el dominio definitivo, se deben reemplazar las URLs del preview en `index.html`, `robots.txt`, `sitemap.xml`, `llms.txt` y `scripts/build-content.mjs`.
 
 ## Contenido pendiente antes del lanzamiento
