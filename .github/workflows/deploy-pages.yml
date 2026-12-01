@@ -1,0 +1,39 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "dist/**"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Publish dist to gh-pages
+        run: |
+          git config user.name "GitHub Pages Bot"
+          git config user.email "pages-bot@users.noreply.github.com"
+          git fetch origin gh-pages:gh-pages
+          git worktree add "$RUNNER_TEMP/gh-pages" gh-pages
+          git -C "$RUNNER_TEMP/gh-pages" rm -r .
+          cp -a dist/. "$RUNNER_TEMP/gh-pages/"
+          touch "$RUNNER_TEMP/gh-pages/.nojekyll"
+          git -C "$RUNNER_TEMP/gh-pages" add --all
+          git -C "$RUNNER_TEMP/gh-pages" diff --cached --quiet || git -C "$RUNNER_TEMP/gh-pages" commit -m "Deploy current site from main"
+          git -C "$RUNNER_TEMP/gh-pages" push origin gh-pages

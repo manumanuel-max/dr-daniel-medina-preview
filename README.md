@@ -22,6 +22,8 @@ En Vercel usa:
 - Build command: vacío
 - Output directory: `dist`
 
+GitHub Pages se publica automáticamente desde `dist/` mediante `.github/workflows/deploy-pages.yml`. Cada cambio de la página que llegue a `main` actualiza la rama `gh-pages` y el preview público.
+
 ## Reseñas y actualización automática
 
 Las reseñas visibles y sus datos estructurados se generan desde `dist/data/reviews.json`:
