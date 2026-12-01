@@ -49,12 +49,56 @@ const procedures={
 };
 
 const modal=document.querySelector('#procedure-modal');
+const procedureDetailAliases={
+  'Mamoplastia de aumento':'Aumento mamario',
+  'Pexia mamaria con o sin implantes':'Levantamiento mamario',
+  'Resección de ginecomastia masculina':'Ginecomastia',
+  'Cirugía de párpados (blefaroplastia)':'Blefaroplastia',
+  'Toxina botulínica (Botox)':'Toxina botulínica',
+  'Bioestimuladores de colágeno':'Bioestimulación de colágeno',
+  'Plasma rico en plaquetas (PRP)':'Plasma rico en plaquetas'
+};
+function escapeProcedureText(value=''){
+  return value.replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+function cleanProcedureText(value=''){
+  return value.replace(/^(Título en la página|Intro en la página|Texto corto|Texto|Frase):\s*/i,'').replace(/^\[|\]$/g,'').trim();
+}
+function approvedDetailGroups(key,data){
+  if(language!=='es')return null;
+  const sourceKey=key.startsWith('secondary-')?(procedureDetailAliases[data.title.es]||data.title.es):key;
+  const source=window.approvedProcedureDetails?.[sourceKey];
+  if(!source?.length)return null;
+  if(source.length>1)return source;
+  const groups=[];let current={title:'Información general',blocks:[]};
+  source[0].blocks.forEach(block=>{
+    if(block.type==='subhead'){
+      if(current.blocks.length)groups.push(current);
+      current={title:block.text,blocks:[]};
+    }else current.blocks.push(block);
+  });
+  if(current.blocks.length)groups.push(current);
+  return groups;
+}
+function renderApprovedDetails(groups){
+  return groups.map((group,index)=>{
+    const blocks=group.blocks.map(block=>{
+      if(block.type==='subhead')return `<h4>${escapeProcedureText(cleanProcedureText(block.text))}</h4>`;
+      if(block.type==='list')return `<ul>${block.items.filter(item=>!/^Para la web/i.test(item)).map(item=>`<li>${escapeProcedureText(cleanProcedureText(item))}</li>`).join('')}</ul>`;
+      if(/^Para la web/i.test(block.text))return '';
+      return `<p>${escapeProcedureText(cleanProcedureText(block.text))}</p>`;
+    }).join('');
+    if(!blocks)return '';
+    return `<details class="procedure-detail-group"${index===0?' open':''}><summary>${escapeProcedureText(cleanProcedureText(group.title))}</summary><div class="procedure-detail-content">${blocks}</div></details>`;
+  }).join('');
+}
 function openProcedure(key){
   const data=procedures[key]; if(!modal||!data)return;
   modal.querySelector('.modal-kicker').textContent=data.kicker[language];
   modal.querySelector('.modal-title').textContent=data.title[language];
   modal.querySelector('.modal-intro').textContent=data.intro[language];
-  modal.querySelector('.modal-detail').innerHTML=data.sections.map(s=>`<section><strong>${s.title[language]}</strong><p>${s.body[language]}</p></section>`).join('');
+  const approvedGroups=approvedDetailGroups(key,data);
+  modal.querySelector('.modal-detail').innerHTML=approvedGroups?renderApprovedDetails(approvedGroups):data.sections.map(s=>`<section><strong>${s.title[language]}</strong><p>${s.body[language]}</p></section>`).join('');
   const gallery=modal.querySelector('.modal-gallery');
   if(data.gallery?.length){
     gallery.classList.add('has-results');
