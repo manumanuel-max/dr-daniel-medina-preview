@@ -20,6 +20,7 @@ const procedures={
     kicker:{es:'Body definition',en:'Body definition'},
     title:{es:'Liposucción 360 de alta definición (HD) en Bogotá',en:'360 high-definition (HD) liposuction in Bogotá'},
     intro:{es:'Retira la grasa localizada y define el contorno natural de tu músculo, con un plan hecho para tu cuerpo por un cirujano plástico certificado.',en:'Remove localized fat and define your muscles’ natural contours with a plan designed for your body by a certified plastic surgeon.'},
+    gallery:['lipo-hd-1.jpg','lipo-hd-2.jpg','lipo-hd-3.jpg','lipo-hd-4.jpg','lipo-hd-male-1.jpg','lipo-hd-male-2.jpg'],
     sections:[
       {title:{es:'¿Qué es la liposucción HD?',en:'What is HD liposuction?'},body:{es:'La liposucción HD es una cirugía en la que retiramos el exceso de grasa profunda y, en las zonas donde se marcan los músculos, definimos sus sombras naturales. Así logramos un cuerpo esculpido y atlético, acorde con tu actividad física.',en:'HD liposuction removes excess deep fat and defines the natural shadows in areas where muscles are visible, creating a sculpted, athletic contour suited to your level of physical activity.'}},
       {title:{es:'Tecnologías',en:'Technologies'},body:{es:'Combino tres tecnologías: VASER, que ablanda la grasa con ultrasonido; MicroAire, una cánula con vibración que facilita un trabajo suave y uniforme; y tecnología de retracción, que ayuda a que la piel se adapte al nuevo contorno.',en:'Three technologies are combined: VASER ultrasound, MicroAire power-assisted cannula and skin-retraction technology to help the skin adapt to the new contour.'}},
@@ -38,6 +39,7 @@ const procedures={
   mom:{
     kicker:{es:'Athletic Mom',en:'Athletic Mom'},title:{es:'Mommy makeover',en:'Mommy makeover'},
     intro:{es:'Recupera tu abdomen firme y la posición de tus mamas después de la maternidad, con una técnica especial pensada para recuperar las características atléticas que tenías antes del embarazo.',en:'Restore abdominal firmness and breast position after motherhood with a technique designed to recover the athletic characteristics you had before pregnancy.'},
+    gallery:['mommy-1.jpg','mommy-2.jpg','mommy-3.jpg'],
     sections:[
       {title:{es:'¿Qué es Athletic Mom?',en:'What is Athletic Mom?'},body:{es:'El Mommy Makeover es una combinación de cirugías, en un solo tiempo quirúrgico, que corrige los cambios que dejan el embarazo y la lactancia: piel sobrante y flacidez en el abdomen, diástasis, grasa localizada y pérdida de volumen o caída de las mamas.',en:'A Mommy Makeover combines surgeries in a single operative session to address changes from pregnancy and breastfeeding, including excess abdominal skin, diastasis, localized fat and breast volume loss or sagging.'}},
       {title:{es:'Abdomen',en:'Abdomen'},body:{es:'Con la técnica Athletic Mom buscamos un abdomen atlético. Unimos los músculos separados, retiramos la piel sobrante con la técnica que necesite tu abdomen y combinamos la cirugía con liposucción HD para marcar las sombras naturales del abdomen y la cintura.',en:'Athletic Mom seeks an athletic abdomen by repairing separated muscles, removing excess skin with the appropriate technique and combining surgery with HD liposuction to define natural abdominal and waist contours.'}},
@@ -47,12 +49,90 @@ const procedures={
 };
 
 const modal=document.querySelector('#procedure-modal');
+const procedureDetailAliases={
+  'Mamoplastia de aumento':'Aumento mamario',
+  'Pexia mamaria con o sin implantes':'Levantamiento mamario',
+  'Resección de ginecomastia masculina':'Ginecomastia',
+  'Cirugía de párpados (blefaroplastia)':'Blefaroplastia',
+  'Toxina botulínica (Botox)':'Toxina botulínica',
+  'Bioestimuladores de colágeno':'Bioestimulación de colágeno',
+  'Plasma rico en plaquetas (PRP)':'Plasma rico en plaquetas'
+};
+function escapeProcedureText(value=''){
+  return value.replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+function cleanProcedureText(value=''){
+  return value.replace(/^\s*\d+\.\s*/,'').replace(/^(Título en la página|Intro en la página|Texto corto|Texto|Frase):\s*/i,'').replace(/^\[|\]$/g,'').trim();
+}
+function formatProcedureEmphasis(value=''){
+  const text=cleanProcedureText(value);
+  const colon=text.indexOf(':');
+  const label=colon>0?text.slice(0,colon).trim():'';
+  const approvedLabel=/^(VASER|MicroAire|Tecnología de retracción|Duración(?: de la cirugía)?|Tipo de anestesia|Anestesia|Hospitalización|Regreso al trabajo|Regreso al ejercicio|Uso de faja|Resultado final(?: visible)?|Cirugía primaria|Cirugía secundaria|Valoración virtual|Plan y fechas|Exámenes y valoración presencial|Cirugía y controles|Regreso a casa|Tiempo de estadía|Vuelo de regreso|Acompañante|Alojamiento y traslados|Idioma|Pagos|Zonas tratadas)$/i.test(label);
+  if(approvedLabel){
+    return `<strong class="procedure-key-label">${escapeProcedureText(text.slice(0,colon+1))}</strong> ${escapeProcedureText(text.slice(colon+1).trim())}`;
+  }
+  return escapeProcedureText(text);
+}
+function approvedDetailGroups(key,data){
+  if(language!=='es')return null;
+  const sourceKey=key.startsWith('secondary-')?(procedureDetailAliases[data.title.es]||data.title.es):key;
+  const source=window.approvedProcedureDetails?.[sourceKey];
+  if(!source?.length)return null;
+  if(source.length>1)return source;
+  const groups=[];let current={title:'Información general',blocks:[]};
+  source[0].blocks.forEach(block=>{
+    if(block.type==='subhead'){
+      if(current.blocks.length)groups.push(current);
+      current={title:block.text,blocks:[]};
+    }else current.blocks.push(block);
+  });
+  if(current.blocks.length)groups.push(current);
+  return groups;
+}
+function renderApprovedDetails(groups){
+  return groups.map((group,index)=>{
+    const isFaq=/preguntas frecuentes/i.test(cleanProcedureText(group.title));
+    const isDataGroup=/datos (clave|rápidos)/i.test(cleanProcedureText(group.title));
+    const blocks=group.blocks.map((block,blockIndex)=>{
+      if(block.type==='subhead')return `<h4>${escapeProcedureText(cleanProcedureText(block.text))}</h4>`;
+      if(block.type==='list')return `<ul>${block.items.filter(item=>!/^Para la web/i.test(item)).map(item=>`<li>${formatProcedureEmphasis(item)}</li>`).join('')}</ul>`;
+      if(/^(Para la web|Dato$)/i.test(block.text))return '';
+      const text=cleanProcedureText(block.text);
+      if(isDataGroup&&block.type==='p'&&blockIndex%2===0)return `<p class="procedure-data-label"><strong>${escapeProcedureText(text)}</strong></p>`;
+      if(isFaq&&text.includes('?')){
+        const questionEnd=text.indexOf('?')+1;
+        return `<p class="procedure-faq-item"><strong>${escapeProcedureText(text.slice(0,questionEnd))}</strong><span>${escapeProcedureText(text.slice(questionEnd).trim())}</span></p>`;
+      }
+      return `<p>${formatProcedureEmphasis(text)}</p>`;
+    }).join('');
+    if(!blocks)return '';
+    return `<details class="procedure-detail-group"${index===0?' open':''}><summary>${escapeProcedureText(cleanProcedureText(group.title))}</summary><div class="procedure-detail-content">${blocks}</div></details>`;
+  }).join('');
+}
 function openProcedure(key){
   const data=procedures[key]; if(!modal||!data)return;
   modal.querySelector('.modal-kicker').textContent=data.kicker[language];
   modal.querySelector('.modal-title').textContent=data.title[language];
   modal.querySelector('.modal-intro').textContent=data.intro[language];
-  modal.querySelector('.modal-detail').innerHTML=data.sections.map(s=>`<section><strong>${s.title[language]}</strong><p>${s.body[language]}</p></section>`).join('');
+  const approvedGroups=approvedDetailGroups(key,data);
+  modal.querySelector('.modal-detail').innerHTML=approvedGroups?renderApprovedDetails(approvedGroups):data.sections.map(s=>`<section><strong>${s.title[language]}</strong><p>${s.body[language]}</p></section>`).join('');
+  const gallery=modal.querySelector('.modal-gallery');
+  if(data.gallery?.length){
+    gallery.classList.add('has-results');
+    gallery.innerHTML=data.gallery.flatMap((file,index)=>{
+      const base=file.replace(/\.jpg$/,'');
+      return ['before','after'].map(stage=>{
+        const label=language==='es'?(stage==='before'?'Antes':'Después'):(stage==='before'?'Before':'After');
+        const action=language==='es'?(stage==='before'?'Ver después':'Ver antes'):(stage==='before'?'See after':'See before');
+        const direction=stage==='before'?'next':'prev';
+        return `<figure class="result-photo result-photo-${stage}"><div class="result-photo-crop"><img src="assets/results/${base}-${stage}.webp" alt="${label}, resultado ${index+1}" loading="lazy"><span>${label}</span><button class="result-toggle" type="button" data-result-direction="${direction}">${stage==='before'?'→':'←'} ${action}</button></div></figure>`;
+      });
+    }).join('');
+  }else{
+    gallery.classList.remove('has-results');
+    gallery.innerHTML='<figure class="modal-main-image"><img src="assets/doctor-surgery.jpg" alt="Dr. Daniel Medina en quirófano"><figcaption>Imágenes de consultorio y quirófano</figcaption></figure><figure><img src="assets/doctor-portrait.jpg" alt="Dr. Daniel Medina"><figcaption>Valoración y planeación</figcaption></figure>';
+  }
   modal.showModal(); document.body.style.overflow='hidden';
 }
 document.querySelectorAll('[data-procedure]').forEach(card=>card.addEventListener('click',()=>openProcedure(card.dataset.procedure)));
@@ -60,6 +140,13 @@ modal?.querySelector('.modal-close')?.addEventListener('click',()=>modal.close()
 modal?.addEventListener('click',e=>{if(e.target===modal)modal.close()});
 modal?.addEventListener('close',()=>{document.body.style.overflow=''});
 modal?.querySelector('.modal-copy .button')?.addEventListener('click',()=>modal.close());
+modal?.querySelector('.modal-gallery')?.addEventListener('click',event=>{
+  const button=event.target.closest('[data-result-direction]');
+  if(!button)return;
+  const current=button.closest('.result-photo');
+  const target=button.dataset.resultDirection==='next'?current?.nextElementSibling:current?.previousElementSibling;
+  target?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});
+});
 
 const next=document.querySelector('.review-next'),prev=document.querySelector('.review-prev');
 
@@ -119,6 +206,10 @@ const approvedSecondary={
   'Skinboosters e hidratación profunda':{es:['Hidratación y calidad de la piel desde un enfoque personalizado.','Los skinboosters comprenden diferentes formulaciones y técnicas destinadas a mejorar determinadas características de hidratación y apariencia cutánea.'],en:['Personalized hydration and skin quality.','Skinboosters include different formulations and techniques intended to improve selected aspects of skin hydration and appearance.']},
   'Tratamientos para mejorar la calidad y textura de la piel':{es:['El cuidado de la piel comienza por comprender sus necesidades.','La apariencia cutánea puede verse influida por el envejecimiento, la exposición solar, el acné, la hidratación y otras condiciones individuales.'],en:['Skin care begins with understanding its needs.','Skin appearance may be influenced by aging, sun exposure, acne, hydration and other individual conditions.']}
 };
+const secondaryGalleries={
+  'Pexia mamaria con o sin implantes':['pexia-1.jpg','pexia-2.jpg','pexia-3.jpg'],
+  'Bichectomía':['bichectomia-1.jpg']
+};
 document.querySelectorAll('.procedure-links li').forEach((item,index)=>{
   const slug=`secondary-${index}`;
   const category=item.closest('.category-panel')?.querySelector('h2')?.textContent||'';
@@ -128,6 +219,7 @@ document.querySelectorAll('.procedure-links li').forEach((item,index)=>{
   procedures[slug]={
     kicker:{es:category,en:category},title:{es:title,en:title},
     intro:{es:approved.es[0],en:approved.en[0]},
+    gallery:secondaryGalleries[title]||[],
     sections:[
       {title:{es:category,en:category},body:{es:approved.es[1],en:approved.en[1]}}
     ]
@@ -162,6 +254,8 @@ function setDiplomaState(index){
   diplomaIndex=(index+diplomaSlides.length)%diplomaSlides.length;
   diplomaDots.forEach((dot,i)=>{dot.classList.toggle('active',i===diplomaIndex);dot.toggleAttribute('aria-current',i===diplomaIndex)});
   diplomaModal.querySelector('#diploma-counter').textContent=`${diplomaIndex+1} / ${diplomaSlides.length}`;
+  const description=diplomaModal.querySelector('#diploma-description');
+  if(description)description.textContent=diplomaSlides[diplomaIndex]?.dataset[language==='es'?'titleEs':'titleEn']||'';
 }
 function showDiploma(index,behavior='quick'){
   if(!diplomaViewport||!diplomaSlides.length)return;
