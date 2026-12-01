@@ -20,6 +20,7 @@ const procedures={
     kicker:{es:'Body definition',en:'Body definition'},
     title:{es:'Liposucción 360 de alta definición (HD) en Bogotá',en:'360 high-definition (HD) liposuction in Bogotá'},
     intro:{es:'Retira la grasa localizada y define el contorno natural de tu músculo, con un plan hecho para tu cuerpo por un cirujano plástico certificado.',en:'Remove localized fat and define your muscles’ natural contours with a plan designed for your body by a certified plastic surgeon.'},
+    gallery:['lipo-hd-1.jpg','lipo-hd-2.jpg','lipo-hd-3.jpg','lipo-hd-4.jpg','lipo-hd-male-1.jpg','lipo-hd-male-2.jpg'],
     sections:[
       {title:{es:'¿Qué es la liposucción HD?',en:'What is HD liposuction?'},body:{es:'La liposucción HD es una cirugía en la que retiramos el exceso de grasa profunda y, en las zonas donde se marcan los músculos, definimos sus sombras naturales. Así logramos un cuerpo esculpido y atlético, acorde con tu actividad física.',en:'HD liposuction removes excess deep fat and defines the natural shadows in areas where muscles are visible, creating a sculpted, athletic contour suited to your level of physical activity.'}},
       {title:{es:'Tecnologías',en:'Technologies'},body:{es:'Combino tres tecnologías: VASER, que ablanda la grasa con ultrasonido; MicroAire, una cánula con vibración que facilita un trabajo suave y uniforme; y tecnología de retracción, que ayuda a que la piel se adapte al nuevo contorno.',en:'Three technologies are combined: VASER ultrasound, MicroAire power-assisted cannula and skin-retraction technology to help the skin adapt to the new contour.'}},
@@ -38,6 +39,7 @@ const procedures={
   mom:{
     kicker:{es:'Athletic Mom',en:'Athletic Mom'},title:{es:'Mommy makeover',en:'Mommy makeover'},
     intro:{es:'Recupera tu abdomen firme y la posición de tus mamas después de la maternidad, con una técnica especial pensada para recuperar las características atléticas que tenías antes del embarazo.',en:'Restore abdominal firmness and breast position after motherhood with a technique designed to recover the athletic characteristics you had before pregnancy.'},
+    gallery:['mommy-1.jpg','mommy-2.jpg','mommy-3.jpg'],
     sections:[
       {title:{es:'¿Qué es Athletic Mom?',en:'What is Athletic Mom?'},body:{es:'El Mommy Makeover es una combinación de cirugías, en un solo tiempo quirúrgico, que corrige los cambios que dejan el embarazo y la lactancia: piel sobrante y flacidez en el abdomen, diástasis, grasa localizada y pérdida de volumen o caída de las mamas.',en:'A Mommy Makeover combines surgeries in a single operative session to address changes from pregnancy and breastfeeding, including excess abdominal skin, diastasis, localized fat and breast volume loss or sagging.'}},
       {title:{es:'Abdomen',en:'Abdomen'},body:{es:'Con la técnica Athletic Mom buscamos un abdomen atlético. Unimos los músculos separados, retiramos la piel sobrante con la técnica que necesite tu abdomen y combinamos la cirugía con liposucción HD para marcar las sombras naturales del abdomen y la cintura.',en:'Athletic Mom seeks an athletic abdomen by repairing separated muscles, removing excess skin with the appropriate technique and combining surgery with HD liposuction to define natural abdominal and waist contours.'}},
@@ -53,6 +55,14 @@ function openProcedure(key){
   modal.querySelector('.modal-title').textContent=data.title[language];
   modal.querySelector('.modal-intro').textContent=data.intro[language];
   modal.querySelector('.modal-detail').innerHTML=data.sections.map(s=>`<section><strong>${s.title[language]}</strong><p>${s.body[language]}</p></section>`).join('');
+  const gallery=modal.querySelector('.modal-gallery');
+  if(data.gallery?.length){
+    gallery.classList.add('has-results');
+    gallery.innerHTML=data.gallery.map((file,index)=>`<figure class="result-photo"><div class="result-photo-crop"><img src="assets/results/${file}" alt="${language==='es'?'Resultado antes y después':'Before and after result'} ${index+1}" loading="lazy"></div></figure>`).join('');
+  }else{
+    gallery.classList.remove('has-results');
+    gallery.innerHTML='<figure class="modal-main-image"><img src="assets/doctor-surgery.jpg" alt="Dr. Daniel Medina en quirófano"><figcaption>Imágenes de consultorio y quirófano</figcaption></figure><figure><img src="assets/doctor-portrait.jpg" alt="Dr. Daniel Medina"><figcaption>Valoración y planeación</figcaption></figure>';
+  }
   modal.showModal(); document.body.style.overflow='hidden';
 }
 document.querySelectorAll('[data-procedure]').forEach(card=>card.addEventListener('click',()=>openProcedure(card.dataset.procedure)));
@@ -119,6 +129,10 @@ const approvedSecondary={
   'Skinboosters e hidratación profunda':{es:['Hidratación y calidad de la piel desde un enfoque personalizado.','Los skinboosters comprenden diferentes formulaciones y técnicas destinadas a mejorar determinadas características de hidratación y apariencia cutánea.'],en:['Personalized hydration and skin quality.','Skinboosters include different formulations and techniques intended to improve selected aspects of skin hydration and appearance.']},
   'Tratamientos para mejorar la calidad y textura de la piel':{es:['El cuidado de la piel comienza por comprender sus necesidades.','La apariencia cutánea puede verse influida por el envejecimiento, la exposición solar, el acné, la hidratación y otras condiciones individuales.'],en:['Skin care begins with understanding its needs.','Skin appearance may be influenced by aging, sun exposure, acne, hydration and other individual conditions.']}
 };
+const secondaryGalleries={
+  'Pexia mamaria con o sin implantes':['pexia-1.jpg','pexia-2.jpg','pexia-3.jpg'],
+  'Bichectomía':['bichectomia-1.jpg']
+};
 document.querySelectorAll('.procedure-links li').forEach((item,index)=>{
   const slug=`secondary-${index}`;
   const category=item.closest('.category-panel')?.querySelector('h2')?.textContent||'';
@@ -128,6 +142,7 @@ document.querySelectorAll('.procedure-links li').forEach((item,index)=>{
   procedures[slug]={
     kicker:{es:category,en:category},title:{es:title,en:title},
     intro:{es:approved.es[0],en:approved.en[0]},
+    gallery:secondaryGalleries[title]||[],
     sections:[
       {title:{es:category,en:category},body:{es:approved.es[1],en:approved.en[1]}}
     ]

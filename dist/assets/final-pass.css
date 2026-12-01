@@ -27,6 +27,49 @@
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.18) 8%,#000 34%,#000 100%);
   mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.18) 8%,#000 34%,#000 100%);
 }
+
+/* Galería de resultados: conserva ANTES/DESPUÉS y oculta solo el rótulo superior. */
+.procedure-modal .modal-gallery.has-results {
+  display: flex !important;
+  grid-template: none !important;
+  gap: 0;
+  background: #050505;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.procedure-modal .modal-gallery.has-results::-webkit-scrollbar {
+  display: none;
+}
+
+.procedure-modal .result-photo {
+  flex: 0 0 100%;
+  height: 100%;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  background: #050505;
+}
+
+.procedure-modal .result-photo-crop {
+  width: 100%;
+  aspect-ratio: 1080 / 1170;
+  overflow: hidden;
+}
+
+.procedure-modal .result-photo-crop img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-width: none;
+  transform: translateY(-13.35%);
+  object-fit: initial !important;
+}
 .hero-photo .hero-cutout{
   position:absolute;
   z-index:3;
