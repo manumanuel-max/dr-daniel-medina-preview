@@ -245,3 +245,28 @@ faqItems.forEach(item=>item.addEventListener('toggle',()=>{
 
 // Official contact destinations supplied by the client.
 document.querySelectorAll('.whatsapp-float').forEach(link=>link.href='https://wa.me/573171398481?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20valoraci%C3%B3n%20con%20el%20Dr.%20Daniel%20Medina');
+
+// The contact form does not store medical or personal data on the website.
+// It prepares a WhatsApp message so the visitor chooses whether to send it.
+document.querySelector('#contact-form')?.addEventListener('submit',event=>{
+  event.preventDefault();
+  const form=new FormData(event.currentTarget);
+  const lines=language==='es'?
+    [
+      'Hola, quiero solicitar información con el Dr. Daniel Medina.',
+      `Nombre: ${form.get('name')}`,
+      `Correo: ${form.get('email')}`,
+      `WhatsApp: ${form.get('phone')}`,
+      `Procedimiento de interés: ${form.get('procedure')}`,
+      `Consulta: ${form.get('message')}`
+    ]:
+    [
+      'Hello, I would like to request information from Dr. Daniel Medina.',
+      `Name: ${form.get('name')}`,
+      `Email: ${form.get('email')}`,
+      `WhatsApp: ${form.get('phone')}`,
+      `Procedure of interest: ${form.get('procedure')}`,
+      `Question: ${form.get('message')}`
+    ];
+  window.open(`https://wa.me/573171398481?text=${encodeURIComponent(lines.join('\n'))}`,'_blank','noopener');
+});
