@@ -184,6 +184,7 @@
 .credential-logo img{width:100%;max-width:170px;max-height:68px;object-fit:contain;filter:grayscale(1) contrast(1.1);opacity:.78;mix-blend-mode:multiply}
 .credential-logo:nth-child(2) img,.credential-logo:nth-child(3) img{max-width:185px;max-height:76px}
 .credential-logo:nth-child(4) img{max-width:145px;max-height:66px;mix-blend-mode:normal}
+.credentials .credential-logo img{filter:none!important;opacity:1!important;mix-blend-mode:normal!important}
 
 /* A more intentional, Instagram-like gallery navigator. */
 .diploma-caption{grid-template-columns:auto 1fr auto;align-items:center}
