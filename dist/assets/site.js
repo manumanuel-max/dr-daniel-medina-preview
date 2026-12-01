@@ -67,7 +67,9 @@ function cleanProcedureText(value=''){
 function formatProcedureEmphasis(value=''){
   const text=cleanProcedureText(value);
   const colon=text.indexOf(':');
-  if(colon>0&&colon<64){
+  const label=colon>0?text.slice(0,colon).trim():'';
+  const approvedLabel=/^(VASER|MicroAire|Tecnología de retracción|Duración(?: de la cirugía)?|Tipo de anestesia|Anestesia|Hospitalización|Regreso al trabajo|Regreso al ejercicio|Uso de faja|Resultado final(?: visible)?|Cirugía primaria|Cirugía secundaria|Valoración virtual|Plan y fechas|Exámenes y valoración presencial|Cirugía y controles|Regreso a casa|Tiempo de estadía|Vuelo de regreso|Acompañante|Alojamiento y traslados|Idioma|Pagos|Zonas tratadas)$/i.test(label);
+  if(approvedLabel){
     return `<strong class="procedure-key-label">${escapeProcedureText(text.slice(0,colon+1))}</strong> ${escapeProcedureText(text.slice(colon+1).trim())}`;
   }
   return escapeProcedureText(text);
