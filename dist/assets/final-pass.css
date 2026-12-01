@@ -178,6 +178,81 @@
   .credentials button{height:96px;padding:.8rem}
 }
 
+/* Editorial card-stack treatment for the approved career gallery. */
+.diploma-modal{
+  overflow:hidden;
+  background:linear-gradient(145deg,#222 0%,#111 100%);
+}
+.diploma-stage{
+  isolation:isolate;
+}
+.diploma-stage:before,
+.diploma-stage:after{
+  content:"";
+  position:absolute;
+  z-index:-2;
+  top:22px;
+  bottom:8px;
+  left:78px;
+  right:78px;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:22px;
+  background:#303030;
+  pointer-events:none;
+}
+.diploma-stage:before{transform:translate(13px,12px) rotate(1.25deg);opacity:.72}
+.diploma-stage:after{transform:translate(-13px,8px) rotate(-1.1deg);opacity:.46;z-index:-3}
+.diploma-viewport{
+  position:relative;
+  border:1px solid rgba(255,255,255,.22);
+  background:#111;
+  box-shadow:0 28px 70px rgba(0,0,0,.4);
+}
+.diploma-slide{
+  background:radial-gradient(circle at 50% 40%,#2b2b2b 0%,#141414 72%);
+}
+.diploma-slide img{
+  filter:drop-shadow(0 14px 28px rgba(0,0,0,.34));
+}
+.diploma-stage>button{
+  border-color:rgba(255,255,255,.5);
+  background:rgba(18,18,18,.82);
+  backdrop-filter:blur(10px);
+  transition:transform .2s ease,background-color .2s ease;
+}
+.diploma-stage>button:hover{transform:scale(1.08);background:#fff;color:#111}
+.diploma-caption{
+  padding-top:1.2rem;
+}
+.diploma-meta{display:grid;gap:.18rem;min-width:190px}
+.diploma-meta .eyebrow{font-size:.62rem;color:#aaa}
+#diploma-description{font-family:Aguila,var(--serif);font-size:1.1rem;color:#fff}
+.diploma-dot,.diploma-dot.active{
+  height:58px;
+  border-radius:12px;
+}
+.diploma-dot img{transition:transform .28s ease,filter .28s ease;filter:grayscale(.65) brightness(.72)}
+.diploma-dot:hover img,.diploma-dot.active img{transform:scale(1.06);filter:none}
+#diploma-counter{font-variant-numeric:tabular-nums;letter-spacing:.12em;color:#bbb}
+
+@media(max-width:600px){
+  .diploma-modal{width:calc(100vw - 20px);padding:.72rem;border-radius:22px}
+  .diploma-stage:before,.diploma-stage:after{left:18px;right:18px;top:14px;bottom:5px;border-radius:17px}
+  .diploma-stage:before{transform:translate(6px,7px) rotate(1deg)}
+  .diploma-stage:after{transform:translate(-6px,5px) rotate(-1deg)}
+  .diploma-viewport{border-radius:16px}
+  .diploma-stage>button{top:auto;bottom:1rem;width:40px;height:40px}
+  .diploma-prev{left:1rem}.diploma-next{right:1rem}
+  .diploma-caption{display:grid;grid-template-columns:1fr auto;gap:.7rem;padding:.9rem .35rem .15rem}
+  .diploma-meta{display:grid;min-width:0}
+  .diploma-meta .eyebrow{display:block}
+  #diploma-description{font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .diploma-pagination{grid-column:1/-1;width:100%;justify-content:center;overflow:visible}
+  .diploma-dot,.diploma-dot.active{width:9px;height:9px;flex:0 0 9px;padding:0;border:0;border-radius:50%;background:#666;opacity:.55}
+  .diploma-dot img{display:none}
+  .diploma-dot.active{width:28px;flex-basis:28px;border-radius:999px;background:#fff;opacity:1;transform:none}
+}
+
 /* Responsive refinement: compact hero, adaptive credentials and mobile density */
 .hero{min-height:min(820px,calc(100vh - 94px));padding-top:2.5vw}
 .hero-copy{padding-bottom:2vw}
@@ -329,4 +404,21 @@
   .form-grid{grid-template-columns:1fr}
   .map-card{width:100%;height:230px;margin-top:2rem;border-radius:16px}
   .footer-map{width:min(100%,340px);height:160px;margin:1rem 0;border-radius:12px}
+}
+
+/* Final precedence for the editorial career-gallery experiment. */
+.diploma-slide{background:radial-gradient(circle at 50% 40%,#2b2b2b 0%,#141414 72%)}
+.diploma-caption{grid-template-columns:minmax(190px,.8fr) minmax(280px,1.4fr) auto;padding-top:1.2rem}
+.diploma-dot,.diploma-dot.active{height:58px;border-radius:12px}
+
+@media(max-width:600px){
+  .diploma-modal{width:calc(100vw - 20px);padding:.72rem;border-radius:22px}
+  .diploma-stage>button{top:auto;bottom:1rem;width:40px;height:40px}
+  .diploma-caption{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.7rem;padding:.9rem .35rem .15rem}
+  .diploma-caption>.diploma-meta{display:grid;min-width:0}
+  .diploma-meta .eyebrow{display:block}
+  .diploma-pagination{grid-column:1/-1;width:100%;justify-content:center;overflow:visible}
+  .diploma-dot,.diploma-dot.active{width:9px;height:9px;flex:0 0 9px;padding:0;border:0;border-radius:50%;background:#666;opacity:.55}
+  .diploma-dot img{display:none}
+  .diploma-dot.active{width:28px;flex-basis:28px;border-radius:999px;background:#fff;opacity:1;transform:none}
 }

@@ -192,6 +192,8 @@ function setDiplomaState(index){
   diplomaIndex=(index+diplomaSlides.length)%diplomaSlides.length;
   diplomaDots.forEach((dot,i)=>{dot.classList.toggle('active',i===diplomaIndex);dot.toggleAttribute('aria-current',i===diplomaIndex)});
   diplomaModal.querySelector('#diploma-counter').textContent=`${diplomaIndex+1} / ${diplomaSlides.length}`;
+  const description=diplomaModal.querySelector('#diploma-description');
+  if(description)description.textContent=diplomaSlides[diplomaIndex]?.dataset[language==='es'?'titleEs':'titleEn']||'';
 }
 function showDiploma(index,behavior='quick'){
   if(!diplomaViewport||!diplomaSlides.length)return;
