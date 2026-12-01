@@ -179,22 +179,24 @@
 }
 
 /* Long-form approved procedure content remains readable inside the card. */
+.procedure-modal{--detail-subtitle:#565656;--detail-strong:#3f3f3f;--detail-body:#5c5c5c}
 .procedure-modal .procedure-detail-group{border-top:1px solid #d0d0cd}
 .procedure-modal .procedure-detail-group:last-child{border-bottom:1px solid #d0d0cd}
-.procedure-modal .procedure-detail-group summary{position:relative;padding:1rem 2.2rem 1rem 0;cursor:pointer;list-style:none;font-family:Aguila,var(--serif);font-size:1.05rem;line-height:1.2}
+.procedure-modal .procedure-detail-group summary{position:relative;padding:1rem 2.2rem 1rem 0;cursor:pointer;list-style:none;color:var(--detail-subtitle);font-family:Aguila,var(--serif);font-size:1.05rem;font-weight:400;line-height:1.2}
 .procedure-modal .procedure-detail-group summary::-webkit-details-marker{display:none}
 .procedure-modal .procedure-detail-group summary:after{content:"+";position:absolute;right:.25rem;top:50%;transform:translateY(-50%);font:400 1.25rem/1 var(--sans);transition:transform .2s ease}
 .procedure-modal .procedure-detail-group[open] summary:after{transform:translateY(-50%) rotate(45deg)}
-.procedure-modal .procedure-detail-content{padding:0 0 1rem;color:#4f4f4f}
+.procedure-modal .procedure-detail-content{padding:0 0 1rem;color:var(--detail-body)}
 .procedure-modal .procedure-detail-content p{margin:.5rem 0;font-size:.9rem;line-height:1.56}
-.procedure-modal .procedure-detail-content h4{margin:1rem 0 .35rem;color:#222;font-family:Aguila,var(--serif);font-size:1rem;font-weight:400}
+.procedure-modal .procedure-detail-content h4{margin:1rem 0 .35rem;color:var(--detail-subtitle);font-family:Aguila,var(--serif);font-size:1.02rem;font-weight:400;line-height:1.3}
 .procedure-modal .procedure-detail-content ul{margin:.55rem 0 .8rem;padding-left:1.2rem}
 .procedure-modal .procedure-detail-content li{margin:.35rem 0;font-size:.88rem;line-height:1.5}
 .procedure-modal .procedure-faq-item{display:grid;gap:.22rem;margin:.85rem 0}
-.procedure-modal .procedure-faq-item strong{display:block;color:#252525;font-family:var(--sans);font-size:.92rem;font-weight:700;line-height:1.45}
+.procedure-modal .procedure-faq-item strong{display:block;color:var(--detail-strong);font-family:var(--sans);font-size:.92rem;font-weight:700;line-height:1.45}
 .procedure-modal .procedure-faq-item span{display:block}
-.procedure-modal .procedure-key-label{color:#292929;font-family:var(--sans);font-weight:700}
-.procedure-modal .procedure-data-label{margin-top:.85rem;margin-bottom:.15rem;color:#292929}
+.procedure-modal .procedure-key-label{color:var(--detail-strong);font-family:var(--sans);font-weight:700}
+.procedure-modal .procedure-data-label{margin-top:.85rem;margin-bottom:.15rem;color:var(--detail-strong)}
+.procedure-modal .procedure-detail-content strong{color:var(--detail-strong)}
 .procedure-modal .procedure-data-label+ p{margin-top:.1rem}
 .procedure-modal .procedure-detail-group summary:focus-visible{outline:2px solid #595959;outline-offset:3px;border-radius:4px}
 .procedure-modal .modal-detail:has(.procedure-detail-group){display:block;margin-top:1.4rem}
