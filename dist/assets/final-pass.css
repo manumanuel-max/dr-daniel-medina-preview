@@ -57,18 +57,40 @@
 }
 
 .procedure-modal .result-photo-crop {
+  position: relative;
   width: 100%;
-  aspect-ratio: 1080 / 1170;
+  height: 100%;
   overflow: hidden;
 }
 
 .procedure-modal .result-photo-crop img {
   display: block;
   width: 100% !important;
-  height: auto !important;
+  height: 100% !important;
   max-width: none;
-  transform: translateY(-13.35%);
-  object-fit: initial !important;
+  object-fit: cover !important;
+  object-position: center center;
+}
+
+.procedure-modal .result-photo-crop span {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  padding: .48rem .8rem;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(10,10,10,.72);
+  backdrop-filter: blur(8px);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+@media(max-width:600px) {
+  .procedure-modal .modal-gallery.has-results {
+    height: min(62vh, 540px);
+  }
 }
 .hero-photo .hero-cutout{
   position:absolute;

@@ -58,7 +58,13 @@ function openProcedure(key){
   const gallery=modal.querySelector('.modal-gallery');
   if(data.gallery?.length){
     gallery.classList.add('has-results');
-    gallery.innerHTML=data.gallery.map((file,index)=>`<figure class="result-photo"><div class="result-photo-crop"><img src="assets/results/${file}" alt="${language==='es'?'Resultado antes y después':'Before and after result'} ${index+1}" loading="lazy"></div></figure>`).join('');
+    gallery.innerHTML=data.gallery.flatMap((file,index)=>{
+      const base=file.replace(/\.jpg$/,'');
+      return ['before','after'].map(stage=>{
+        const label=language==='es'?(stage==='before'?'Antes':'Después'):(stage==='before'?'Before':'After');
+        return `<figure class="result-photo result-photo-${stage}"><div class="result-photo-crop"><img src="assets/results/${base}-${stage}.webp" alt="${label}, resultado ${index+1}" loading="lazy"><span>${label}</span></div></figure>`;
+      });
+    }).join('');
   }else{
     gallery.classList.remove('has-results');
     gallery.innerHTML='<figure class="modal-main-image"><img src="assets/doctor-surgery.jpg" alt="Dr. Daniel Medina en quirófano"><figcaption>Imágenes de consultorio y quirófano</figcaption></figure><figure><img src="assets/doctor-portrait.jpg" alt="Dr. Daniel Medina"><figcaption>Valoración y planeación</figcaption></figure>';
