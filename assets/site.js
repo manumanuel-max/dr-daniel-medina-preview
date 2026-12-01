@@ -94,12 +94,12 @@ function renderApprovedDetails(groups){
   return groups.map((group,index)=>{
     const isFaq=/preguntas frecuentes/i.test(cleanProcedureText(group.title));
     const isDataGroup=/datos (clave|rápidos)/i.test(cleanProcedureText(group.title));
-    const blocks=group.blocks.map((block,blockIndex)=>{
+    const visibleBlocks=group.blocks.filter(block=>block.type!=='p'||!(/^(Para la web|Dato$)/i.test(block.text)));
+    const blocks=visibleBlocks.map((block,blockIndex)=>{
       if(block.type==='subhead')return `<h4>${escapeProcedureText(cleanProcedureText(block.text))}</h4>`;
       if(block.type==='list')return `<ul>${block.items.filter(item=>!/^Para la web/i.test(item)).map(item=>`<li>${formatProcedureEmphasis(item)}</li>`).join('')}</ul>`;
-      if(/^(Para la web|Dato$)/i.test(block.text))return '';
       const text=cleanProcedureText(block.text);
-      if(isDataGroup&&block.type==='p'&&blockIndex%2===0)return `<p class="procedure-data-label"><strong>${escapeProcedureText(text)}</strong></p>`;
+      if(isDataGroup&&block.type==='p'&&blockIndex%2===0)return `<h4 class="procedure-data-label">${escapeProcedureText(text)}</h4>`;
       if(isFaq&&text.includes('?')){
         const questionEnd=text.indexOf('?')+1;
         return `<p class="procedure-faq-item"><strong>${escapeProcedureText(text.slice(0,questionEnd))}</strong><span>${escapeProcedureText(text.slice(questionEnd).trim())}</span></p>`;
