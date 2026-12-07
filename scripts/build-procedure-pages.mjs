@@ -45,6 +45,11 @@ const clean=value=>String(value??'')
   .replace(/^(H1|Título en la página|Intro en la página|Texto corto|Texto|Frase):\s*/i,'')
   .replace(/^\[|\]$/g,'').trim();
 const skip=value=>/^(PORTADA|Para la web|Dato)$/i.test(String(value).trim());
+const heroTitle=config=>({
+  'liposuccion-alta-definicion-bogota':'Liposucción de <span class="pp-title-accent">alta definición</span> en Bogotá',
+  'remodelacion-costal-bogota':'Remodelación <span class="pp-title-accent">costal</span> en Bogotá',
+  'mommy-makeover-bogota':'Mommy makeover en Bogotá: <span class="pp-title-accent">un plan personalizado</span>'
+}[config.slug]||escape(config.title));
 
 function renderText(text){
   const value=clean(text);
@@ -111,12 +116,12 @@ function page(config){
 <meta property="og:url" content="${canonical}"><meta property="og:image" content="${base}assets/doctor-surgery.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(config.title)} | Dr. Daniel Medina"><meta name="twitter:description" content="${escape(config.description)}"><meta name="twitter:image" content="${base}assets/doctor-surgery.jpg">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
-<link rel="stylesheet" href="assets/styles.css?v=20261207-1"><link rel="stylesheet" href="assets/final-pass.css?v=20261207-2"><link rel="stylesheet" href="assets/procedure-page.css?v=20261207-2">
+<link rel="stylesheet" href="assets/styles.css?v=20261207-1"><link rel="stylesheet" href="assets/final-pass.css?v=20261207-3"><link rel="stylesheet" href="assets/procedure-page.css?v=20261207-3">
 </head>
 <body class="procedure-page">
 <header class="site-header pp-header"><a class="brand" href="index.html"><img src="assets/logo-medina.svg" alt="Dr. Daniel Medina, Cirugía Plástica"></a><nav aria-label="Navegación del procedimiento"><a href="#procedimiento">Procedimiento</a><a href="#recuperacion">Recuperación</a>${config.gallery.length?'<a href="#resultados">Resultados</a>':''}<a href="#faq">Preguntas</a></nav><a class="button button-small" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agenda tu valoración</a></header>
 <main>
-<section class="pp-hero"><div class="pp-hero-copy"><p class="eyebrow">${escape(config.eyebrow)}</p><h1>${escape(config.title)}</h1><p class="pp-accent">${escape(config.accent)}</p><p class="lead">${escape(config.intro)}</p><div class="pp-actions"><a class="button" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agendar una valoración</a><a class="button button-ghost" href="#procedimiento">Conocer el procedimiento</a></div></div><figure><img src="${config.hero}" alt="Dr. Daniel Medina durante un procedimiento"><figcaption>Dr. Daniel Medina · Cirujano plástico</figcaption></figure></section>
+<section class="pp-hero"><div class="pp-hero-copy"><p class="eyebrow">${escape(config.eyebrow)}</p><h1>${heroTitle(config)}</h1><p class="pp-accent">${escape(config.accent)}</p><p class="lead">${escape(config.intro)}</p><div class="pp-actions"><a class="button" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agendar una valoración</a><a class="button button-ghost" href="#procedimiento">Conocer el procedimiento</a></div></div><figure><img src="${config.hero}" alt="Dr. Daniel Medina durante un procedimiento"><figcaption>Dr. Daniel Medina · Cirujano plástico</figcaption></figure></section>
 <section class="pp-trust" aria-label="Credenciales"><div><strong>Formación médica</strong><span>Pontificia Universidad Javeriana</span></div><div><strong>Especialización</strong><span>FUCS · Hospital de San José</span></div><div><strong>Formación complementaria</strong><span>Total Definer Fellowship</span></div></section>
 <section class="pp-section pp-intro" id="procedimiento"><div class="pp-heading"><p class="eyebrow">EL PROCEDIMIENTO</p><h2>${escape(clean(groups[0].title))}</h2></div><div class="pp-prose">${renderBlocks(groups[0].blocks)}</div></section>
 ${general.slice(1).map((group,index)=>`<section class="pp-section pp-editorial ${index%2?'pp-soft':''}"><div class="pp-heading"><p class="eyebrow">${index?'SEGURIDAD Y CRITERIO':'PLANEACIÓN INDIVIDUAL'}</p><h2>${escape(clean(group.title))}</h2></div><div class="pp-prose">${renderBlocks(group.blocks)}</div></section>`).join('')}
@@ -125,7 +130,7 @@ ${recovery?`<section class="pp-section pp-recovery" id="recuperacion"><div class
 ${international?`<section class="pp-section pp-international"><div class="pp-heading"><p class="eyebrow">PACIENTES DE FUERA DE BOGOTÁ</p><h2>${escape(clean(international.title))}</h2></div><div class="pp-prose">${renderBlocks(international.blocks)}</div></section>`:''}
 ${gallery(config)}
 ${questions?`<section class="pp-section pp-faq" id="faq"><div class="pp-heading"><p class="eyebrow">PREGUNTAS FRECUENTES</p><h2>Resolvemos tus dudas</h2></div><div class="pp-accordion">${renderBlocks(questions.blocks,{faq:true})}</div></section>`:''}
-<section class="pp-cta"><p class="eyebrow">AGENDA TU VALORACIÓN</p><h2>Hablemos de tu plan.</h2><p>La información de esta página es educativa y no sustituye una valoración médica individual.</p><a class="button light-button" href="https://wa.me/573171398481" target="_blank" rel="noopener">WhatsApp · respuesta directa</a></section>
+<section class="pp-cta"><p class="eyebrow">AGENDA TU VALORACIÓN</p><h2>Hablemos de tu plan.</h2><p>La información de esta página es educativa y no sustituye una valoración médica individual.</p><a class="button pp-whatsapp-button" href="https://wa.me/573171398481" target="_blank" rel="noopener" aria-label="Conversar por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.05 3A12.85 12.85 0 0 0 5 22.4L3.2 29l6.76-1.77A12.94 12.94 0 1 0 16.05 3Zm0 23.64a10.68 10.68 0 0 1-5.44-1.49l-.39-.23-4.01 1.05 1.07-3.9-.25-.4a10.72 10.72 0 1 1 9.02 4.97Zm5.88-8.02c-.32-.16-1.9-.94-2.2-1.05-.29-.11-.5-.16-.71.16-.22.32-.83 1.05-1.02 1.26-.19.22-.38.24-.7.08-.33-.16-1.37-.5-2.61-1.61a9.82 9.82 0 0 1-1.81-2.25c-.19-.32-.02-.5.14-.66.14-.14.32-.38.48-.57.16-.19.22-.32.32-.54.11-.21.06-.4-.02-.56-.08-.16-.72-1.73-.99-2.37-.26-.63-.53-.54-.72-.55h-.62c-.22 0-.57.08-.86.4-.3.33-1.13 1.11-1.13 2.7 0 1.6 1.16 3.14 1.32 3.36.16.21 2.28 3.48 5.53 4.88.77.33 1.37.53 1.84.68.78.25 1.48.21 2.04.13.62-.09 1.91-.78 2.18-1.54.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38Z"/></svg><span><strong>Conversemos por WhatsApp</strong><small>Respuesta directa para agendar tu valoración</small></span><span class="pp-whatsapp-arrow">→</span></a></section>
 </main>
 <footer class="pp-footer"><a href="index.html"><img src="assets/logo-medina.svg" alt="Dr. Daniel Medina"></a><p>Cirugía plástica, estética y reconstructiva en Bogotá.</p><nav><a href="index.html#procedimientos">Procedimientos</a><a href="index.html#doctor">El doctor</a><a href="otros-procedimientos.html">Otros procedimientos</a></nav></footer>
 <a class="whatsapp" href="https://wa.me/573171398481" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">WhatsApp</a>

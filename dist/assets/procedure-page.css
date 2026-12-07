@@ -13,3 +13,59 @@
 .pp-cta{background:radial-gradient(circle at 50% 120%,rgba(185,203,230,.14),transparent 36%),#3f3f3f}
 .pp-lightbox{width:min(92vw,1000px);height:min(90vh,900px);padding:0;border:0;background:#111;border-radius:18px;box-shadow:0 30px 100px rgba(0,0,0,.55)}.pp-lightbox::backdrop{background:rgba(0,0,0,.86);backdrop-filter:blur(6px)}.pp-lightbox img{width:100%;height:100%;object-fit:contain}.pp-lightbox-close{position:absolute;z-index:2;right:1rem;top:1rem;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#222;font-size:1.8rem;cursor:pointer;box-shadow:0 8px 25px rgba(0,0,0,.25)}
 @media(max-width:560px){.pp-hero:before{width:430px;height:190px;left:-230px;top:9%}.pp-hero:after{width:120px;height:120px;left:auto;right:-45px;bottom:38%}.pp-lightbox{width:96vw;height:82vh;border-radius:12px}}
+
+/* Procedure covers: keep all essential content in the first viewport. */
+.pp-hero{min-height:clamp(650px,calc(100svh - 96px),820px)}
+.pp-hero-copy{z-index:2;padding:clamp(3rem,4.5vw,5.2rem) 5vw}
+.pp-hero h1{font-size:clamp(3.15rem,5.15vw,6.15rem);line-height:.98}
+.pp-hero .lead{font-size:clamp(.96rem,1.05vw,1.08rem);line-height:1.55}
+.pp-title-accent{position:relative;display:inline;color:#a9c1e3;white-space:normal}
+.pp-title-accent:after{content:"";position:absolute;left:0;right:-.08em;bottom:-.08em;height:10px;border-bottom:2px solid rgba(169,193,227,.72);border-radius:50%;transform:rotate(-1.5deg)}
+.pp-hero:before{border-width:2px;border-color:rgba(169,193,227,.38);box-shadow:0 0 70px rgba(112,145,188,.08)}
+.pp-hero:after{width:230px;height:230px;left:44%;bottom:-110px;background:linear-gradient(145deg,rgba(169,193,227,.18),rgba(169,193,227,.02));border:1px solid rgba(169,193,227,.25)}
+.pp-hero-copy:after{content:"";position:absolute;width:72px;height:72px;right:4%;top:9%;border:1px solid rgba(169,193,227,.3);border-radius:50%}
+.pp-actions .button{border-radius:999px;padding:.9rem 1.45rem}
+.pp-actions .button-ghost{border-color:rgba(255,255,255,.58);background:rgba(255,255,255,.035);box-shadow:none}
+.pp-actions .button-ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.pp-hero figure{min-height:0;overflow:hidden}
+.pp-hero figure img{position:absolute;inset:0}
+
+/* A warmer, unmistakably actionable final WhatsApp card. */
+.pp-cta{position:relative;overflow:hidden;padding:clamp(5rem,7vw,7rem) 6vw}
+.pp-cta:before,.pp-cta:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;pointer-events:none}
+.pp-cta:before{width:360px;height:150px;left:-110px;top:45px;transform:rotate(-14deg)}
+.pp-cta:after{width:220px;height:220px;right:-70px;bottom:-100px}
+.pp-whatsapp-button{position:relative;z-index:1;display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:1rem;align-items:center;width:min(460px,calc(100% - 2rem));margin:2rem auto 0;padding:1rem 1.2rem;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:linear-gradient(135deg,#2bd876,#16aa59);color:#fff;text-align:left;box-shadow:0 16px 38px rgba(7,95,47,.32)}
+.pp-whatsapp-button:hover{background:linear-gradient(135deg,#35e584,#139b50);box-shadow:0 20px 44px rgba(7,95,47,.4)}
+.pp-whatsapp-button:after{display:none}
+.pp-whatsapp-button svg{width:42px;height:42px;fill:currentColor}
+.pp-whatsapp-button strong,.pp-whatsapp-button small{display:block}
+.pp-whatsapp-button strong{font-size:.95rem}
+.pp-whatsapp-button small{margin-top:.15rem;color:rgba(255,255,255,.82);font-size:.7rem;font-weight:500}
+.pp-whatsapp-arrow{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16)}
+
+@media(max-width:1100px) and (min-width:901px){
+  .pp-hero{grid-template-columns:52% 48%;min-height:650px}
+  .pp-hero-copy{padding:3rem 4vw}
+  .pp-hero h1{font-size:clamp(3rem,5.5vw,4.8rem)}
+  .pp-accent{font-size:1.45rem}
+  .pp-actions{margin-top:1.35rem}
+}
+@media(max-width:900px){
+  .pp-hero{min-height:auto}
+  .pp-hero-copy{padding:4rem 1.4rem 3rem}
+  .pp-hero h1{font-size:clamp(3rem,10vw,4.8rem)}
+  .pp-hero-copy:after{right:-20px;top:5%}
+  .pp-hero figure{min-height:460px}
+}
+@media(max-width:560px){
+  .pp-hero-copy{padding-top:3.25rem}
+  .pp-hero h1{font-size:clamp(2.8rem,14vw,3.45rem)}
+  .pp-accent{font-size:1.35rem}
+  .pp-actions .button{padding:.85rem 1rem}
+  .pp-whatsapp-button{grid-template-columns:36px minmax(0,1fr) 30px;gap:.75rem;width:100%;margin-top:1.6rem;padding:.9rem 1rem;border-radius:24px}
+  .pp-whatsapp-button svg{width:36px;height:36px}
+  .pp-whatsapp-button strong{font-size:.86rem}
+  .pp-whatsapp-button small{font-size:.65rem}
+  .pp-whatsapp-arrow{width:30px;height:30px}
+}
