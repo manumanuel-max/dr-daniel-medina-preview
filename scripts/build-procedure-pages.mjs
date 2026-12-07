@@ -72,7 +72,7 @@ function renderBlocks(blocks,{faq=false,data=false}={}){
 
 function gallery(config){
   if(!config.gallery.length)return '';
-  return `<section class="pp-section pp-results" id="resultados"><div class="pp-heading"><p class="eyebrow">RESULTADOS</p><h2>Antes y después</h2><p>Casos clínicos autorizados. Cada paciente y cada proceso de recuperación son diferentes.</p></div><div class="pp-results-grid">${config.gallery.map((name,index)=>`<article class="pp-result"><div class="pp-result-pair"><figure><img src="assets/results/${name}-before.webp" alt="Antes, caso ${index+1} de ${escape(config.title)}" loading="lazy"><figcaption>Antes</figcaption></figure><figure><img src="assets/results/${name}-after.webp" alt="Después, caso ${index+1} de ${escape(config.title)}" loading="lazy"><figcaption>Después</figcaption></figure></div><span>Caso ${String(index+1).padStart(2,'0')}</span></article>`).join('')}</div></section>`;
+  return `<section class="pp-section pp-results" id="resultados"><div class="pp-heading"><p class="eyebrow">RESULTADOS</p><h2>Antes y después</h2><p>Haz clic en cualquier imagen para verla en mayor tamaño. Cada paciente y cada proceso de recuperación son diferentes.</p></div><div class="pp-results-grid">${config.gallery.map((name,index)=>`<div class="pp-result-pair"><button class="pp-result-image" type="button" data-lightbox-src="assets/results/${name}-before.webp"><img src="assets/results/${name}-before.webp" alt="Antes, resultado ${index+1} de ${escape(config.title)}" loading="lazy"></button><button class="pp-result-image" type="button" data-lightbox-src="assets/results/${name}-after.webp"><img src="assets/results/${name}-after.webp" alt="Después, resultado ${index+1} de ${escape(config.title)}" loading="lazy"></button></div>`).join('')}</div></section>`;
 }
 
 function faqSchema(groups){
@@ -111,7 +111,7 @@ function page(config){
 <meta property="og:url" content="${canonical}"><meta property="og:image" content="${base}assets/doctor-surgery.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(config.title)} | Dr. Daniel Medina"><meta name="twitter:description" content="${escape(config.description)}"><meta name="twitter:image" content="${base}assets/doctor-surgery.jpg">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
-<link rel="stylesheet" href="assets/styles.css?v=20261207-1"><link rel="stylesheet" href="assets/final-pass.css?v=20261207-1"><link rel="stylesheet" href="assets/procedure-page.css?v=20261207-1">
+<link rel="stylesheet" href="assets/styles.css?v=20261207-1"><link rel="stylesheet" href="assets/final-pass.css?v=20261207-2"><link rel="stylesheet" href="assets/procedure-page.css?v=20261207-2">
 </head>
 <body class="procedure-page">
 <header class="site-header pp-header"><a class="brand" href="index.html"><img src="assets/logo-medina.svg" alt="Dr. Daniel Medina, Cirugía Plástica"></a><nav aria-label="Navegación del procedimiento"><a href="#procedimiento">Procedimiento</a><a href="#recuperacion">Recuperación</a>${config.gallery.length?'<a href="#resultados">Resultados</a>':''}<a href="#faq">Preguntas</a></nav><a class="button button-small" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agenda tu valoración</a></header>
@@ -129,6 +129,8 @@ ${questions?`<section class="pp-section pp-faq" id="faq"><div class="pp-heading"
 </main>
 <footer class="pp-footer"><a href="index.html"><img src="assets/logo-medina.svg" alt="Dr. Daniel Medina"></a><p>Cirugía plástica, estética y reconstructiva en Bogotá.</p><nav><a href="index.html#procedimientos">Procedimientos</a><a href="index.html#doctor">El doctor</a><a href="otros-procedimientos.html">Otros procedimientos</a></nav></footer>
 <a class="whatsapp" href="https://wa.me/573171398481" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">WhatsApp</a>
+<dialog class="pp-lightbox" aria-label="Imagen ampliada"><button class="pp-lightbox-close" type="button" aria-label="Cerrar imagen">×</button><img src="" alt=""></dialog>
+<script src="assets/procedure-page.js?v=20261207-1"></script>
 </body></html>`;
 }
 

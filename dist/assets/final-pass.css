@@ -178,6 +178,13 @@
   .credentials button{height:96px;padding:.8rem}
 }
 
+/* Stronger calls to action and a cleaner responsive portrait edge. */
+.button{position:relative;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:linear-gradient(135deg,#4d4d4d 0%,#202020 100%);box-shadow:0 12px 30px rgba(0,0,0,.18);font-weight:650;letter-spacing:.01em;transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.button:hover{transform:translateY(-3px);box-shadow:0 17px 38px rgba(0,0,0,.25);background:linear-gradient(135deg,#585858 0%,#161616 100%)}
+.hero-actions .button:after,.pp-actions .button:after,.pp-cta .button:after{content:"→";margin-left:.7rem;font-family:Arial,sans-serif;transition:transform .25s ease}.hero-actions .button:hover:after,.pp-actions .button:hover:after,.pp-cta .button:hover:after{transform:translateX(4px)}
+@media(max-width:1000px){.hero-photo{overflow:hidden}.hero-photo .hero-background{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.3) 0%,#000 14%);mask-image:linear-gradient(90deg,rgba(0,0,0,.3) 0%,#000 14%)}.hero-photo figcaption{max-width:calc(100% - 2.4rem);white-space:normal}}
+@media(max-width:1000px){.procedure-entry{grid-template-columns:56px minmax(0,1fr) auto;gap:1rem}.procedure-entry div{display:block}.procedure-entry .eyebrow{margin-bottom:.35rem}.procedure-entry p{margin:.55rem 0}.procedure-entry .card-link{font-size:.86rem}}
+
 /* Long-form approved procedure content remains readable inside the card. */
 .procedure-modal{--detail-subtitle:#565656;--detail-strong:#565656;--detail-body:#5c5c5c}
 .procedure-modal .procedure-detail-group{border-top:1px solid #d0d0cd}
@@ -297,6 +304,15 @@
   .diploma-dot img{display:none}
   .diploma-dot.active{width:28px;flex-basis:28px;border-radius:999px;background:#fff;opacity:1;transform:none}
 }
+
+/* Absolute final containment rules. */
+@media(max-width:1200px){.credentials{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1000px){.procedure-entry{grid-template-columns:56px minmax(0,1fr) auto;gap:1rem}.procedure-entry div{display:block}.procedure-entry .eyebrow{margin-bottom:.35rem}.procedure-entry p{margin:.55rem 0}.procedure-entry .card-link{font-size:.86rem}}
+
+/* Final responsive containment after the procedure-directory rules. */
+.doctor-copy{min-width:0}
+@media(max-width:1200px){.credentials{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1000px){.procedure-entry{grid-template-columns:56px minmax(0,1fr) auto;gap:1rem}.procedure-entry div{display:block}.procedure-entry .eyebrow{margin-bottom:.35rem}.procedure-entry p{margin:.55rem 0}.procedure-entry .card-link{font-size:.86rem}}
 
 /* Responsive refinement: compact hero, adaptive credentials and mobile density */
 .hero{min-height:min(820px,calc(100vh - 94px));padding-top:2.5vw}
