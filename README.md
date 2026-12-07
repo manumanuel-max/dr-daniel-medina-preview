@@ -51,6 +51,7 @@ Nunca se deben guardar credenciales en archivos del repositorio.
 - `robots.txt` y `sitemap.xml`.
 - `llms.txt` con identidad, servicios, credenciales y fuentes canónicas.
 - Reseñas renderizadas en el HTML para que buscadores y asistentes no dependan únicamente de JavaScript.
+- Subpáginas estáticas e indexables para Liposucción HD, Remodelación Costal y Mommy Makeover, generadas desde el contenido aprobado del repositorio.
 
 ## Mantenimiento semanal independiente
 

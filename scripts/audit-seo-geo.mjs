@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = resolve(root, 'dist');
-const pages = ['index.html', 'otros-procedimientos.html'];
+const pages = ['index.html', 'otros-procedimientos.html', 'liposuccion-alta-definicion-bogota.html', 'remodelacion-costal-bogota.html', 'mommy-makeover-bogota.html'];
 const errors = [];
 const warnings = [];
 const checks = [];

@@ -20,3 +20,4 @@ const faq=[...html.matchAll(/<details[^>]*>\s*<summary[^>]*data-es="([^"]+)"[^>]
 html=html.replace(/<script type="application\/ld\+json" id="faq-schema">[\s\S]*?<\/script>/,`<script type="application/ld+json" id="faq-schema">${JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq})}</script>`);
 await writeFile(indexPath,html);
 console.log(`Rendered ${data.reviews.length} reviews and ${faq.length} FAQs into index.html`);
+await import('./build-procedure-pages.mjs');
