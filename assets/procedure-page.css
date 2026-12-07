@@ -69,3 +69,36 @@
   .pp-whatsapp-button small{font-size:.65rem}
   .pp-whatsapp-arrow{width:30px;height:30px}
 }
+
+/* Visible editorial accents inspired by the approved reference. */
+.pp-hero-copy{z-index:4}
+.pp-hero figure{z-index:2}
+.procedure-lipo .pp-title-accent{color:#a9c7f2!important;text-shadow:0 0 24px rgba(126,166,220,.12)}
+.procedure-lipo .pp-accent{color:#d9e6f7}
+.pp-shape{position:absolute;z-index:3;display:none;pointer-events:none}
+.procedure-lipo .pp-shape{display:block}
+.pp-shape-ring{left:-8vw;top:15%;width:36vw;height:15vw;min-width:430px;min-height:180px;border:2px solid rgba(151,185,230,.58);border-radius:50%;transform:rotate(-11deg)}
+.pp-shape-pill{left:31%;bottom:8%;width:210px;height:78px;border-radius:999px;background:rgba(116,151,198,.18);border:1px solid rgba(166,197,237,.32);transform:rotate(-8deg)}
+.pp-shape-orb{left:47%;top:17%;width:78px;height:78px;border-radius:50%;background:linear-gradient(145deg,rgba(179,207,241,.27),rgba(92,128,177,.06));border:1px solid rgba(179,207,241,.5)}
+.procedure-lipo .pp-hero:before,.procedure-lipo .pp-hero:after,.procedure-lipo .pp-hero-copy:after{display:none}
+
+/* Keep the WhatsApp action legible even if older generic button rules win. */
+.procedure-lipo .pp-cta .pp-whatsapp-button,.procedure-lipo .pp-cta .light-button{color:#fff!important;background:linear-gradient(135deg,#2bd876,#16aa59)!important;border-color:rgba(255,255,255,.3)!important;border-radius:999px!important}
+.procedure-lipo .pp-cta .pp-whatsapp-button *{color:inherit!important}
+.procedure-lipo .pp-cta .pp-whatsapp-button small{color:rgba(255,255,255,.84)!important}
+
+.pp-footer-main{background:#fff;color:#3f3f3f}
+.pp-footer-main>a{align-self:center}
+.pp-footer-main .map-card{display:block}
+
+@media(max-width:900px){
+  .pp-shape-ring{left:-230px;top:7%;width:440px;height:190px}
+  .pp-shape-pill{left:auto;right:-70px;bottom:46%;width:190px;height:72px}
+  .pp-shape-orb{left:auto;right:4%;top:4%;width:62px;height:62px}
+}
+@media(max-width:560px){
+  .procedure-lipo .pp-title-accent{color:#a9c7f2!important}
+  .pp-shape-ring{left:-240px;top:9%}
+  .pp-shape-pill{right:-90px;bottom:43%}
+  .pp-footer-main{padding:2.5rem 1.2rem}
+}
