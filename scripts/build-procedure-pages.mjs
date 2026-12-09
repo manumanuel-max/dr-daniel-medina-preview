@@ -153,6 +153,14 @@ function renderPilotCards(config,group){
     ];
     return `<div class="pp-pilot-grid">${cards.map(([title,items],index)=>`<article class="pp-info-card ${index===0?'pp-info-card-wide':''}"><span>0${index+1}</span><h3>${escape(title)}</h3><div class="pp-info-copy">${renderBlocks(items)}</div></article>`).join('')}</div>`;
   }
+  if(!group.blocks.some(block=>block.type==='subhead')){
+    const titles={
+      ribs:['Una técnica que modifica la estructura','Precisión para proteger los tejidos','La recuperación también define el resultado'],
+      mom:['Un plan integral después del embarazo','Un abdomen atlético, no solo plano','Un tratamiento mamario adaptado a ti']
+    }[config.key]||[];
+    const cards=group.blocks.filter(block=>block.type==='p'||block.type==='list').map((block,index)=>[titles[index]||`Aspecto ${index+1}`,[block]]);
+    return `<div class="pp-pilot-grid">${cards.map(([title,items],index)=>`<article class="pp-info-card ${index===0?'pp-info-card-wide':''}"><span>0${index+1}</span><h3>${escape(title)}</h3><div class="pp-info-copy">${renderBlocks(items)}</div></article>`).join('')}</div>`;
+  }
   const omitted=[config.title,config.accent,config.intro].map(value=>clean(value).toLocaleLowerCase('es'));
   const sections=[];
   const prelude=[];
@@ -161,7 +169,7 @@ function renderPilotCards(config,group){
   for(const block of group.blocks){
     if(block.type==='subhead'){
       const title=clean(block.text);
-      skipSection=/^Datos rápidos$/i.test(title);
+      skipSection=/^Datos (rápidos|clave)$/i.test(title);
       current=skipSection?null:{title,blocks:sections.length?[]:[...prelude]};
       if(current)sections.push(current);
       continue;
@@ -170,7 +178,8 @@ function renderPilotCards(config,group){
     if(skipSection||omitted.includes(normalized)||skip(block.text))continue;
     if(current)current.blocks.push(block);else if(!skipSection)prelude.push(block);
   }
-  return `<div class="pp-pilot-grid">${sections.map((section,index)=>`<article class="pp-info-card ${index===0?'pp-info-card-wide':''}"><span>0${index+1}</span><h3>${escape(section.title)}</h3><div class="pp-info-copy">${renderBlocks(section.blocks)}</div></article>`).join('')}</div>`;
+  const populated=sections.filter(section=>section.blocks.length);
+  return `<div class="pp-pilot-grid">${populated.map((section,index)=>`<article class="pp-info-card ${index===0?'pp-info-card-wide':''}"><span>0${index+1}</span><h3>${escape(section.title)}</h3><div class="pp-info-copy">${renderBlocks(section.blocks)}</div></article>`).join('')}</div>`;
 }
 
 function dataPairs(blocks){
@@ -180,8 +189,9 @@ function dataPairs(blocks){
   return pairs;
 }
 
-function abdominoplastyData(blocks){
-  const start=blocks.findIndex(block=>block.type==='subhead'&&/^Datos rápidos$/i.test(clean(block.text)));
+function embeddedData(blocks){
+  const start=blocks.findIndex(block=>block.type==='subhead'&&/^Datos (rápidos|clave)$/i.test(clean(block.text)));
+  if(start<0)return [];
   const end=blocks.findIndex((block,index)=>index>start&&block.type==='subhead');
   return dataPairs(blocks.slice(start+1,end<0?blocks.length:end));
 }
@@ -206,6 +216,15 @@ function renderCandidateCards(blocks){
   const noTitle='Puede no ser para ti si';
   const note=paragraphs.at(-1);
   return `<div class="pp-candidate-layout"><article class="pp-candidate-card pp-candidate-yes"><span aria-hidden="true">✓</span><h3>${escape(yesTitle)}</h3>${lists[0]?renderBlocks([lists[0]]):''}</article><article class="pp-candidate-card pp-candidate-no"><span aria-hidden="true">×</span><h3>${escape(noTitle)}</h3>${lists[1]?renderBlocks([lists[1]]):''}</article>${note?`<p class="pp-candidate-note">${escape(note)}</p>`:''}</div>`;
+}
+
+function renderRiskMatrix(blocks){
+  const values=blocks.filter(block=>block.type==='p').map(block=>clean(block.text));
+  const intro=values[0]||'';
+  const rows=[];
+  for(let index=4;index+2<values.length-1;index+=3)rows.push(values.slice(index,index+3));
+  const note=values.at(-1)||'';
+  return `<div class="pp-risk-intro"><p>${escape(intro)}</p></div><div class="pp-risk-grid">${rows.map(([risk,meaning,prevention],index)=>`<article><span>0${index+1}</span><h3>${escape(risk)}</h3><p>${escape(meaning)}</p><div><strong>Cómo se minimiza</strong><p>${escape(prevention)}</p></div></article>`).join('')}</div><p class="pp-risk-note">${escape(note)}</p>`;
 }
 
 function splitLabel(value){
@@ -251,12 +270,13 @@ function page(config){
   const recovery=groups.find(group=>/recuperación paso a paso/i.test(clean(group.title)));
   const questions=groups.find(group=>/preguntas frecuentes/i.test(clean(group.title)));
   const international=groups.find(group=>/pacientes internacionales/i.test(clean(group.title)));
-  const internationalPilot=international&&config.key==='lipo'?internationalContent(international):null;
+  const internationalPilot=international&&['lipo','ribs','mom'].includes(config.key)?internationalContent(international):null;
   const canonical=`${base}${config.slug}.html`;
   const seoTitle=config.slug==='calidad-textura-piel-bogota'?'Calidad y textura de la piel en Bogotá':config.title;
   const secondary=config.className==='secondary';
-  const pilot=config.key==='lipo'||config.key==='Abdominoplastia';
-  const pilotPairs=config.key==='Abdominoplastia'?abdominoplastyData(groups[0].blocks):(quick?dataPairs(quick.blocks):[]);
+  const pilot=true;
+  const embeddedPairs=embeddedData(groups[0].blocks);
+  const pilotPairs=quick?dataPairs(quick.blocks):embeddedPairs;
   const schema={'@context':'https://schema.org','@graph':[
     {'@type':'MedicalWebPage','@id':`${canonical}#webpage`,url:canonical,name:config.title,description:config.description,inLanguage:'es-CO',about:{'@id':`${base}#doctor`}},
     {'@type':'FAQPage','@id':`${canonical}#faq`,mainEntity:faq}
@@ -275,7 +295,7 @@ function page(config){
 <meta property="og:url" content="${canonical}"><meta property="og:image" content="${base}assets/doctor-surgery.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(seoTitle)} | Dr. Daniel Medina"><meta name="twitter:description" content="${escape(config.description)}"><meta name="twitter:image" content="${base}assets/doctor-surgery.jpg">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
-<link rel="stylesheet" href="assets/styles.css?v=20261207-1"><link rel="stylesheet" href="assets/final-pass.css?v=20261209-2"><link rel="stylesheet" href="assets/procedure-page.css?v=20261209-8">
+<link rel="stylesheet" href="assets/styles.css?v=20261207-1"><link rel="stylesheet" href="assets/final-pass.css?v=20261209-2"><link rel="stylesheet" href="assets/procedure-page.css?v=20261209-9">
 </head>
 <body class="procedure-page procedure-${config.className||config.key}${pilot?' procedure-pilot':''}">
 <header class="site-header pp-header"><a class="brand" href="index.html"><img src="assets/logo-medina.svg" alt="Dr. Daniel Medina, Cirugía Plástica"></a><nav aria-label="Navegación del procedimiento"><a href="#procedimiento">Procedimiento</a>${recovery?'<a href="#recuperacion">Recuperación</a>':''}${config.gallery.length?'<a href="#resultados">Resultados</a>':''}${questions?'<a href="#faq">Preguntas</a>':''}</nav><a class="button button-small" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agenda tu valoración</a></header>
@@ -283,8 +303,8 @@ function page(config){
 <section class="pp-hero"><span class="pp-shape pp-shape-ring" aria-hidden="true"></span><span class="pp-shape pp-shape-pill" aria-hidden="true"></span><span class="pp-shape pp-shape-orb" aria-hidden="true"></span><div class="pp-hero-copy"><p class="eyebrow">${escape(config.eyebrow)}</p><h1>${heroTitle(config)}</h1><p class="pp-accent">${escape(config.accent)}</p><p class="lead">${escape(config.intro)}</p><div class="pp-actions"><a class="button" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agendar una valoración</a><a class="button button-ghost" href="#procedimiento">Conocer el procedimiento</a></div></div><figure><img src="${config.hero}" alt="Dr. Daniel Medina durante un procedimiento"><figcaption>Dr. Daniel Medina · Cirujano plástico</figcaption></figure></section>
 <section class="pp-trust" aria-label="Credenciales"><div><strong>Formación médica</strong><span>Pontificia Universidad Javeriana</span></div><div><strong>Especialización</strong><span>FUCS · Hospital de San José</span></div><div><strong>Formación complementaria</strong><span>Total Definer Fellowship</span></div></section>
 <section class="pp-section pp-intro" id="procedimiento"><div class="pp-heading"><p class="eyebrow">EL PROCEDIMIENTO</p><h2>${escape(clean(groups[0].title))}</h2>${pilot?`<p>${escape(config.accent)}</p>`:''}</div><div class="pp-prose">${pilot?renderPilotCards(config,groups[0]):`${secondary?`<h3 class="pp-content-title">${escape(config.accent)}</h3>`:''}${renderBlocks(groups[0].blocks,{omit:secondary?[config.title,config.accent,config.intro]:[]})}`}</div></section>
-${general.slice(1).map((group,index)=>`<section class="pp-section pp-editorial ${index%2?'pp-soft':''}"><div class="pp-heading"><p class="eyebrow">${index?'SEGURIDAD Y CRITERIO':'PLANEACIÓN INDIVIDUAL'}</p><h2>${escape(clean(group.title))}</h2></div><div class="pp-prose">${config.key==='lipo'&&/para quién/i.test(clean(group.title))?renderCandidateCards(group.blocks):renderBlocks(group.blocks)}</div></section>`).join('')}
-${(quick||config.key==='Abdominoplastia')?`<section class="pp-section pp-quick"><div class="pp-heading"><p class="eyebrow">TU CIRUGÍA EN DETALLE</p><h2>Datos clave</h2><p>Los tiempos y las indicaciones definitivas dependen de tu valoración médica y de tu evolución.</p></div>${pilot?renderPilotData(pilotPairs):`<div class="pp-data-grid">${renderBlocks(quick.blocks,{data:true})}</div>`}</section>`:''}
+${general.slice(1).map((group,index)=>`<section class="pp-section pp-editorial ${index%2?'pp-soft':''}"><div class="pp-heading"><p class="eyebrow">${index?'SEGURIDAD Y CRITERIO':'PLANEACIÓN INDIVIDUAL'}</p><h2>${escape(clean(group.title))}</h2></div><div class="pp-prose">${['lipo','ribs','mom'].includes(config.key)&&/para quién/i.test(clean(group.title))?renderCandidateCards(group.blocks):config.key==='ribs'&&/^Riesgos/i.test(clean(group.title))?renderRiskMatrix(group.blocks):renderBlocks(group.blocks)}</div></section>`).join('')}
+${pilotPairs.length?`<section class="pp-section pp-quick"><div class="pp-heading"><p class="eyebrow">TU PROCEDIMIENTO EN DETALLE</p><h2>Datos clave</h2><p>Los tiempos y las indicaciones definitivas dependen de tu valoración médica y de tu evolución.</p></div>${renderPilotData(pilotPairs)}</section>`:''}
 ${recovery?`<section class="pp-section pp-recovery" id="recuperacion"><div class="pp-heading"><p class="eyebrow">RECUPERACIÓN</p><h2>${escape(clean(recovery.title))}</h2></div><div class="pp-prose pp-timeline">${pilot?renderPilotTimeline(recovery.blocks):renderBlocks(recovery.blocks)}</div></section>`:''}
 ${international?`<section class="pp-section pp-international"><div class="pp-heading"><p class="eyebrow">PACIENTES DE FUERA DE BOGOTÁ</p><h2>${escape(internationalPilot?.title||clean(international.title))}</h2></div><div class="pp-prose">${internationalPilot?internationalPilot.html:renderBlocks(international.blocks)}</div></section>`:''}
 ${gallery(config)}

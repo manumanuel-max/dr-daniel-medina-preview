@@ -314,21 +314,30 @@ diplomaModal?.querySelector('.diploma-close')?.addEventListener('click',()=>dipl
 diplomaModal?.addEventListener('click',e=>{if(e.target===diplomaModal)diplomaModal.close()});
 diplomaModal?.addEventListener('close',()=>{document.body.style.overflow=''});
 
-// Reviews rotate automatically and remain keyboard-accessible.
+// Reviews use a true horizontal carousel: arrows, autoplay and touch scrolling.
+const reviewTrack=document.querySelector('.review-track');
 const reviewSlides=[...document.querySelectorAll('.review-slide')];
-let reviewIndex=0;
-function showReview(index,direction=1){
-  if(!reviewSlides.length)return;
-  const current=reviewSlides[reviewIndex];
-  reviewIndex=(index+reviewSlides.length)%reviewSlides.length;
-  const incoming=reviewSlides[reviewIndex];
-  current?.classList.remove('active','is-rotating');
-  incoming.classList.add('active');
-  incoming.animate([{opacity:0,transform:`translateX(${direction*44}px)`},{opacity:1,transform:'translateX(0)'}],{duration:520,easing:'ease',fill:'both'});
+const reviewDots=document.querySelector('.review-dots');
+let reviewIndex=0,reviewTimer;
+if(reviewDots){
+  reviewDots.innerHTML=reviewSlides.map((_,index)=>`<button type="button" aria-label="Ir a la reseña ${index+1}" data-review-dot="${index}"></button>`).join('');
 }
-let reviewTimer=reviewSlides.length>1?setInterval(()=>showReview(reviewIndex+1,1),5600):null;
-function manualReview(step){if(reviewTimer)clearInterval(reviewTimer);showReview(reviewIndex+step,step);if(reviewSlides.length>1)reviewTimer=setInterval(()=>showReview(reviewIndex+1,1),5600)}
+function setReviewState(index,scroll=true){
+  if(!reviewSlides.length)return;
+  reviewIndex=(index+reviewSlides.length)%reviewSlides.length;
+  reviewSlides.forEach((slide,i)=>slide.classList.toggle('active',i===reviewIndex));
+  reviewDots?.querySelectorAll('button').forEach((dot,i)=>dot.classList.toggle('active',i===reviewIndex));
+  if(scroll)reviewTrack?.scrollTo({left:reviewSlides[reviewIndex].offsetLeft-reviewTrack.offsetLeft,behavior:'smooth'});
+}
+function startReviewTimer(){clearInterval(reviewTimer);if(reviewSlides.length>1)reviewTimer=setInterval(()=>setReviewState(reviewIndex+1),5200)}
+function manualReview(step){setReviewState(reviewIndex+step);startReviewTimer()}
 next?.addEventListener('click',()=>manualReview(1));prev?.addEventListener('click',()=>manualReview(-1));
+reviewDots?.addEventListener('click',event=>{const dot=event.target.closest('[data-review-dot]');if(dot){setReviewState(Number(dot.dataset.reviewDot));startReviewTimer()}});
+let reviewScrollFrame;
+reviewTrack?.addEventListener('scroll',()=>{cancelAnimationFrame(reviewScrollFrame);reviewScrollFrame=requestAnimationFrame(()=>{const center=reviewTrack.scrollLeft+reviewTrack.clientWidth/2;let nearest=0;reviewSlides.forEach((slide,index)=>{if(Math.abs(slide.offsetLeft+slide.offsetWidth/2-center)<Math.abs(reviewSlides[nearest].offsetLeft+reviewSlides[nearest].offsetWidth/2-center))nearest=index});setReviewState(nearest,false)})},{passive:true});
+reviewTrack?.addEventListener('mouseenter',()=>clearInterval(reviewTimer));
+reviewTrack?.addEventListener('mouseleave',startReviewTimer);
+setReviewState(0,false);startReviewTimer();
 
 // FAQ behaves as a true accordion; mobile starts fully collapsed for scanning.
 const faqItems=[...document.querySelectorAll('.accordion details')];
