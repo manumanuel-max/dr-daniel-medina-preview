@@ -66,7 +66,12 @@ const clean=value=>String(value??'')
   .replace(/^\s*\d+\.\s*/,'')
   .replace(/^(H1|Título en la página|Intro en la página|Texto corto|Texto|Frase):\s*/i,'')
   .replace(/^\[|\]$/g,'').trim();
-const skip=value=>/^(PORTADA|Para la web|Dato|EL PROCEDIMIENTO|EL TRATAMIENTO|LA DIFERENCIA|ZONA(?:S)?(?: QUE TRATA| QUE PUEDEN TRATARSE)?|RECUPERACIÓN|RESULTADOS|PREGUNTAS FRECUENTES)$/i.test(String(value).trim());
+const skip=value=>/^(PORTADA|Para la web|Dato|EL PROCEDIMIENTO|EL TRATAMIENTO|LA DIFERENCIA)$/i.test(String(value).trim());
+const sectionLabel=value=>/^(ZONA|ZONAS|SEGURIDAD|RECUPERACIÓN|RESULTADOS)(?:\s|$)/i.test(String(value).trim());
+const editorialCase=value=>{
+  const lower=String(value).trim().toLocaleLowerCase('es');
+  return lower.charAt(0).toLocaleUpperCase('es')+lower.slice(1);
+};
 const heroTitle=config=>({
   'liposuccion-alta-definicion-bogota':'Liposucción de <span class="pp-title-accent">alta definición</span> en Bogotá',
   'remodelacion-costal-bogota':'Remodelación <span class="pp-title-accent">costal</span> en Bogotá',
@@ -95,13 +100,15 @@ function renderText(text){
   return escape(value);
 }
 
-function renderBlocks(blocks,{faq=false,data=false}={}){
+function renderBlocks(blocks,{faq=false,data=false,title=''}={}){
   const visible=blocks.filter(block=>block.type!=='p'||!skip(block.text));
   return visible.map((block,index)=>{
     if(block.type==='subhead')return `<h3>${escape(clean(block.text))}</h3>`;
     if(block.type==='list')return `<ul>${block.items.filter(item=>!skip(item)).map(item=>`<li>${renderText(item)}</li>`).join('')}</ul>`;
     const text=clean(block.text);
     if(!text)return '';
+    if(title&&text.toLocaleLowerCase('es')===title.toLocaleLowerCase('es'))return '';
+    if(sectionLabel(text))return `<h3 class="pp-section-label">${escape(editorialCase(text))}</h3>`;
     if(data&&block.type==='p'&&index%2===0)return `<h3 class="data-label">${escape(text)}</h3>`;
     if(data&&block.type==='p')return `<p class="data-value">${renderText(text)}</p>`;
     if(faq&&text.includes('?')){
@@ -136,6 +143,7 @@ function page(config){
   const international=groups.find(group=>/pacientes internacionales/i.test(clean(group.title)));
   const canonical=`${base}${config.slug}.html`;
   const seoTitle=config.slug==='calidad-textura-piel-bogota'?'Calidad y textura de la piel en Bogotá':config.title;
+  const secondary=config.className==='secondary';
   const schema={'@context':'https://schema.org','@graph':[
     {'@type':'MedicalWebPage','@id':`${canonical}#webpage`,url:canonical,name:config.title,description:config.description,inLanguage:'es-CO',about:{'@id':`${base}#doctor`}},
     {'@type':'FAQPage','@id':`${canonical}#faq`,mainEntity:faq}
@@ -154,14 +162,14 @@ function page(config){
 <meta property="og:url" content="${canonical}"><meta property="og:image" content="${base}assets/doctor-surgery.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(seoTitle)} | Dr. Daniel Medina"><meta name="twitter:description" content="${escape(config.description)}"><meta name="twitter:image" content="${base}assets/doctor-surgery.jpg">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
-<link rel="stylesheet" href="assets/styles.css?v=20261207-1"><link rel="stylesheet" href="assets/final-pass.css?v=20261207-4"><link rel="stylesheet" href="assets/procedure-page.css?v=20261207-4">
+<link rel="stylesheet" href="assets/styles.css?v=20261207-1"><link rel="stylesheet" href="assets/final-pass.css?v=20261209-2"><link rel="stylesheet" href="assets/procedure-page.css?v=20261209-1">
 </head>
 <body class="procedure-page procedure-${config.className||config.key}">
 <header class="site-header pp-header"><a class="brand" href="index.html"><img src="assets/logo-medina.svg" alt="Dr. Daniel Medina, Cirugía Plástica"></a><nav aria-label="Navegación del procedimiento"><a href="#procedimiento">Procedimiento</a>${recovery?'<a href="#recuperacion">Recuperación</a>':''}${config.gallery.length?'<a href="#resultados">Resultados</a>':''}${questions?'<a href="#faq">Preguntas</a>':''}</nav><a class="button button-small" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agenda tu valoración</a></header>
 <main>
 <section class="pp-hero"><span class="pp-shape pp-shape-ring" aria-hidden="true"></span><span class="pp-shape pp-shape-pill" aria-hidden="true"></span><span class="pp-shape pp-shape-orb" aria-hidden="true"></span><div class="pp-hero-copy"><p class="eyebrow">${escape(config.eyebrow)}</p><h1>${heroTitle(config)}</h1><p class="pp-accent">${escape(config.accent)}</p><p class="lead">${escape(config.intro)}</p><div class="pp-actions"><a class="button" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agendar una valoración</a><a class="button button-ghost" href="#procedimiento">Conocer el procedimiento</a></div></div><figure><img src="${config.hero}" alt="Dr. Daniel Medina durante un procedimiento"><figcaption>Dr. Daniel Medina · Cirujano plástico</figcaption></figure></section>
 <section class="pp-trust" aria-label="Credenciales"><div><strong>Formación médica</strong><span>Pontificia Universidad Javeriana</span></div><div><strong>Especialización</strong><span>FUCS · Hospital de San José</span></div><div><strong>Formación complementaria</strong><span>Total Definer Fellowship</span></div></section>
-<section class="pp-section pp-intro" id="procedimiento"><div class="pp-heading"><p class="eyebrow">EL PROCEDIMIENTO</p><h2>${escape(clean(groups[0].title))}</h2></div><div class="pp-prose">${renderBlocks(groups[0].blocks)}</div></section>
+<section class="pp-section pp-intro" id="procedimiento"><div class="pp-heading"><p class="eyebrow">EL PROCEDIMIENTO</p><h2>${escape(clean(groups[0].title))}</h2></div><div class="pp-prose">${secondary?`<h3 class="pp-content-title">${escape(config.title)}</h3>`:''}${renderBlocks(groups[0].blocks,{title:secondary?config.title:''})}</div></section>
 ${general.slice(1).map((group,index)=>`<section class="pp-section pp-editorial ${index%2?'pp-soft':''}"><div class="pp-heading"><p class="eyebrow">${index?'SEGURIDAD Y CRITERIO':'PLANEACIÓN INDIVIDUAL'}</p><h2>${escape(clean(group.title))}</h2></div><div class="pp-prose">${renderBlocks(group.blocks)}</div></section>`).join('')}
 ${quick?`<section class="pp-section pp-quick"><div class="pp-heading"><p class="eyebrow">TU CIRUGÍA EN DETALLE</p><h2>Datos clave</h2><p>Los tiempos y las indicaciones definitivas dependen de tu valoración médica y de tu evolución.</p></div><div class="pp-data-grid">${renderBlocks(quick.blocks,{data:true})}</div></section>`:''}
 ${recovery?`<section class="pp-section pp-recovery" id="recuperacion"><div class="pp-heading"><p class="eyebrow">RECUPERACIÓN</p><h2>${escape(clean(recovery.title))}</h2></div><div class="pp-prose pp-timeline">${renderBlocks(recovery.blocks)}</div></section>`:''}
