@@ -99,7 +99,7 @@ window.approvedProcedureDetails={
         },
         {
           "type": "p",
-          "text": "[Mandatoria por 1 noche]"
+          "text": "[1 noche de hospitalización obligatoria]"
         },
         {
           "type": "p",
@@ -107,7 +107,7 @@ window.approvedProcedureDetails={
         },
         {
           "type": "p",
-          "text": "[7 dias trabajo de oficina]"
+          "text": "[7 días de trabajo de oficina]"
         },
         {
           "type": "p",
@@ -262,7 +262,7 @@ window.approvedProcedureDetails={
         },
         {
           "type": "p",
-          "text": "Se realiza por punciones o incisiones muy pequeñas en la espalda con tecnica B-waist Se utiliza un piezotomo, un instrumento ultrasónico que corta el hueso con precisión y protege los tejidos blandos, y una ecografía en tiempo real para ver la costilla y la pleura durante todo el procedimiento."
+          "text": "Se realiza por punciones o incisiones muy pequeñas en la espalda con la técnica B-Waist. Se utiliza un piezotomo, un instrumento ultrasónico que corta el hueso con precisión y protege los tejidos blandos, y una ecografía en tiempo real para ver la costilla y la pleura durante todo el procedimiento."
         },
         {
           "type": "p",
@@ -344,7 +344,7 @@ window.approvedProcedureDetails={
         },
         {
           "type": "p",
-          "text": "[Mandatoria por 1 noche]"
+          "text": "[1 noche de hospitalización obligatoria]"
         },
         {
           "type": "p",
@@ -368,7 +368,7 @@ window.approvedProcedureDetails={
         },
         {
           "type": "p",
-          "text": "[Mandatorio por 3 meses]"
+          "text": "[3 meses de uso obligatorio]"
         },
         {
           "type": "p",
@@ -680,7 +680,7 @@ window.approvedProcedureDetails={
         },
         {
           "type": "p",
-          "text": "[Mandatoria por 1 noche]"
+          "text": "[1 noche de hospitalización obligatoria]"
         },
         {
           "type": "p",
@@ -712,7 +712,7 @@ window.approvedProcedureDetails={
         },
         {
           "type": "p",
-          "text": "[10 sesiones mandatorias; algunas pacientes requieren más]"
+          "text": "[10 sesiones obligatorias; algunas pacientes requieren más]"
         },
         {
           "type": "p",
@@ -734,12 +734,12 @@ window.approvedProcedureDetails={
         {
           "type": "list",
           "items": [
-            "Pasas la primera noche en la Clínica Dhara; la hospitalización de 1 noche es mandatoria.",
+            "Pasas la primera noche en la Clínica Dhara; se requiere una noche de hospitalización.",
             "Caminas desde el primer día, un poco inclinada hacia adelante para no tensionar la cicatriz del abdomen.",
-            "Es normal sentir dolor moderado, tirantez en el abdomen e inflamación. Se controla con los medicamentos formulados; si eres muy sensible al dolor, puedes agregar bomba de analgesia",
-            "Los masajes de drenaje linfático inician al día siguiente de la cirugía. Son 10 sesiones mandatorias y algunas pacientes requieren más.",
+            "Es normal sentir dolor moderado, tirantez en el abdomen e inflamación. Se controla con los medicamentos formulados; si eres muy sensible al dolor, puedes agregar bomba de analgesia.",
+            "Los masajes de drenaje linfático inician al día siguiente de la cirugía. Son 10 sesiones obligatorias y algunas pacientes requieren más.",
             "Primer control con el doctor al día siguiente de la cirugía.",
-            "Hacemos seguimiento de tu saturación de oxígeno con un Apple Watch y la aplicación LISA, que le envía tus signos vitales al cirujano en tiempo real",
+            "Hacemos seguimiento de tu saturación de oxígeno con un Apple Watch y la aplicación LISA, que le envía tus signos vitales al cirujano en tiempo real.",
             "No puedes cargar a tus hijos ni objetos pesados."
           ]
         },
@@ -2082,7 +2082,7 @@ Object.assign(window.approvedProcedureDetails,{
         },
         {
           "type": "p",
-          "text": "[general]"
+          "text": "[General]"
         },
         {
           "type": "p",
@@ -2090,7 +2090,7 @@ Object.assign(window.approvedProcedureDetails,{
         },
         {
           "type": "p",
-          "text": "[1 noche mandatorio]"
+          "text": "[1 noche de hospitalización obligatoria]"
         },
         {
           "type": "p",
@@ -2098,7 +2098,7 @@ Object.assign(window.approvedProcedureDetails,{
         },
         {
           "type": "p",
-          "text": "[7-10 dias]"
+          "text": "[7 a 10 días]"
         },
         {
           "type": "p",
@@ -2207,7 +2207,7 @@ Object.assign(window.approvedProcedureDetails,{
         },
         {
           "type": "p",
-          "text": "[general]"
+          "text": "[General]"
         },
         {
           "type": "p",
@@ -2223,7 +2223,7 @@ Object.assign(window.approvedProcedureDetails,{
         },
         {
           "type": "p",
-          "text": "[7 dias]"
+          "text": "[7 días]"
         },
         {
           "type": "p",
@@ -2331,7 +2331,7 @@ Object.assign(window.approvedProcedureDetails,{
         },
         {
           "type": "p",
-          "text": "[Mandatoria por 1 noche, por la liposucción]"
+          "text": "[1 noche de hospitalización obligatoria cuando se combina con liposucción]"
         },
         {
           "type": "p",
@@ -3270,7 +3270,7 @@ window.approvedProcedureDetails['Abdominoplastia']=[
       },
       {
         "type": "p",
-        "text": "[general]"
+        "text": "[General]"
       },
       {
         "type": "p",
@@ -3278,7 +3278,7 @@ window.approvedProcedureDetails['Abdominoplastia']=[
       },
       {
         "type": "p",
-        "text": "[1 noche mandatorio]"
+        "text": "[1 noche de hospitalización obligatoria]"
       },
       {
         "type": "p",
@@ -3286,7 +3286,7 @@ window.approvedProcedureDetails['Abdominoplastia']=[
       },
       {
         "type": "p",
-        "text": "[7-10 dias]"
+        "text": "[7 a 10 días]"
       },
       {
         "type": "p",
@@ -3405,7 +3405,7 @@ Object.assign(window.approvedProcedureDetails,{
         },
         {
           "type": "p",
-          "text": "[general]"
+          "text": "[General]"
         },
         {
           "type": "p",
@@ -3421,7 +3421,7 @@ Object.assign(window.approvedProcedureDetails,{
         },
         {
           "type": "p",
-          "text": "[7 dias]"
+          "text": "[7 días]"
         },
         {
           "type": "p",

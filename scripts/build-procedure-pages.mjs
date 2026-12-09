@@ -203,7 +203,9 @@ function renderPilotCards(config,group){
 }
 
 function dataPairs(blocks){
-  const values=blocks.filter(block=>block.type==='p').map(block=>clean(block.text)).filter(value=>value&&!/^(Dato|Para la web)$/i.test(value));
+  const values=blocks.filter(block=>block.type==='p').map(block=>clean(block.text)).filter(value=>value
+    &&!/^(Dato|Para la web)(?:\s|\(|$)/i.test(value)
+    &&!/columna de referencia|solo una guía para el doctor|no publicar|nota interna/i.test(value));
   const pairs=[];
   for(let index=0;index<values.length-1;index+=2)pairs.push([values[index],values[index+1]]);
   return pairs;
