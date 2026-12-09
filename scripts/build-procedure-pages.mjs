@@ -169,17 +169,28 @@ function renderPilotCards(config,group){
   for(const block of group.blocks){
     const rawText=String(block.text||'').trim();
     if(block.type==='p'&&(/^\s*\d+\.\s+/.test(rawText)||/^PORTADA$/i.test(rawText)))break;
+    if(block.type==='p'&&/^LA DIFERENCIA$/i.test(rawText)){
+      skipSection=false;
+      current={title:'Diferencias clave',blocks:[]};
+      sections.push(current);
+      continue;
+    }
     if(block.type==='subhead'){
       const title=clean(block.text);
-      skipSection=/^Datos (rápidos|clave)$/i.test(title);
+      skipSection=/^Datos (rápidos|clave)$/i.test(title)
+        ||/^(ZONA|ZONAS)(?:\s|$)/i.test(title)
+        ||/^RESULTADOS REALES$/i.test(title);
       current=skipSection?null:{title,blocks:sections.length?[]:[...prelude]};
       if(current)sections.push(current);
       continue;
     }
     if(block.type==='p'&&sectionLabel(rawText)){
-      skipSection=false;
-      current={title:editorialCase(clean(rawText)),blocks:[]};
-      sections.push(current);
+      const label=clean(rawText);
+      // The zone label usually produces a tiny, redundant card, while the
+      // results label only repeats the gallery that is rendered below.
+      skipSection=/^(ZONA|ZONAS)(?:\s|$)/i.test(label)||/^RESULTADOS REALES$/i.test(label);
+      current=skipSection?null:{title:editorialCase(label),blocks:[]};
+      if(current)sections.push(current);
       continue;
     }
     const normalized=block.type==='list'?'':clean(block.text).toLocaleLowerCase('es');
@@ -188,7 +199,7 @@ function renderPilotCards(config,group){
     if(current)current.blocks.push(block);else if(!skipSection)prelude.push(block);
   }
   const populated=sections.filter(section=>section.blocks.length);
-  return `<div class="pp-pilot-grid">${populated.map((section,index)=>`<article class="pp-info-card ${index===0?'pp-info-card-wide':''}"><span>0${index+1}</span><h3>${escape(section.title)}</h3><div class="pp-info-copy">${renderBlocks(section.blocks)}</div></article>`).join('')}</div>`;
+  return `<div class="pp-pilot-grid">${populated.map((section,index)=>`<article class="pp-info-card ${index===0?'pp-info-card-wide':''} ${section.blocks.some(block=>block.type==='list')?'pp-info-card-points':''}"><span>0${index+1}</span><h3>${escape(section.title)}</h3><div class="pp-info-copy">${renderBlocks(section.blocks)}</div></article>`).join('')}</div>`;
 }
 
 function dataPairs(blocks){
