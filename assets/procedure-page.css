@@ -152,6 +152,9 @@
 .pp-info-copy p:last-child{margin-bottom:0}
 .pp-info-card ul{margin:1rem 0 0;padding-left:1.15rem}
 .pp-info-card li{margin:.65rem 0}
+.pp-info-card-points ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem 1.25rem;padding:0;list-style:none}
+.pp-info-card-points li{position:relative;margin:0;padding:.85rem 1rem .85rem 2rem;border-radius:16px;background:rgba(255,255,255,.62)}
+.pp-info-card-points li::before{content:'\2192';position:absolute;left:.85rem;color:#8a8a8a}
 .procedure-pilot .pp-quick{display:block;background:#111317;color:#fff}
 .procedure-pilot .pp-quick>.pp-heading{position:static;max-width:720px;margin-bottom:3rem}
 .procedure-pilot .pp-quick>.pp-heading>p:last-child{color:#b8b8b8}
@@ -227,6 +230,7 @@
   .pp-pilot-grid{grid-template-columns:1fr}
   .pp-info-card,.pp-info-card-wide{grid-column:auto;display:block;min-height:0;padding:1.35rem;border-radius:20px}
   .pp-info-card-wide>h3{margin:.8rem 0 1.3rem}
+  .pp-info-card-points ul{grid-template-columns:1fr}
   .pp-pilot-data{grid-template-columns:1fr 1fr}
   .pp-data-card{min-height:180px;padding:1.2rem}
   .pp-pilot-timeline article{padding:1.35rem;border-radius:20px}
