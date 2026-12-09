@@ -168,6 +168,19 @@
 .pp-pilot-timeline li{margin:.75rem 0;color:#555}
 .procedure-pilot .pp-editorial,.procedure-pilot .pp-international,.procedure-pilot .pp-results,.procedure-pilot .pp-faq{background:#fff}
 .procedure-pilot .pp-editorial .pp-prose>ul{padding:1.6rem 1.6rem 1.6rem 2.6rem;border:1px solid rgba(70,70,70,.12);border-radius:24px;background:#f4f4f2}
+.procedure-lipo .pp-editorial:has(.pp-candidate-layout){display:block}
+.procedure-lipo .pp-editorial:has(.pp-candidate-layout)>.pp-heading{position:static;max-width:760px;margin-bottom:3rem}
+.procedure-lipo .pp-editorial:has(.pp-candidate-layout)>.pp-prose{max-width:none}
+.pp-candidate-layout{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.pp-candidate-card{position:relative;padding:clamp(1.5rem,2.7vw,2.6rem);border:1px solid rgba(70,70,70,.13);border-radius:26px;background:#f4f4f2}
+.pp-candidate-card>span{display:grid;place-items:center;width:42px;height:42px;margin-bottom:1.5rem;border-radius:50%;font-size:1.4rem;font-weight:700}
+.pp-candidate-yes>span{background:#dceadf;color:#326b41}
+.pp-candidate-no{background:#eeeeec}
+.pp-candidate-no>span{background:#e5deda;color:#795646}
+.pp-candidate-card h3{margin:0 0 1.5rem;font-size:clamp(1.8rem,2.4vw,2.7rem);color:#474747}
+.pp-candidate-card ul{margin:0;padding-left:1.2rem}
+.pp-candidate-card li{margin:.8rem 0;color:#555}
+.pp-candidate-note{grid-column:1/-1;margin:0;padding:1.2rem 1.5rem;border-radius:18px;background:#3f3f3f;color:#fff!important;text-align:center}
 
 @media(max-width:1000px){
   .procedure-pilot .pp-section{width:min(100% - 2rem,900px);border-radius:28px}
@@ -184,5 +197,8 @@
   .pp-pilot-data{grid-template-columns:1fr 1fr}
   .pp-data-card{min-height:180px;padding:1.2rem}
   .pp-pilot-timeline article{padding:1.35rem;border-radius:20px}
+  .pp-candidate-layout{grid-template-columns:1fr}
+  .pp-candidate-card{padding:1.35rem;border-radius:20px}
+  .pp-candidate-note{grid-column:auto}
 }
 @media(max-width:420px){.pp-pilot-data{grid-template-columns:1fr}.pp-data-card{min-height:0}}
