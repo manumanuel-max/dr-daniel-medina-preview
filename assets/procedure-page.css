@@ -70,6 +70,33 @@
   .pp-whatsapp-arrow{width:30px;height:30px}
 }
 
+/* Consistent editorial hierarchy across every generated procedure page. */
+.pp-prose .pp-content-title{
+  margin:0 0 2.2rem;
+  color:#474747;
+  font-family:Aguila,var(--serif);
+  font-size:clamp(2rem,3vw,3.35rem);
+  font-weight:400;
+  line-height:1.08;
+  letter-spacing:-.025em;
+}
+.pp-prose .pp-section-label{
+  margin:2.8rem 0 .8rem;
+  color:#565656;
+  font-family:Aguila,var(--serif);
+  font-size:clamp(1.45rem,2vw,2rem);
+  font-weight:400;
+  line-height:1.2;
+  text-transform:none;
+  letter-spacing:-.01em;
+}
+.pp-prose .pp-content-title+.pp-section-label{margin-top:1.5rem}
+.pp-section{scroll-margin-top:96px}
+@media(max-width:560px){
+  .pp-prose .pp-content-title{font-size:2.15rem;margin-bottom:1.6rem}
+  .pp-prose .pp-section-label{font-size:1.55rem;margin-top:2.2rem}
+}
+
 /* Visible editorial accents inspired by the approved reference. */
 .pp-hero-copy{z-index:4}
 .pp-hero figure{z-index:2}
