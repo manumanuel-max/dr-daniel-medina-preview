@@ -39,17 +39,54 @@ const configs=[
   }
 ];
 
+const secondarySpecs=[
+  ['Abdominoplastia','abdominoplastia-bogota','Abdominoplastia','CIRUGÍA CORPORAL · BOGOTÁ',[]],
+  ['Aumento de glúteos','aumento-gluteos-bogota','Aumento de glúteos','CIRUGÍA CORPORAL · BOGOTÁ',[]],
+  ['Cirugía de lipedema','cirugia-lipedema-bogota','Cirugía de lipedema','CIRUGÍA CORPORAL · BOGOTÁ',[]],
+  ['Mamoplastia de aumento con implantes','mamoplastia-aumento-bogota','Mamoplastia de aumento','CIRUGÍA MAMARIA · BOGOTÁ',[]],
+  ['Pexia mamaria con o sin implantes','pexia-mamaria-bogota','Pexia mamaria con o sin implantes','CIRUGÍA MAMARIA · BOGOTÁ',['pexia-1','pexia-2','pexia-3']],
+  ['Reducción mamaria','reduccion-mamaria-bogota','Reducción mamaria','CIRUGÍA MAMARIA · BOGOTÁ',[]],
+  ['Explantación mamaria','explantacion-mamaria-bogota','Explantación mamaria','CIRUGÍA MAMARIA · BOGOTÁ',[]],
+  ['Ginecomastia','ginecomastia-bogota','Resección de ginecomastia masculina','CIRUGÍA MAMARIA · BOGOTÁ',[]],
+  ['Blefaroplastia','blefaroplastia-bogota','Cirugía de párpados (blefaroplastia)','CIRUGÍA FACIAL · BOGOTÁ',[]],
+  ['Liposucción de papada','liposuccion-papada-bogota','Liposucción de papada','CIRUGÍA FACIAL · BOGOTÁ',[]],
+  ['Lifting facial','lifting-facial-bogota','Lifting facial','CIRUGÍA FACIAL · BOGOTÁ',[]],
+  ['Otoplastia','otoplastia-bogota','Otoplastia','CIRUGÍA FACIAL · BOGOTÁ',[]],
+  ['Bichectomía','bichectomia-bogota','Bichectomía','CIRUGÍA FACIAL · BOGOTÁ',['bichectomia-1']],
+  ['Toxina botulínica','toxina-botulinica-bogota','Toxina botulínica (Botox)','MEDICINA ESTÉTICA · BOGOTÁ',[]],
+  ['Ácido hialurónico','acido-hialuronico-bogota','Ácido hialurónico','MEDICINA ESTÉTICA · BOGOTÁ',[]],
+  ['Bioestimulación de colágeno','bioestimuladores-colageno-bogota','Bioestimuladores de colágeno','MEDICINA ESTÉTICA · BOGOTÁ',[]],
+  ['Plasma rico en plaquetas','plasma-rico-plaquetas-bogota','Plasma rico en plaquetas (PRP)','MEDICINA ESTÉTICA · BOGOTÁ',[]],
+  ['Skinboosters e hidratación profunda','skinboosters-hidratacion-bogota','Skinboosters e hidratación profunda','MEDICINA ESTÉTICA · BOGOTÁ',[]],
+  ['Tratamientos para mejorar la calidad y textura de la piel','calidad-textura-piel-bogota','Tratamientos para mejorar la calidad y textura de la piel','MEDICINA ESTÉTICA · BOGOTÁ',[]]
+];
+
 const escape=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const clean=value=>String(value??'')
   .replace(/^\s*\d+\.\s*/,'')
   .replace(/^(H1|Título en la página|Intro en la página|Texto corto|Texto|Frase):\s*/i,'')
   .replace(/^\[|\]$/g,'').trim();
-const skip=value=>/^(PORTADA|Para la web|Dato)$/i.test(String(value).trim());
+const skip=value=>/^(PORTADA|Para la web|Dato|EL PROCEDIMIENTO|EL TRATAMIENTO|LA DIFERENCIA|ZONA(?:S)?(?: QUE TRATA| QUE PUEDEN TRATARSE)?|RECUPERACIÓN|RESULTADOS|PREGUNTAS FRECUENTES)$/i.test(String(value).trim());
 const heroTitle=config=>({
   'liposuccion-alta-definicion-bogota':'Liposucción de <span class="pp-title-accent">alta definición</span> en Bogotá',
   'remodelacion-costal-bogota':'Remodelación <span class="pp-title-accent">costal</span> en Bogotá',
   'mommy-makeover-bogota':'Mommy makeover en Bogotá: <span class="pp-title-accent">un plan personalizado</span>'
 }[config.slug]||escape(config.title));
+
+function approvedCopy(key){
+  const blocks=details[key]?.[0]?.blocks||[];
+  const rawParagraphs=blocks.filter(block=>block.type==='p').map(block=>String(block.text||'').trim()).filter(Boolean);
+  const accent=rawParagraphs.find(text=>/^Frase:/i.test(text))?.replace(/^Frase:\s*/i,'')
+    ||blocks.find(block=>block.type==='subhead')?.text
+    ||'Un plan definido a partir de tu valoración';
+  const intro=rawParagraphs.find(text=>!/^Frase:|^H1:|^Título en la página:|^EL |^LA |^ZONA|^RECUPERACIÓN|^RESULTADOS|^PREGUNTAS/i.test(text) && !/^[^.!?]{2,70} en Bogotá$/i.test(clean(text)))||accent;
+  const description=intro.length<=165?intro:`${intro.slice(0,162).replace(/\s+\S*$/,'')}…`;
+  return {accent:clean(accent),intro,description};
+}
+
+for(const [key,slug,title,eyebrow,gallery] of secondarySpecs){
+  configs.push({key,slug,title:`${title} en Bogotá`,eyebrow,gallery,hero:'assets/doctor-surgery.jpg',...approvedCopy(key),className:'secondary'});
+}
 
 function renderText(text){
   const value=clean(text);
@@ -98,6 +135,7 @@ function page(config){
   const questions=groups.find(group=>/preguntas frecuentes/i.test(clean(group.title)));
   const international=groups.find(group=>/pacientes internacionales/i.test(clean(group.title)));
   const canonical=`${base}${config.slug}.html`;
+  const seoTitle=config.slug==='calidad-textura-piel-bogota'?'Calidad y textura de la piel en Bogotá':config.title;
   const schema={'@context':'https://schema.org','@graph':[
     {'@type':'MedicalWebPage','@id':`${canonical}#webpage`,url:canonical,name:config.title,description:config.description,inLanguage:'es-CO',about:{'@id':`${base}#doctor`}},
     {'@type':'FAQPage','@id':`${canonical}#faq`,mainEntity:faq}
@@ -107,19 +145,19 @@ function page(config){
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${escape(config.title)} | Dr. Daniel Medina</title>
+<title>${escape(seoTitle)} | Dr. Daniel Medina</title>
 <meta name="description" content="${escape(config.description)}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="${canonical}">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_CO">
-<meta property="og:title" content="${escape(config.title)} | Dr. Daniel Medina"><meta property="og:description" content="${escape(config.description)}">
+<meta property="og:title" content="${escape(seoTitle)} | Dr. Daniel Medina"><meta property="og:description" content="${escape(config.description)}">
 <meta property="og:url" content="${canonical}"><meta property="og:image" content="${base}assets/doctor-surgery.jpg">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(config.title)} | Dr. Daniel Medina"><meta name="twitter:description" content="${escape(config.description)}"><meta name="twitter:image" content="${base}assets/doctor-surgery.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(seoTitle)} | Dr. Daniel Medina"><meta name="twitter:description" content="${escape(config.description)}"><meta name="twitter:image" content="${base}assets/doctor-surgery.jpg">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 <link rel="stylesheet" href="assets/styles.css?v=20261207-1"><link rel="stylesheet" href="assets/final-pass.css?v=20261207-4"><link rel="stylesheet" href="assets/procedure-page.css?v=20261207-4">
 </head>
-<body class="procedure-page procedure-${config.key}">
-<header class="site-header pp-header"><a class="brand" href="index.html"><img src="assets/logo-medina.svg" alt="Dr. Daniel Medina, Cirugía Plástica"></a><nav aria-label="Navegación del procedimiento"><a href="#procedimiento">Procedimiento</a><a href="#recuperacion">Recuperación</a>${config.gallery.length?'<a href="#resultados">Resultados</a>':''}<a href="#faq">Preguntas</a></nav><a class="button button-small" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agenda tu valoración</a></header>
+<body class="procedure-page procedure-${config.className||config.key}">
+<header class="site-header pp-header"><a class="brand" href="index.html"><img src="assets/logo-medina.svg" alt="Dr. Daniel Medina, Cirugía Plástica"></a><nav aria-label="Navegación del procedimiento"><a href="#procedimiento">Procedimiento</a>${recovery?'<a href="#recuperacion">Recuperación</a>':''}${config.gallery.length?'<a href="#resultados">Resultados</a>':''}${questions?'<a href="#faq">Preguntas</a>':''}</nav><a class="button button-small" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agenda tu valoración</a></header>
 <main>
 <section class="pp-hero"><span class="pp-shape pp-shape-ring" aria-hidden="true"></span><span class="pp-shape pp-shape-pill" aria-hidden="true"></span><span class="pp-shape pp-shape-orb" aria-hidden="true"></span><div class="pp-hero-copy"><p class="eyebrow">${escape(config.eyebrow)}</p><h1>${heroTitle(config)}</h1><p class="pp-accent">${escape(config.accent)}</p><p class="lead">${escape(config.intro)}</p><div class="pp-actions"><a class="button" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agendar una valoración</a><a class="button button-ghost" href="#procedimiento">Conocer el procedimiento</a></div></div><figure><img src="${config.hero}" alt="Dr. Daniel Medina durante un procedimiento"><figcaption>Dr. Daniel Medina · Cirujano plástico</figcaption></figure></section>
 <section class="pp-trust" aria-label="Credenciales"><div><strong>Formación médica</strong><span>Pontificia Universidad Javeriana</span></div><div><strong>Especialización</strong><span>FUCS · Hospital de San José</span></div><div><strong>Formación complementaria</strong><span>Total Definer Fellowship</span></div></section>
@@ -140,4 +178,12 @@ ${questions?`<section class="pp-section pp-faq" id="faq"><div class="pp-heading"
 }
 
 for(const config of configs)await writeFile(new URL(`${config.slug}.html`,dist),page(config));
+const sitemap=`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${base}</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>${base}otros-procedimientos.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+${configs.map(config=>`  <url><loc>${base}${config.slug}.html</loc><changefreq>monthly</changefreq><priority>${['lipo','ribs','mom'].includes(config.key)?'0.9':'0.8'}</priority></url>`).join('\n')}
+</urlset>
+`;
+await writeFile(new URL('sitemap.xml',dist),sitemap);
 console.log(`Generated ${configs.length} procedure pages`);
