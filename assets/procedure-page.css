@@ -197,8 +197,10 @@
   .pp-pilot-data{grid-template-columns:1fr 1fr}
   .pp-data-card{min-height:180px;padding:1.2rem}
   .pp-pilot-timeline article{padding:1.35rem;border-radius:20px}
-  .pp-candidate-layout{grid-template-columns:1fr}
   .pp-candidate-card{padding:1.35rem;border-radius:20px}
+}
+@media(max-width:560px){
+  .pp-candidate-layout{grid-template-columns:1fr}
   .pp-candidate-note{grid-column:auto}
 }
 @media(max-width:420px){.pp-pilot-data{grid-template-columns:1fr}.pp-data-card{min-height:0}}
