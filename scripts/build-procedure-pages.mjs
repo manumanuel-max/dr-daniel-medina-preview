@@ -208,6 +208,27 @@ function renderCandidateCards(blocks){
   return `<div class="pp-candidate-layout"><article class="pp-candidate-card pp-candidate-yes"><span aria-hidden="true">✓</span><h3>${escape(yesTitle)}</h3>${lists[0]?renderBlocks([lists[0]]):''}</article><article class="pp-candidate-card pp-candidate-no"><span aria-hidden="true">×</span><h3>${escape(noTitle)}</h3>${lists[1]?renderBlocks([lists[1]]):''}</article>${note?`<p class="pp-candidate-note">${escape(note)}</p>`:''}</div>`;
 }
 
+function splitLabel(value){
+  const text=clean(value);const colon=text.indexOf(':');
+  return colon>0?[text.slice(0,colon),text.slice(colon+1).trim()]:['',text];
+}
+
+function internationalContent(group){
+  const paragraphs=group.blocks.filter(block=>block.type==='p').map(block=>clean(block.text));
+  const lists=group.blocks.filter(block=>block.type==='list');
+  const pageTitle=paragraphs.find(text=>text.startsWith('¿'))||clean(group.title);
+  const questionEnd=pageTitle.indexOf('?');
+  const title=questionEnd>=0?pageTitle.slice(0,questionEnd+1):pageTitle;
+  const subtitle=questionEnd>=0?pageTitle.slice(questionEnd+1).trim():'';
+  const intro=paragraphs.find(text=>text!==pageTitle&&!/^Cómo funciona|^Lo que debes saber/i.test(text))||'';
+  const process=lists[0]?.items||[];
+  const details=lists[1]?.items||[];
+  return {
+    title,
+    html:`<div class="pp-travel-intro">${subtitle?`<h3>${escape(subtitle)}</h3>`:''}<p>${escape(intro)}</p></div><div class="pp-travel-group"><p class="eyebrow">TU PROCESO, PASO A PASO</p><div class="pp-travel-steps">${process.map((item,index)=>{const [label,text]=splitLabel(item);return `<article><span>0${index+1}</span><h3>${escape(label)}</h3><p>${escape(text)}</p></article>`}).join('')}</div></div><div class="pp-travel-group"><p class="eyebrow">ANTES DE ORGANIZAR TU VIAJE</p><div class="pp-travel-details">${details.map(item=>{const [label,text]=splitLabel(item);return `<article><h3>${escape(label)}</h3><p>${escape(text)}</p></article>`}).join('')}</div></div>`
+  };
+}
+
 function gallery(config){
   if(!config.gallery.length)return '';
   return `<section class="pp-section pp-results" id="resultados"><div class="pp-heading"><p class="eyebrow">RESULTADOS</p><h2>Antes y después</h2><p>Haz clic en cualquier imagen para verla en mayor tamaño. Cada paciente y cada proceso de recuperación son diferentes.</p></div><div class="pp-results-grid">${config.gallery.map((name,index)=>`<div class="pp-result-pair"><button class="pp-result-image" type="button" data-lightbox-src="assets/results/${name}-before.webp"><img src="assets/results/${name}-before.webp" alt="Antes, resultado ${index+1} de ${escape(config.title)}" loading="lazy"></button><button class="pp-result-image" type="button" data-lightbox-src="assets/results/${name}-after.webp"><img src="assets/results/${name}-after.webp" alt="Después, resultado ${index+1} de ${escape(config.title)}" loading="lazy"></button></div>`).join('')}</div></section>`;
@@ -230,6 +251,7 @@ function page(config){
   const recovery=groups.find(group=>/recuperación paso a paso/i.test(clean(group.title)));
   const questions=groups.find(group=>/preguntas frecuentes/i.test(clean(group.title)));
   const international=groups.find(group=>/pacientes internacionales/i.test(clean(group.title)));
+  const internationalPilot=international&&config.key==='lipo'?internationalContent(international):null;
   const canonical=`${base}${config.slug}.html`;
   const seoTitle=config.slug==='calidad-textura-piel-bogota'?'Calidad y textura de la piel en Bogotá':config.title;
   const secondary=config.className==='secondary';
@@ -253,7 +275,7 @@ function page(config){
 <meta property="og:url" content="${canonical}"><meta property="og:image" content="${base}assets/doctor-surgery.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(seoTitle)} | Dr. Daniel Medina"><meta name="twitter:description" content="${escape(config.description)}"><meta name="twitter:image" content="${base}assets/doctor-surgery.jpg">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
-<link rel="stylesheet" href="assets/styles.css?v=20261207-1"><link rel="stylesheet" href="assets/final-pass.css?v=20261209-2"><link rel="stylesheet" href="assets/procedure-page.css?v=20261209-6">
+<link rel="stylesheet" href="assets/styles.css?v=20261207-1"><link rel="stylesheet" href="assets/final-pass.css?v=20261209-2"><link rel="stylesheet" href="assets/procedure-page.css?v=20261209-8">
 </head>
 <body class="procedure-page procedure-${config.className||config.key}${pilot?' procedure-pilot':''}">
 <header class="site-header pp-header"><a class="brand" href="index.html"><img src="assets/logo-medina.svg" alt="Dr. Daniel Medina, Cirugía Plástica"></a><nav aria-label="Navegación del procedimiento"><a href="#procedimiento">Procedimiento</a>${recovery?'<a href="#recuperacion">Recuperación</a>':''}${config.gallery.length?'<a href="#resultados">Resultados</a>':''}${questions?'<a href="#faq">Preguntas</a>':''}</nav><a class="button button-small" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agenda tu valoración</a></header>
@@ -264,7 +286,7 @@ function page(config){
 ${general.slice(1).map((group,index)=>`<section class="pp-section pp-editorial ${index%2?'pp-soft':''}"><div class="pp-heading"><p class="eyebrow">${index?'SEGURIDAD Y CRITERIO':'PLANEACIÓN INDIVIDUAL'}</p><h2>${escape(clean(group.title))}</h2></div><div class="pp-prose">${config.key==='lipo'&&/para quién/i.test(clean(group.title))?renderCandidateCards(group.blocks):renderBlocks(group.blocks)}</div></section>`).join('')}
 ${(quick||config.key==='Abdominoplastia')?`<section class="pp-section pp-quick"><div class="pp-heading"><p class="eyebrow">TU CIRUGÍA EN DETALLE</p><h2>Datos clave</h2><p>Los tiempos y las indicaciones definitivas dependen de tu valoración médica y de tu evolución.</p></div>${pilot?renderPilotData(pilotPairs):`<div class="pp-data-grid">${renderBlocks(quick.blocks,{data:true})}</div>`}</section>`:''}
 ${recovery?`<section class="pp-section pp-recovery" id="recuperacion"><div class="pp-heading"><p class="eyebrow">RECUPERACIÓN</p><h2>${escape(clean(recovery.title))}</h2></div><div class="pp-prose pp-timeline">${pilot?renderPilotTimeline(recovery.blocks):renderBlocks(recovery.blocks)}</div></section>`:''}
-${international?`<section class="pp-section pp-international"><div class="pp-heading"><p class="eyebrow">PACIENTES DE FUERA DE BOGOTÁ</p><h2>${escape(clean(international.title))}</h2></div><div class="pp-prose">${renderBlocks(international.blocks)}</div></section>`:''}
+${international?`<section class="pp-section pp-international"><div class="pp-heading"><p class="eyebrow">PACIENTES DE FUERA DE BOGOTÁ</p><h2>${escape(internationalPilot?.title||clean(international.title))}</h2></div><div class="pp-prose">${internationalPilot?internationalPilot.html:renderBlocks(international.blocks)}</div></section>`:''}
 ${gallery(config)}
 ${questions?`<section class="pp-section pp-faq" id="faq"><div class="pp-heading"><p class="eyebrow">PREGUNTAS FRECUENTES</p><h2>Resolvemos tus dudas</h2></div><div class="pp-accordion">${renderBlocks(questions.blocks,{faq:true})}</div></section>`:''}
 <section class="pp-cta"><p class="eyebrow">AGENDA TU VALORACIÓN</p><h2>Hablemos de tu plan.</h2><p>La información de esta página es educativa y no sustituye una valoración médica individual.</p><a class="button pp-whatsapp-button" href="https://wa.me/573171398481" target="_blank" rel="noopener" aria-label="Conversar por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.05 3A12.85 12.85 0 0 0 5 22.4L3.2 29l6.76-1.77A12.94 12.94 0 1 0 16.05 3Zm0 23.64a10.68 10.68 0 0 1-5.44-1.49l-.39-.23-4.01 1.05 1.07-3.9-.25-.4a10.72 10.72 0 1 1 9.02 4.97Zm5.88-8.02c-.32-.16-1.9-.94-2.2-1.05-.29-.11-.5-.16-.71.16-.22.32-.83 1.05-1.02 1.26-.19.22-.38.24-.7.08-.33-.16-1.37-.5-2.61-1.61a9.82 9.82 0 0 1-1.81-2.25c-.19-.32-.02-.5.14-.66.14-.14.32-.38.48-.57.16-.19.22-.32.32-.54.11-.21.06-.4-.02-.56-.08-.16-.72-1.73-.99-2.37-.26-.63-.53-.54-.72-.55h-.62c-.22 0-.57.08-.86.4-.3.33-1.13 1.11-1.13 2.7 0 1.6 1.16 3.14 1.32 3.36.16.21 2.28 3.48 5.53 4.88.77.33 1.37.53 1.84.68.78.25 1.48.21 2.04.13.62-.09 1.91-.78 2.18-1.54.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38Z"/></svg><span><strong>Conversemos por WhatsApp</strong><small>Respuesta directa para agendar tu valoración</small></span><span class="pp-whatsapp-arrow">→</span></a></section>
