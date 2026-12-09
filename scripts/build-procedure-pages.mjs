@@ -14,7 +14,7 @@ const configs=[
     key:'lipo',slug:'liposuccion-alta-definicion-bogota',
     eyebrow:'LIPOSUCCIÓN HD · CONTORNO CORPORAL · BOGOTÁ',
     title:'Liposucción de alta definición en Bogotá',
-    accent:'Definición que parte de tu anatomía',
+    accent:'Definición que parte de tu anatomía.',
     description:'Liposucción de alta definición con planeación individualizada, seguridad y acompañamiento médico en Bogotá.',
     intro:'Esculpimos el contorno para revelar la definición natural de tu musculatura.',
     hero:'assets/doctor-surgery.jpg',gallery:['lipo-hd-1','lipo-hd-2','lipo-hd-3','lipo-hd-4']
@@ -23,7 +23,7 @@ const configs=[
     key:'ribs',slug:'remodelacion-costal-bogota',
     eyebrow:'B-WAIST · REMODELACIÓN COSTAL · BOGOTÁ',
     title:'Remodelación costal en Bogotá',
-    accent:'Una cintura definida desde la estructura',
+    accent:'Una cintura definida desde la estructura.',
     description:'Remodelación costal B-Waist con valoración individual, planeación médica y seguimiento en Bogotá.',
     intro:'Una cintura más definida, trabajando la estructura y no solo la grasa.',
     hero:'assets/doctor-surgery.jpg',gallery:[]
@@ -32,7 +32,7 @@ const configs=[
     key:'mom',slug:'mommy-makeover-bogota',
     eyebrow:'ATHLETIC MOM · CIRUGÍA POST EMBARAZO · BOGOTÁ',
     title:'Mommy makeover en Bogotá',
-    accent:'Athletic Mom: un plan diseñado para ti',
+    accent:'Athletic Mom: un plan diseñado para ti.',
     description:'Mommy makeover Athletic Mom para tratar abdomen y mamas después del embarazo con un plan quirúrgico individualizado.',
     intro:'Recupera tu abdomen firme y la posición de tus mamas después de la maternidad, con una técnica especial pensada para recuperar las características atléticas que tenías antes del embarazo.',
     hero:'assets/doctor-surgery.jpg',gallery:['mommy-1','mommy-2','mommy-3']
@@ -60,6 +60,28 @@ const secondarySpecs=[
   ['Skinboosters e hidratación profunda','skinboosters-hidratacion-bogota','Skinboosters e hidratación profunda','MEDICINA ESTÉTICA · BOGOTÁ',[]],
   ['Tratamientos para mejorar la calidad y textura de la piel','calidad-textura-piel-bogota','Tratamientos para mejorar la calidad y textura de la piel','MEDICINA ESTÉTICA · BOGOTÁ',[]]
 ];
+
+const secondaryAccents={
+  'Abdominoplastia':'Cuando el cambio que buscas va más allá de la grasa localizada.',
+  'Aumento de glúteos':'Volumen y proporción en armonía con tu cuerpo.',
+  'Cirugía de lipedema':'Comprender tu cuerpo es el primer paso para tratarlo.',
+  'Mamoplastia de aumento con implantes':'Proporción, volumen y naturalidad en equilibrio.',
+  'Pexia mamaria con o sin implantes':'Recuperar la posición y la armonía del busto.',
+  'Reducción mamaria':'Menos volumen, mayor comodidad y una proporción más armónica.',
+  'Explantación mamaria':'Una decisión personal que merece orientación y confianza.',
+  'Ginecomastia':'Un contorno pectoral acorde con tu anatomía.',
+  'Blefaroplastia':'Una mirada más descansada, sin perder tu expresión.',
+  'Liposucción de papada':'Mayor definición del perfil desde la armonía facial.',
+  'Lifting facial':'Rejuvenecer sin perder tu expresión.',
+  'Otoplastia':'Armonía y proporción en los detalles de tu perfil.',
+  'Bichectomía':'La definición facial comienza con una buena indicación.',
+  'Toxina botulínica':'Suavizar las líneas, conservando tu expresión.',
+  'Ácido hialurónico':'Armonía facial a partir de tus propias proporciones.',
+  'Bioestimulación de colágeno':'Un enfoque gradual para mejorar la calidad de la piel.',
+  'Plasma rico en plaquetas':'Tu propio plasma como parte de un tratamiento personalizado.',
+  'Skinboosters e hidratación profunda':'Hidratación y calidad de la piel con un enfoque personalizado.',
+  'Tratamientos para mejorar la calidad y textura de la piel':'Cada piel necesita un plan diferente.'
+};
 
 const escape=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const clean=value=>String(value??'')
@@ -90,7 +112,7 @@ function approvedCopy(key){
 }
 
 for(const [key,slug,title,eyebrow,gallery] of secondarySpecs){
-  configs.push({key,slug,title:`${title} en Bogotá`,eyebrow,gallery,hero:'assets/doctor-surgery.jpg',...approvedCopy(key),className:'secondary'});
+  configs.push({key,slug,title:`${title} en Bogotá`,eyebrow,gallery,hero:'assets/doctor-surgery.jpg',...approvedCopy(key),accent:secondaryAccents[key],className:'secondary'});
 }
 
 function renderText(text){
@@ -171,7 +193,7 @@ function page(config){
 <main>
 <section class="pp-hero"><span class="pp-shape pp-shape-ring" aria-hidden="true"></span><span class="pp-shape pp-shape-pill" aria-hidden="true"></span><span class="pp-shape pp-shape-orb" aria-hidden="true"></span><div class="pp-hero-copy"><p class="eyebrow">${escape(config.eyebrow)}</p><h1>${heroTitle(config)}</h1><p class="pp-accent">${escape(config.accent)}</p><p class="lead">${escape(config.intro)}</p><div class="pp-actions"><a class="button" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agendar una valoración</a><a class="button button-ghost" href="#procedimiento">Conocer el procedimiento</a></div></div><figure><img src="${config.hero}" alt="Dr. Daniel Medina durante un procedimiento"><figcaption>Dr. Daniel Medina · Cirujano plástico</figcaption></figure></section>
 <section class="pp-trust" aria-label="Credenciales"><div><strong>Formación médica</strong><span>Pontificia Universidad Javeriana</span></div><div><strong>Especialización</strong><span>FUCS · Hospital de San José</span></div><div><strong>Formación complementaria</strong><span>Total Definer Fellowship</span></div></section>
-<section class="pp-section pp-intro" id="procedimiento"><div class="pp-heading"><p class="eyebrow">EL PROCEDIMIENTO</p><h2>${escape(clean(groups[0].title))}</h2></div><div class="pp-prose">${secondary?`<h3 class="pp-content-title">${escape(config.accent)}</h3>`:''}${renderBlocks(groups[0].blocks,{omit:secondary?[config.title,config.accent]:[]})}</div></section>
+<section class="pp-section pp-intro" id="procedimiento"><div class="pp-heading"><p class="eyebrow">EL PROCEDIMIENTO</p><h2>${escape(clean(groups[0].title))}</h2></div><div class="pp-prose">${secondary?`<h3 class="pp-content-title">${escape(config.accent)}</h3>`:''}${renderBlocks(groups[0].blocks,{omit:secondary?[config.title,config.accent,config.intro]:[]})}</div></section>
 ${general.slice(1).map((group,index)=>`<section class="pp-section pp-editorial ${index%2?'pp-soft':''}"><div class="pp-heading"><p class="eyebrow">${index?'SEGURIDAD Y CRITERIO':'PLANEACIÓN INDIVIDUAL'}</p><h2>${escape(clean(group.title))}</h2></div><div class="pp-prose">${renderBlocks(group.blocks)}</div></section>`).join('')}
 ${quick?`<section class="pp-section pp-quick"><div class="pp-heading"><p class="eyebrow">TU CIRUGÍA EN DETALLE</p><h2>Datos clave</h2><p>Los tiempos y las indicaciones definitivas dependen de tu valoración médica y de tu evolución.</p></div><div class="pp-data-grid">${renderBlocks(quick.blocks,{data:true})}</div></section>`:''}
 ${recovery?`<section class="pp-section pp-recovery" id="recuperacion"><div class="pp-heading"><p class="eyebrow">RECUPERACIÓN</p><h2>${escape(clean(recovery.title))}</h2></div><div class="pp-prose pp-timeline">${renderBlocks(recovery.blocks)}</div></section>`:''}
