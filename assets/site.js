@@ -211,6 +211,7 @@ const secondaryGalleries={
   'Bichectomía':['bichectomia-1.jpg']
 };
 document.querySelectorAll('.procedure-links li').forEach((item,index)=>{
+  if(item.querySelector('a')) return;
   const slug=`secondary-${index}`;
   const category=item.closest('.category-panel')?.querySelector('h2')?.textContent||'';
   const title=item.textContent.trim();
