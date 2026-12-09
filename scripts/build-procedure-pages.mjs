@@ -100,14 +100,16 @@ function renderText(text){
   return escape(value);
 }
 
-function renderBlocks(blocks,{faq=false,data=false,title=''}={}){
+function renderBlocks(blocks,{faq=false,data=false,omit=[]}={}){
+  const omitted=omit.map(value=>clean(value).toLocaleLowerCase('es'));
   const visible=blocks.filter(block=>block.type!=='p'||!skip(block.text));
   return visible.map((block,index)=>{
+    const normalized=block.type==='list'?'':clean(block.text).toLocaleLowerCase('es');
+    if(normalized&&omitted.includes(normalized))return '';
     if(block.type==='subhead')return `<h3>${escape(clean(block.text))}</h3>`;
     if(block.type==='list')return `<ul>${block.items.filter(item=>!skip(item)).map(item=>`<li>${renderText(item)}</li>`).join('')}</ul>`;
     const text=clean(block.text);
     if(!text)return '';
-    if(title&&text.toLocaleLowerCase('es')===title.toLocaleLowerCase('es'))return '';
     if(sectionLabel(text))return `<h3 class="pp-section-label">${escape(editorialCase(text))}</h3>`;
     if(data&&block.type==='p'&&index%2===0)return `<h3 class="data-label">${escape(text)}</h3>`;
     if(data&&block.type==='p')return `<p class="data-value">${renderText(text)}</p>`;
@@ -169,7 +171,7 @@ function page(config){
 <main>
 <section class="pp-hero"><span class="pp-shape pp-shape-ring" aria-hidden="true"></span><span class="pp-shape pp-shape-pill" aria-hidden="true"></span><span class="pp-shape pp-shape-orb" aria-hidden="true"></span><div class="pp-hero-copy"><p class="eyebrow">${escape(config.eyebrow)}</p><h1>${heroTitle(config)}</h1><p class="pp-accent">${escape(config.accent)}</p><p class="lead">${escape(config.intro)}</p><div class="pp-actions"><a class="button" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agendar una valoración</a><a class="button button-ghost" href="#procedimiento">Conocer el procedimiento</a></div></div><figure><img src="${config.hero}" alt="Dr. Daniel Medina durante un procedimiento"><figcaption>Dr. Daniel Medina · Cirujano plástico</figcaption></figure></section>
 <section class="pp-trust" aria-label="Credenciales"><div><strong>Formación médica</strong><span>Pontificia Universidad Javeriana</span></div><div><strong>Especialización</strong><span>FUCS · Hospital de San José</span></div><div><strong>Formación complementaria</strong><span>Total Definer Fellowship</span></div></section>
-<section class="pp-section pp-intro" id="procedimiento"><div class="pp-heading"><p class="eyebrow">EL PROCEDIMIENTO</p><h2>${escape(clean(groups[0].title))}</h2></div><div class="pp-prose">${secondary?`<h3 class="pp-content-title">${escape(config.title)}</h3>`:''}${renderBlocks(groups[0].blocks,{title:secondary?config.title:''})}</div></section>
+<section class="pp-section pp-intro" id="procedimiento"><div class="pp-heading"><p class="eyebrow">EL PROCEDIMIENTO</p><h2>${escape(clean(groups[0].title))}</h2></div><div class="pp-prose">${secondary?`<h3 class="pp-content-title">${escape(config.accent)}</h3>`:''}${renderBlocks(groups[0].blocks,{omit:secondary?[config.title,config.accent]:[]})}</div></section>
 ${general.slice(1).map((group,index)=>`<section class="pp-section pp-editorial ${index%2?'pp-soft':''}"><div class="pp-heading"><p class="eyebrow">${index?'SEGURIDAD Y CRITERIO':'PLANEACIÓN INDIVIDUAL'}</p><h2>${escape(clean(group.title))}</h2></div><div class="pp-prose">${renderBlocks(group.blocks)}</div></section>`).join('')}
 ${quick?`<section class="pp-section pp-quick"><div class="pp-heading"><p class="eyebrow">TU CIRUGÍA EN DETALLE</p><h2>Datos clave</h2><p>Los tiempos y las indicaciones definitivas dependen de tu valoración médica y de tu evolución.</p></div><div class="pp-data-grid">${renderBlocks(quick.blocks,{data:true})}</div></section>`:''}
 ${recovery?`<section class="pp-section pp-recovery" id="recuperacion"><div class="pp-heading"><p class="eyebrow">RECUPERACIÓN</p><h2>${escape(clean(recovery.title))}</h2></div><div class="pp-prose pp-timeline">${renderBlocks(recovery.blocks)}</div></section>`:''}
