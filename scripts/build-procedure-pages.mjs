@@ -167,6 +167,8 @@ function renderPilotCards(config,group){
   let current=null;
   let skipSection=false;
   for(const block of group.blocks){
+    const rawText=String(block.text||'').trim();
+    if(block.type==='p'&&(/^\s*\d+\.\s+/.test(rawText)||/^PORTADA$/i.test(rawText)))break;
     if(block.type==='subhead'){
       const title=clean(block.text);
       skipSection=/^Datos (rápidos|clave)$/i.test(title);
@@ -174,8 +176,15 @@ function renderPilotCards(config,group){
       if(current)sections.push(current);
       continue;
     }
+    if(block.type==='p'&&sectionLabel(rawText)){
+      skipSection=false;
+      current={title:editorialCase(clean(rawText)),blocks:[]};
+      sections.push(current);
+      continue;
+    }
     const normalized=block.type==='list'?'':clean(block.text).toLocaleLowerCase('es');
     if(skipSection||omitted.includes(normalized)||skip(block.text))continue;
+    if(block.type==='p'&&/^Galería/i.test(clean(block.text))&&!config.gallery.length)continue;
     if(current)current.blocks.push(block);else if(!skipSection)prelude.push(block);
   }
   const populated=sections.filter(section=>section.blocks.length);
