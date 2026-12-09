@@ -4,7 +4,7 @@ const reviewsPath=new URL('../dist/data/reviews.json',import.meta.url);
 const indexPath=new URL('../dist/index.html',import.meta.url);
 const data=JSON.parse(await readFile(reviewsPath,'utf8'));
 const escapeHtml=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const cards=data.reviews.map((r,index)=>`<article class="review-slide${index===0?' active':''}" data-review-index="${index}"><span class="quote">“</span><p>${escapeHtml(r.text)}</p><div class="review-author"><span class="avatar">${escapeHtml(r.author.charAt(0))}</span><div><strong>${escapeHtml(r.author)}</strong><small>${'★'.repeat(r.rating)} · ${escapeHtml(r.relativeTime)} · Google</small></div></div></article>`).join('');
+const cards=data.reviews.map((r,index)=>`<article class="review-slide${index===0?' active':''}" data-review-index="${index}"><span class="review-google" tabindex="0" aria-label="Publicado en Google"><span class="review-google-letter" aria-hidden="true">G</span><span class="review-google-tooltip" role="tooltip">Publicado en Google</span></span><span class="quote">“</span><p>${escapeHtml(r.text)}</p><div class="review-author"><span class="avatar">${escapeHtml(r.author.charAt(0))}</span><div><strong>${escapeHtml(r.author)}</strong><small>${'★'.repeat(r.rating)} · ${escapeHtml(r.relativeTime)} · Google</small></div></div></article>`).join('');
 const reviewSchema=data.reviews.map(r=>({
   '@type':'Review',
   author:{'@type':'Person',name:r.author},
