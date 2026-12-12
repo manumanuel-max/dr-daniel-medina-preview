@@ -13,8 +13,4 @@
 #dm-zoom::backdrop{background:#000e}
 #dm-zoom img{display:block;width:auto;height:auto;max-width:94vw;max-height:90dvh}
 #dm-zoom button{position:absolute;top:12px;right:12px;border:0;border-radius:50%;width:44px;background:white;color:black;font:26px/44px Arial;cursor:pointer}
-@media(max-width:700px){.dm-series header{display:grid;gap:14px}.dm-views{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.dm-views figure{flex:0 0 84%;scroll-snap-align:start}}
-
-.dm-views figure{margin:0;min-width:0}
-.dm-views button{display:block;width:100%}
-.dm-views figcaption{margin:.6rem 0;text-align:center;color:#555;font:400 1.1rem/1.3 Aguila,Georgia,serif}
+@media(max-width:700px){.dm-series header{display:grid;gap:14px}.dm-views{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.dm-views button{flex:0 0 84%;scroll-snap-align:start}}
