@@ -154,6 +154,11 @@ function treatmentAreas(config,group){
   return `<div class="pp-areas"><h3>${label}</h3><p>${escape(clean(areas))}</p></div>`;
 }
 
+// The first card spans both columns. Pair the rest and widen a lone final card.
+function cardWidth(index, count){
+  return index===0 || (index===count-1 && count%2===0) ? 'pp-info-card-wide' : '';
+}
+
 function renderPilotCards(config,group){
   if(config.key==='lipo'){
     const blocks=group.blocks;
@@ -162,7 +167,7 @@ function renderPilotCards(config,group){
       ['Tecnología al servicio de la precisión',blocks.slice(2,4)],
       ['Recuperación y expectativas',blocks.slice(4,6)]
     ];
-    return `<div class="pp-pilot-grid">${cards.map(([title,items],index)=>`<article class="pp-info-card ${index===0?'pp-info-card-wide':''}"><span>0${index+1}</span><h3>${escape(title)}</h3><div class="pp-info-copy">${renderBlocks(items)}</div></article>`).join('')}</div>`;
+    return `<div class="pp-pilot-grid">${cards.map(([title,items],index)=>`<article class="pp-info-card ${cardWidth(index,cards.length)}"><span>0${index+1}</span><h3>${escape(title)}</h3><div class="pp-info-copy">${renderBlocks(items)}</div></article>`).join('')}</div>`;
   }
   if(!group.blocks.some(block=>block.type==='subhead')){
     const titles={
@@ -170,7 +175,7 @@ function renderPilotCards(config,group){
       mom:['Un plan integral después del embarazo','Un abdomen atlético, no solo plano','Un tratamiento mamario adaptado a ti']
     }[config.key]||[];
     const cards=group.blocks.filter(block=>block.type==='p'||block.type==='list').map((block,index)=>[titles[index]||`Aspecto ${index+1}`,[block]]);
-    return `<div class="pp-pilot-grid">${cards.map(([title,items],index)=>`<article class="pp-info-card ${index===0?'pp-info-card-wide':''}"><span>0${index+1}</span><h3>${escape(title)}</h3><div class="pp-info-copy">${renderBlocks(items)}</div></article>`).join('')}</div>`;
+    return `<div class="pp-pilot-grid">${cards.map(([title,items],index)=>`<article class="pp-info-card ${cardWidth(index,cards.length)}"><span>0${index+1}</span><h3>${escape(title)}</h3><div class="pp-info-copy">${renderBlocks(items)}</div></article>`).join('')}</div>`;
   }
   const omitted=[config.title,config.accent,config.intro].map(value=>clean(value).toLocaleLowerCase('es'));
   const sections=[];
@@ -214,7 +219,7 @@ function renderPilotCards(config,group){
   // A question with its answer already in the hero still names the introductory card.
   const question=sections.find(section=>!section.blocks.length && section.title.startsWith('¿'));
   if(question && populated[0] && !populated[0].title.startsWith('¿'))populated[0].title=question.title;
-  return `<div class="pp-pilot-grid">${populated.map((section,index)=>`<article class="pp-info-card ${index===0?'pp-info-card-wide':''} ${section.blocks.some(block=>block.type==='list')?'pp-info-card-points':''}"><span>0${index+1}</span><h3>${escape(section.title)}</h3><div class="pp-info-copy">${renderBlocks(section.blocks)}</div></article>`).join('')}</div>`;
+  return `<div class="pp-pilot-grid">${populated.map((section,index)=>`<article class="pp-info-card ${cardWidth(index,populated.length)} ${section.blocks.some(block=>block.type==='list')?'pp-info-card-points':''}"><span>0${index+1}</span><h3>${escape(section.title)}</h3><div class="pp-info-copy">${renderBlocks(section.blocks)}</div></article>`).join('')}</div>`;
 }
 
 function dataPairs(blocks){
@@ -332,12 +337,12 @@ function page(config){
 <meta property="og:url" content="${canonical}"><meta property="og:image" content="${base}assets/doctor-surgery.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(seoTitle)} | Dr. Daniel Medina"><meta name="twitter:description" content="${escape(config.description)}"><meta name="twitter:image" content="${base}assets/doctor-surgery.jpg">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
-<link rel="stylesheet" href="assets/styles.css?v=20261207-1"><link rel="stylesheet" href="assets/final-pass.css?v=20261209-2"><link rel="stylesheet" href="assets/procedure-page.css?v=20261212-3">
+<link rel="stylesheet" href="assets/styles.css?v=20261207-1"><link rel="stylesheet" href="assets/final-pass.css?v=20261209-2"><link rel="stylesheet" href="assets/procedure-page.css?v=20261212-4">
 </head>
 <body class="procedure-page procedure-${config.className||config.key}${pilot?' procedure-pilot':''}">
 <header class="site-header pp-header"><a class="brand" href="index.html"><img src="assets/logo-medina.svg" alt="Dr. Daniel Medina, Cirugía Plástica"></a><nav aria-label="Navegación del procedimiento"><a href="#procedimiento">Procedimiento</a>${recovery?'<a href="#recuperacion">Recuperación</a>':''}${config.gallery.length?'<a href="#resultados">Resultados</a>':''}${questions?'<a href="#faq">Preguntas</a>':''}</nav><div class="pp-tools"><button type="button" class="pp-lang" aria-label="English">EN</button><a class="button button-small" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agenda tu valoración</a></div></header>
 <main>
-<section class="pp-hero"><span class="pp-shape pp-shape-ring" aria-hidden="true"></span><span class="pp-shape pp-shape-pill" aria-hidden="true"></span><span class="pp-shape pp-shape-orb" aria-hidden="true"></span><div class="pp-hero-copy"><p class="eyebrow">${escape(config.eyebrow)}</p><h1>${heroTitle(config)}</h1><p class="pp-accent">${escape(config.accent)}</p><p class="lead">${escape(config.intro)}</p><div class="pp-actions"><a class="button" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agendar una valoración</a><a class="button button-ghost" href="#procedimiento">Conocer el procedimiento</a></div></div><figure><img src="${config.hero}" alt="Dr. Daniel Medina durante un procedimiento"><figcaption>Dr. Daniel Medina · Cirujano plástico</figcaption></figure></section>
+<section class="pp-hero"><span class="pp-shape pp-shape-ring" aria-hidden="true"></span><div class="pp-hero-copy"><p class="eyebrow">${escape(config.eyebrow)}</p><h1>${heroTitle(config)}</h1><p class="pp-accent">${escape(config.accent)}</p><p class="lead">${escape(config.intro)}</p><div class="pp-actions"><a class="button" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agendar una valoración</a><a class="button button-ghost" href="#procedimiento">Conocer el procedimiento</a></div></div><figure><img src="${config.hero}" alt="Dr. Daniel Medina durante un procedimiento"><figcaption>Dr. Daniel Medina · Cirujano plástico</figcaption></figure></section>
 <section class="pp-trust" aria-label="Credenciales"><div><strong>Formación médica</strong><span>Pontificia Universidad Javeriana</span></div><div><strong>Especialización</strong><span>FUCS · Hospital de San José</span></div><div><strong>Formación complementaria</strong><span>Total Definer Fellowship</span></div></section>
 <section class="pp-section pp-intro" id="procedimiento"><div class="pp-heading"><p class="eyebrow">EL PROCEDIMIENTO</p><h2>${escape(clean(groups[0].title))}</h2>${treatmentAreas(config,groups[0])}</div><div class="pp-prose">${pilot?renderPilotCards(config,groups[0]):`${secondary?`<h3 class="pp-content-title">${escape(config.accent)}</h3>`:''}${renderBlocks(groups[0].blocks,{omit:secondary?[config.title,config.accent,config.intro]:[]})}`}</div></section>
 ${general.slice(1).map((group,index)=>`<section class="pp-section pp-editorial ${index%2?'pp-soft':''}"><div class="pp-heading"><p class="eyebrow">${index?'SEGURIDAD Y CRITERIO':'PLANEACIÓN INDIVIDUAL'}</p><h2>${escape(clean(group.title))}</h2></div><div class="pp-prose">${['lipo','ribs','mom'].includes(config.key)&&/para quién/i.test(clean(group.title))?renderCandidateCards(group.blocks):config.key==='ribs'&&/^Riesgos/i.test(clean(group.title))?renderRiskMatrix(group.blocks):renderBlocks(group.blocks)}</div></section>`).join('')}
