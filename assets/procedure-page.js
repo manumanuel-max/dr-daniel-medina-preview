@@ -10,3 +10,39 @@ document.querySelectorAll('[data-lightbox-src]').forEach(button=>button.addEvent
 lightbox?.querySelector('.pp-lightbox-close')?.addEventListener('click',()=>lightbox.close());
 lightbox?.addEventListener('click',event=>{if(event.target===lightbox)lightbox.close()});
 lightbox?.addEventListener('close',()=>{document.body.style.overflow='';lightboxImage.src=''});
+
+// Translate original text nodes so inline emphasis, links and galleries stay intact.
+const languageButton = document.querySelector('.pp-lang');
+const textNodes = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+const localized = [];
+while (textNodes.nextNode()) {
+  const node = textNodes.currentNode;
+  const original = node.data;
+  const key = original.trim();
+  if (Object.hasOwn(procedureEnglish, key)) {
+    localized.push(en => { node.data = en ? original.replace(key, procedureEnglish[key]) : original; });
+  }
+}
+for (const attr of ['title','alt','aria-label']) {
+  for (const el of document.querySelectorAll('['+attr+']')) {
+    const original = el.getAttribute(attr);
+    if (Object.hasOwn(procedureEnglish, original)) {
+      localized.push(en => el.setAttribute(attr, en ? procedureEnglish[original] : original));
+    }
+  }
+}
+const originalTitle = document.title;
+function displayLanguage() {
+  const english = localStorage.getItem('dm-lang') === 'en';
+  document.documentElement.lang = english ? 'en' : 'es';
+  localized.forEach(update => update(english));
+  languageButton.textContent = english ? 'ES' : 'EN';
+  languageButton.ariaLabel = english ? 'Español' : 'English';
+  document.title = english ? document.querySelector('h1').textContent.trim() + ' | Dr. Daniel Medina' : originalTitle;
+}
+languageButton.addEventListener('click', () => {
+  localStorage.setItem('dm-lang', document.documentElement.lang === 'en' ? 'es' : 'en');
+  displayLanguage();
+});
+displayLanguage();
+window.addEventListener('pageshow', displayLanguage);

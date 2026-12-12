@@ -5,15 +5,15 @@ window.approvedProcedureDetails={
       "blocks": [
         {
           "type": "p",
-          "text": "La liposucción HD es una cirugía en la que retiramos el exceso de grasa profunda y, en las zonas donde se marcan los músculos, definimos sus sombras naturales. Así logramos un cuerpo esculpido y atlético, acorde con tu actividad física."
+          "text": "Es una modalidad de liposucción orientada a mejorar el contorno corporal mediante la extracción selectiva de grasa subcutánea. A diferencia de una liposucción enfocada principalmente en reducir depósitos grasos, la alta definición presta especial atención a las transiciones y relieves naturales del cuerpo. La planificación depende de la anatomía, la distribución de grasa y la calidad de la piel de cada paciente. El objetivo es lograr proporciones armónicas con una planeación individualizada de las zonas a tratar."
         },
         {
           "type": "p",
-          "text": "Se realiza a través de incisiones muy pequeñas, ubicadas en puntos estratégicos donde no quedan visibles. Utilizo cánulas curvas que trabajan con gran seguridad y permiten hacer menos incisiones, y más escondidas."
+          "text": "La cantidad de grasa que se puede retirar tiene límites médicos. Es necesario evaluar el estado general de salud, los riesgos de la cirugía, la elasticidad de la piel y las condiciones del centro quirúrgico."
         },
         {
           "type": "p",
-          "text": "Además, combino tres tecnologías:"
+          "text": "La selección de las tecnologías depende de tu valoración."
         },
         {
           "type": "list",
@@ -25,11 +25,11 @@ window.approvedProcedureDetails={
         },
         {
           "type": "p",
-          "text": "El objetivo es un resultado natural y una recuperación más rápida y llevadera, con menos dolor e inflamación."
+          "text": "Es habitual presentar inflamación, hematomas y sensibilidad durante la recuperación. El resultado se aprecia progresivamente a medida que disminuye la inflamación y los tejidos se adaptan."
         },
         {
           "type": "p",
-          "text": "No es un tratamiento para bajar de peso. Está pensada para personas cerca de su peso ideal que tienen grasa que no se va con dieta ni ejercicio y quieren un resultado atlético pero natural. El nivel de definición (suave o marcada) se acuerda contigo en la consulta."
+          "text": "No sustituye el ejercicio ni es un método de pérdida de peso. Está pensada para personas cerca de su peso ideal que tienen grasa que no se va con dieta ni ejercicio y quieren un resultado atlético pero natural. El nivel de definición (suave o marcada) se acuerda contigo en la consulta."
         }
       ]
     },
@@ -258,15 +258,15 @@ window.approvedProcedureDetails={
       "blocks": [
         {
           "type": "p",
-          "text": "La remodelación costal es una cirugía que reduce la medida de la cintura cambiando la curva de las últimas costillas (normalmente la 10, 11 y 12). No se retiran: se hace una fractura parcial y controlada de su capa externa para que la costilla se incline hacia adentro y sane en esa nueva posición."
+          "text": "Es una intervención que puede modificar la configuración de las costillas inferiores para buscar un cambio en el contorno de la cintura. Existen diferentes técnicas, entre ellas procedimientos de remodelación sin resección completa y técnicas que implican intervención directa sobre el hueso. No son equivalentes y sus riesgos pueden variar. No reemplaza la liposucción ni trata depósitos de grasa."
         },
         {
           "type": "p",
-          "text": "Se realiza por punciones o incisiones muy pequeñas en la espalda con la técnica B-Waist. Se utiliza un piezotomo, un instrumento ultrasónico que corta el hueso con precisión y protege los tejidos blandos, y una ecografía en tiempo real para ver la costilla y la pleura durante todo el procedimiento."
+          "text": "La elección de la técnica depende de tu anatomía. Durante la consulta se explican sus beneficios y limitaciones. La técnica B-Waist se realiza por punciones o incisiones muy pequeñas en la espalda. Se utiliza un piezótomo, un instrumento ultrasónico que corta el hueso con precisión y protege los tejidos blandos, y una ecografía en tiempo real para ver la costilla y la pleura durante todo el procedimiento."
         },
         {
           "type": "p",
-          "text": "Después de la cirugía usas un corsé durante varios meses: es el que guía a las costillas mientras sanan en su nueva forma. Muchas veces se combina con liposucción HD para lograr una cintura más marcada. No es un tratamiento para bajar de peso."
+          "text": "La recuperación depende de la técnica empleada, la magnitud de la intervención y la evolución de cada paciente. No existe un tiempo universal aplicable a todas las modalidades de remodelación costal. En la técnica B-Waist, el corsé guía las costillas mientras sanan."
         }
       ]
     },
@@ -437,7 +437,7 @@ window.approvedProcedureDetails={
       "blocks": [
         {
           "type": "p",
-          "text": "La remodelación costal trabaja muy cerca de los pulmones, así que sus riesgos son distintos a los de una liposucción. Te los contamos con claridad. Usamos la técnica WASP (B-Waist), en la que cada costilla se trabaja con un corte paralelo a ella para proteger el pulmón. En su estudio publicado, con 125 pacientes en Colombia y Brasil, no se presentaron neumotórax ni hemotórax."
+          "text": "La remodelación costal trabaja muy cerca de los pulmones, así que sus riesgos son distintos a los de una liposucción. Te los contamos con claridad. Usamos la técnica WASP (B-Waist), en la que cada costilla se trabaja con un corte paralelo a ella para proteger el pulmón. En su estudio publicado, con 125 pacientes en Colombia y Brasil, no se presentaron neumotórax ni hemotórax. Es un procedimiento que requiere especial cautela. La evidencia científica de seguridad y eficacia a largo plazo sigue siendo limitada. Deben evaluarse las posibles complicaciones óseas, respiratorias, vasculares y de los tejidos circundantes."
         },
         {
           "type": "p",
@@ -1975,7 +1975,7 @@ window.approvedProcedureDetails={
         },
         {
           "type": "p",
-          "text": "Piel facial y otras aplicaciones que deberán especificarse según el protocolo clínico ofrecido."
+          "text": "Piel facial. La indicación depende de la valoración médica."
         },
         {
           "type": "p",
@@ -2044,7 +2044,7 @@ Object.assign(window.approvedProcedureDetails,{
           "items": [
             "La liposucción retira depósitos de grasa.",
             "La abdominoplastia trata sobre todo la piel sobrante y puede corregir la pared abdominal.",
-            "En algunos casos ambos procedimientos se combinan.",
+            "En algunos casos ambos procedimientos pueden combinarse.",
             "La elección depende de la valoración médica."
           ]
         },
@@ -2130,7 +2130,7 @@ Object.assign(window.approvedProcedureDetails,{
         },
         {
           "type": "p",
-          "text": "La recuperación incluye restricciones temporales de actividad y controles médicos. La inflamación baja poco a poco, mientras las cicatrices siguen mejorando durante meses."
+          "text": "La recuperación incluye restricciones temporales de actividad y seguimiento médico. La inflamación disminuye progresivamente, mientras las cicatrices continúan evolucionando durante meses."
         },
         {
           "type": "p",
@@ -2154,7 +2154,7 @@ Object.assign(window.approvedProcedureDetails,{
         },
         {
           "type": "p",
-          "text": "En pacientes cuidadosamente seleccionadas se pueden usar técnicas de liposucción para reducir parte del tejido afectado."
+          "text": "En pacientes cuidadosamente seleccionados, pueden considerarse técnicas de liposucción para reducir parte del tejido adiposo afectado."
         },
         {
           "type": "p",
@@ -2179,7 +2179,7 @@ Object.assign(window.approvedProcedureDetails,{
         },
         {
           "type": "p",
-          "text": "Principalmente piernas, caderas y muslos y, en algunas pacientes, brazos."
+          "text": "Principalmente piernas, caderas, muslos y, en algunos pacientes, brazos."
         },
         {
           "type": "subhead",
@@ -2273,10 +2273,6 @@ Object.assign(window.approvedProcedureDetails,{
           "text": "En la transferencia de grasa se obtiene grasa de tu cuerpo con liposucción y se usa para dar volumen a los glúteos."
         },
         {
-          "type": "p",
-          "text": "El Dr. Daniel Medina realiza la transferencia de grasa con guía ecográfica durante todo el procedimiento, algo fundamental para tu seguridad. La ecografía permite ver en tiempo real dónde queda la grasa: se ubica en el plano profundo por encima del músculo, nunca dentro de él. Evitar la inyección intramuscular reduce el riesgo de embolia grasa y, además, da un resultado más bonito."
-        },
-        {
           "type": "subhead",
           "text": "La diferencia: el volumen debe ir de la mano con las proporciones"
         },
@@ -2286,7 +2282,7 @@ Object.assign(window.approvedProcedureDetails,{
             "Tu anatomía define cuánto aumento es posible.",
             "La calidad de tus tejidos influye en el resultado.",
             "El aumento de glúteos puede ser parte de un plan de contorno corporal.",
-            "No todas las pacientes son candidatas para la misma técnica."
+            "No todos los pacientes son candidatos para la misma técnica."
           ]
         },
         {
@@ -2363,7 +2359,7 @@ Object.assign(window.approvedProcedureDetails,{
         },
         {
           "type": "p",
-          "text": "La transferencia de grasa a los glúteos tiene riesgos propios, entre ellos la embolia grasa, que puede ser mortal. Por eso se siguen las recomendaciones de seguridad de la técnica y es clave verificar la experiencia del equipo quirúrgico. Por eso trabajamos siempre con guía ecográfica y nunca inyectamos grasa dentro del músculo glúteo."
+          "text": "La transferencia de grasa glútea tiene riesgos particulares, incluida la embolia grasa, que puede ser mortal. Deben seguirse las recomendaciones de seguridad correspondientes a la técnica y verificarse la experiencia del equipo quirúrgico."
         },
         {
           "type": "subhead",
@@ -3036,7 +3032,7 @@ Object.assign(window.approvedProcedureDetails,{
         },
         {
           "type": "p",
-          "text": "Piel facial y otras aplicaciones que deberán especificarse según el protocolo clínico ofrecido."
+          "text": "Piel facial. La indicación depende de la valoración médica."
         },
         {
           "type": "p",
@@ -3232,7 +3228,7 @@ window.approvedProcedureDetails['Abdominoplastia']=[
         "items": [
           "La liposucción retira depósitos de grasa.",
           "La abdominoplastia trata sobre todo la piel sobrante y puede corregir la pared abdominal.",
-          "En algunos casos ambos procedimientos se combinan.",
+          "En algunos casos ambos procedimientos pueden combinarse.",
           "La elección depende de la valoración médica."
         ]
       },
@@ -3318,7 +3314,7 @@ window.approvedProcedureDetails['Abdominoplastia']=[
       },
       {
         "type": "p",
-        "text": "La recuperación incluye restricciones temporales de actividad y controles médicos. La inflamación baja poco a poco, mientras las cicatrices siguen mejorando durante meses."
+        "text": "La recuperación incluye restricciones temporales de actividad y seguimiento médico. La inflamación disminuye progresivamente, mientras las cicatrices continúan evolucionando durante meses."
       },
       {
         "type": "p",
@@ -3352,7 +3348,7 @@ Object.assign(window.approvedProcedureDetails,{
         },
         {
           "type": "p",
-          "text": "En pacientes cuidadosamente seleccionadas se pueden usar técnicas de liposucción para reducir parte del tejido afectado."
+          "text": "En pacientes cuidadosamente seleccionados, pueden considerarse técnicas de liposucción para reducir parte del tejido adiposo afectado."
         },
         {
           "type": "p",
@@ -3377,7 +3373,7 @@ Object.assign(window.approvedProcedureDetails,{
         },
         {
           "type": "p",
-          "text": "Principalmente piernas, caderas y muslos y, en algunas pacientes, brazos."
+          "text": "Principalmente piernas, caderas, muslos y, en algunos pacientes, brazos."
         },
         {
           "type": "subhead",
@@ -3430,6 +3426,14 @@ Object.assign(window.approvedProcedureDetails,{
         {
           "type": "p",
           "text": "[por 3 meses]"
+        },
+        {
+          "type": "subhead",
+          "text": "Seguridad"
+        },
+        {
+          "type": "p",
+          "text": "La evidencia sobre la eficacia y seguridad de la liposucción para lipedema presenta limitaciones importantes. Su indicación debe discutirse con especialistas y considerar alternativas, riesgos y objetivos realistas."
         },
         {
           "type": "subhead",
