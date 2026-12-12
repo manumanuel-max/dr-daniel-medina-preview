@@ -137,7 +137,7 @@
 .procedure-pilot .pp-heading h2{font-family:Aguila,var(--serif);font-size:clamp(2.8rem,4.3vw,4.8rem);font-weight:400;line-height:1.02;letter-spacing:-.035em}
 .procedure-pilot .pp-heading .eyebrow,.procedure-pilot .pp-travel-group>.eyebrow{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.18em}
 .procedure-pilot .pp-intro{display:block}
-.procedure-pilot .pp-intro>.pp-heading{position:static;display:grid;grid-template-columns:minmax(260px,.72fr) minmax(300px,1.28fr);gap:clamp(2rem,7vw,7rem);align-items:end;margin-bottom:3rem}
+.procedure-pilot .pp-intro>.pp-heading{position:static;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:.6rem 5%;align-items:center;margin-bottom:3rem}
 .procedure-pilot .pp-intro>.pp-heading h2{margin-bottom:0}
 .procedure-pilot .pp-intro>.pp-heading>p:last-child{margin:0 0 .5rem;font-family:Aguila,var(--serif);font-size:clamp(1.45rem,2.1vw,2.25rem);line-height:1.2;color:#5b5b5b}
 .procedure-pilot .pp-intro>.pp-prose{max-width:none}
@@ -246,3 +246,15 @@
   .pp-candidate-note{grid-column:auto}
 }
 @media(max-width:420px){.pp-pilot-data{grid-template-columns:1fr}.pp-data-card{min-height:0}}
+
+@font-face{font-family:Aguila;src:url('aguila-regular.otf') format('opentype');font-display:swap}
+.procedure-page :is(h1,h2,h3,h4){font-family:Aguila,Georgia,serif;font-weight:400}
+.procedure-pilot .pp-intro>.pp-heading>.eyebrow{grid-column:1/-1;margin:0}
+.procedure-pilot .pp-intro>.pp-heading h2{font-size:clamp(2rem,3.7vw,4.6rem);overflow-wrap:anywhere}
+.pp-areas{border-left:1px solid #ccc;padding-left:1.5rem}
+.pp-areas h3{margin:0 0 .4rem;font-size:1.45rem}
+.pp-areas p{font:1rem/1.55 var(--sans);margin:0;color:#555}
+@media(max-width:900px){.procedure-pilot .pp-intro>.pp-heading{grid-template-columns:1fr}.pp-areas{padding:1rem 0 0;border:0;border-top:1px solid #ddd}}
+.pp-tools{display:flex;align-items:center;gap:1rem;justify-self:end}
+.pp-lang{font:600 .85rem var(--sans);color:#333;border:1px solid #bbb;background:white;border-radius:999px;min-width:44px;min-height:44px;cursor:pointer}
+@media(max-width:1100px){.site-header.pp-header{grid-template-columns:1fr auto}.site-header.pp-header nav{display:none}}

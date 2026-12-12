@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="assets/enhancements.css?v=20261201-4">
 <link rel="stylesheet" href="assets/final-pass.css?v=20261209-10">
 <link rel="stylesheet" href="assets/responsive-fixes.css?v=20261207-3">
+<link rel="stylesheet" href="assets/home-series.css">
 </head>
 <body>
   <div class="site-loader" aria-hidden="true">
@@ -86,7 +87,7 @@
 </button>
       <button type="button" class="trust-item glow-card" data-gallery-index="1">
 <strong data-es="Especialización" data-en="Specialization">Especialización</strong>
-<span data-es="FUCS · Hospital de San José · Ver diplomas" data-en="FUCS · Hospital de San José · View diplomas">FUCS · Hospital de San José · Ver diplomas</span>
+<span data-es="FUCS · Hospital de San José · Ver formación" data-en="FUCS · Hospital de San José · View training">FUCS · Hospital de San José · Ver formación</span>
 </button>
       <button type="button" class="trust-item glow-card" data-gallery-index="2">
 <strong data-es="Formación complementaria" data-en="Advanced training">Formación complementaria</strong>
@@ -97,7 +98,7 @@
     <section class="section procedures" id="procedimientos">
       <div class="section-heading reveal">
 <p class="eyebrow" data-es="Procedimientos estrella" data-en="Featured procedures">Procedimientos estrella</p>
-<h2 data-es="La armonía de tu cuerpo comienza con un enfoque personalizado." data-en="Your body's harmony begins with a personalized approach.">La armonía de tu cuerpo comienza con un enfoque personalizado.</h2>
+<h2 data-es="La armonía de tu cuerpo comienza con un enfoque personalizado." data-en="A personalized approach helps bring your body into balance.">La armonía de tu cuerpo comienza con un enfoque personalizado.</h2>
 </div>
       <div class="procedure-directory">
         <a class="procedure-entry reveal" href="liposuccion-alta-definicion-bogota.html">
@@ -105,7 +106,7 @@
 <div>
 <p class="eyebrow">Body definition</p>
 <h3 data-es="Liposucción de alta definición" data-en="High-definition liposuction">Liposucción de alta definición</h3>
-<p data-es="Esculpimos el contorno para revelar la definición natural de tu musculatura." data-en="We sculpt the contour to reveal the natural definition of your muscles.">Esculpimos el contorno para revelar la definición natural de tu musculatura.</p>
+<p data-es="Esculpimos el contorno para revelar la definición natural de tu musculatura." data-en="We sculpt your body contours to reveal your natural muscle definition.">Esculpimos el contorno para revelar la definición natural de tu musculatura.</p>
 <span class="card-link" data-es="Conoce la Lipo HD" data-en="Learn about HD lipo">Conoce la Lipo HD</span>
 </div>
 </a>
@@ -114,7 +115,7 @@
 <div>
 <p class="eyebrow">B-Waist</p>
 <h3 data-es="Remodelación de costillas" data-en="Rib remodeling">Remodelación de costillas</h3>
-<p data-es="Una cintura más definida, trabajando la estructura y no solo la grasa." data-en="A more defined waist by addressing structure, not only fat.">Una cintura más definida, trabajando la estructura y no solo la grasa.</p>
+<p data-es="Una cintura más definida, trabajando la estructura y no solo la grasa." data-en="A more defined waist by addressing both the underlying structure and fat.">Una cintura más definida, trabajando la estructura y no solo la grasa.</p>
 <span class="card-link" data-es="Conoce la técnica B-Waist" data-en="Learn about B-Waist">Conoce la técnica B-Waist</span>
 </div>
 </a>
@@ -133,6 +134,24 @@
 </div>
     </section>
 
+<section class="dm-series" id="resultado-lipo">
+<header><div><small data-es="Liposucción de alta definición" data-en="High-definition liposuction">Liposucción de alta definición</small>
+<h2 data-es="Un resultado, tres ángulos" data-en="One result, three angles">Un resultado, tres ángulos</h2></div>
+<p data-es="Cada cuerpo es diferente. Los resultados varían según la anatomía de cada paciente." data-en="Every body is different. Results vary with each patient’s anatomy.">Cada cuerpo es diferente. Los resultados varían según la anatomía de cada paciente.</p></header>
+<div class="dm-views"><button type="button"><img width="1080" height="1440" loading="lazy" src="assets/inicio-lipo-1.jpg" alt="Lipo HD · 1/3"></button><button type="button"><img width="1080" height="1440" loading="lazy" src="assets/inicio-lipo-2.jpg" alt="Lipo HD · 2/3"></button><button type="button"><img width="1080" height="1440" loading="lazy" src="assets/inicio-lipo-3.jpg" alt="Lipo HD · 3/3"></button></div>
+</section>
+<dialog id="dm-zoom"><img alt=""><button type="button" aria-label="Cerrar / Close">×</button></dialog>
+<script>
+(()=>{
+ const zoom=document.querySelector('#dm-zoom');
+ document.querySelectorAll('.dm-views button').forEach(b=>b.onclick=()=>{
+   zoom.querySelector('img').src=b.firstChild.src;
+   zoom.querySelector('img').alt=b.firstChild.alt;
+   zoom.showModal();
+ });
+ zoom.onclick=()=>zoom.close();
+})();
+</script>
     <section class="section doctor" id="doctor">
       <figure class="doctor-photo reveal">
 <img src="assets/doctor-surgery.jpg" alt="Dr. Daniel Medina durante un procedimiento">
@@ -140,7 +159,7 @@
       <div class="doctor-copy reveal">
 <p class="eyebrow" data-es="Cirujano plástico, estético y reconstructivo" data-en="Plastic, aesthetic and reconstructive surgeon">Cirujano plástico, estético y reconstructivo</p>
 <h2 data-es="Dr. Daniel Medina" data-en="Dr. Daniel Medina">Dr. Daniel Medina</h2>
-<p data-es="El Dr. Daniel Medina es cirujano plástico especialista en contorno corporal. Formado en la Universidad FUCS – Hospital San José y ha dedicado 2 años a perfeccionar técnicas de alta definición. Su trabajo parte de una idea simple: un buen resultado se planea con criterio médico, se ejecuta con precisión y se acompaña hasta el final de la recuperación." data-en="Dr. Daniel Medina is a plastic surgeon specializing in body contouring. Trained at Universidad FUCS – Hospital San José, he has dedicated two years to refining high-definition techniques. His work begins with a simple idea: a good result is planned with medical judgment, performed with precision and supported through the end of recovery.">El Dr. Daniel Medina es cirujano plástico especialista en contorno corporal. Formado en la Universidad FUCS – Hospital San José y ha dedicado 2 años a perfeccionar técnicas de alta definición. Su trabajo parte de una idea simple: un buen resultado se planea con criterio médico, se ejecuta con precisión y se acompaña hasta el final de la recuperación.</p>
+<p data-es="El Dr. Daniel Medina es cirujano plástico especialista en contorno corporal. Se formó en la Universidad FUCS – Hospital San José y ha dedicado dos años a perfeccionar técnicas de alta definición. Su trabajo parte de una idea simple: un buen resultado se planea con criterio médico, se ejecuta con precisión y se acompaña hasta el final de la recuperación." data-en="Dr. Daniel Medina is a plastic surgeon specializing in body contouring. Trained at Universidad FUCS – Hospital San José, he has dedicated two years to refining high-definition techniques. His work begins with a simple idea: a good result is planned with medical judgment, performed with precision and supported through the end of recovery.">El Dr. Daniel Medina es cirujano plástico especialista en contorno corporal. Se formó en la Universidad FUCS – Hospital San José y ha dedicado dos años a perfeccionar técnicas de alta definición. Su trabajo parte de una idea simple: un buen resultado se planea con criterio médico, se ejecuta con precisión y se acompaña hasta el final de la recuperación.</p>
 <div class="credentials">
 <div class="credential-logo">
 <img src="assets/logo-javeriana.svg" alt="Pontificia Universidad Javeriana">
@@ -155,6 +174,7 @@
 <img src="assets/logo-total-definer.png" alt="Total Definer">
 </div>
 </div>
+<a class="button" href="trayectoria.html" data-es="Ver trayectoria" data-en="View training and experience">Ver trayectoria</a>
 </div>
     </section>
 
@@ -167,7 +187,7 @@
         <li class="reveal">
 <span>01</span>
 <h3 data-es="Valoración" data-en="Consultation">Valoración</h3>
-<p data-es="45 minutos de consulta con el Dr. Medina. Revisamos tu historia clínica, resolvemos tus dudas y hablamos con total honestidad de los riesgos, tus expectativas y lo que es realmente posible para tu cuerpo." data-en="A 45-minute consultation with Dr. Medina to review your medical history, answer questions and discuss risks, expectations and what is realistically possible for your body.">45 minutos de consulta con el Dr. Medina. Revisamos tu historia clínica, resolvemos tus dudas y hablamos con total honestidad de los riesgos, tus expectativas y lo que es realmente posible para tu cuerpo.</p>
+<p data-es="45 minutos de consulta con el Dr. Medina. Revisamos tu historia clínica, resolvemos tus dudas y hablamos con total honestidad de los riesgos, tus expectativas y lo que es realmente posible para tu cuerpo." data-en="A 45-minute consultation with Dr. Medina to review your medical history, answer your questions and discuss risks openly, expectations and what is realistically possible for your body.">45 minutos de consulta con el Dr. Medina. Revisamos tu historia clínica, resolvemos tus dudas y hablamos con total honestidad de los riesgos, tus expectativas y lo que es realmente posible para tu cuerpo.</p>
 </li>
         <li class="reveal">
 <span>02</span>
@@ -182,7 +202,7 @@
         <li class="reveal">
 <span>04</span>
 <h3 data-es="Recuperación" data-en="Recovery">Recuperación</h3>
-<p data-es="Todos los controles necesarios con el Dr. Medina, presenciales y virtuales, y acompañamiento por WhatsApp hasta tu recuperación completa. Incluye tus primeros 10 drenajes linfáticos, el kit posoperatorio completo (fajas y medicamentos) y asesoría en alojamiento y transporte durante tu recuperación." data-en="All necessary in-person and virtual checkups with Dr. Medina, plus WhatsApp support through full recovery. This includes your first 10 lymphatic drainage sessions, a complete postoperative kit with compression garments and medications, and guidance on accommodation and transportation.">Todos los controles necesarios con el Dr. Medina, presenciales y virtuales, y acompañamiento por WhatsApp hasta tu recuperación completa. Incluye tus primeros 10 drenajes linfáticos, el kit posoperatorio completo (fajas y medicamentos) y asesoría en alojamiento y transporte durante tu recuperación.</p>
+<p data-es="Todos los controles necesarios con el Dr. Medina, presenciales y virtuales, y acompañamiento por WhatsApp hasta tu recuperación completa. Incluye tus primeros 10 drenajes linfáticos, el kit posoperatorio completo (fajas y medicamentos) y asesoría en alojamiento y transporte durante tu recuperación." data-en="All necessary in-person and virtual checkups with Dr. Medina, plus WhatsApp support through full recovery. This includes your first 10 lymphatic drainage sessions, a complete postoperative kit with compression garments and medications, and guidance on accommodation and transportation during recovery.">Todos los controles necesarios con el Dr. Medina, presenciales y virtuales, y acompañamiento por WhatsApp hasta tu recuperación completa. Incluye tus primeros 10 drenajes linfáticos, el kit posoperatorio completo (fajas y medicamentos) y asesoría en alojamiento y transporte durante tu recuperación.</p>
 </li>
       </ol>
     </section>
@@ -239,7 +259,7 @@
 </details>
         <details>
 <summary data-es="¿Los resultados son permanentes?" data-en="Are the results permanent?">¿Los resultados son permanentes?</summary>
-<p data-es="Las células de grasa retiradas no vuelven, pero el resultado depende de usar la faja tal como te la indique el cirujano y de mantener tu peso y tus hábitos. El envejecimiento y los embarazos también influyen." data-en="Removed fat cells do not return, but the result depends on using the compression garment as instructed and maintaining your weight and habits. Aging and pregnancy also have an influence.">Las células de grasa retiradas no vuelven, pero el resultado depende de usar la faja tal como te la indique el cirujano y de mantener tu peso y tus hábitos. El envejecimiento y los embarazos también influyen.</p>
+<p data-es="Las células de grasa retiradas no vuelven, pero el resultado depende de usar la faja tal como te la indique el cirujano y de mantener tu peso y tus hábitos. El envejecimiento y los embarazos también influyen." data-en="Removed fat cells do not return, but the result depends on wearing your compression garment as directed by your surgeon and maintaining your weight and habits. Aging and pregnancy also have an influence.">Las células de grasa retiradas no vuelven, pero el resultado depende de usar la faja tal como te la indique el cirujano y de mantener tu peso y tus hábitos. El envejecimiento y los embarazos también influyen.</p>
 </details>
         <details>
 <summary data-es="¿Puedo combinar procedimientos?" data-en="Can I combine procedures?">¿Puedo combinar procedimientos?</summary>
@@ -251,7 +271,7 @@
 </details>
         <details>
 <summary data-es="Vivo fuera de Bogotá o del país, ¿cómo es el proceso?" data-en="I live outside Bogotá or Colombia. How does the process work?">Vivo fuera de Bogotá o del país, ¿cómo es el proceso?</summary>
-<p data-es="Puedes hacer una valoración virtual previa. Para la cirugía debes quedarte en Bogotá al menos 11 días. Tenemos convenios con hoteles en Bogotá y servicio de transporte para que tu estadía transcurra sin contratiempos." data-en="You can have an initial virtual consultation. For surgery, you must stay in Bogotá for at least 11 days. We have arrangements with hotels and transportation services to support your stay.">Puedes hacer una valoración virtual previa. Para la cirugía debes quedarte en Bogotá al menos 11 días. Tenemos convenios con hoteles en Bogotá y servicio de transporte para que tu estadía transcurra sin contratiempos.</p>
+<p data-es="Puedes hacer una valoración virtual previa. Para la cirugía debes quedarte en Bogotá al menos 11 días. Tenemos convenios con hoteles en Bogotá y servicio de transporte para que tu estadía transcurra sin contratiempos." data-en="You can have an initial virtual consultation. For surgery, you must stay in Bogotá for at least 11 days. We have agreements with hotels in Bogotá and offer transportation to help your stay go smoothly.">Puedes hacer una valoración virtual previa. Para la cirugía debes quedarte en Bogotá al menos 11 días. Tenemos convenios con hoteles en Bogotá y servicio de transporte para que tu estadía transcurra sin contratiempos.</p>
 </details>
       </div>
     </section>
@@ -272,7 +292,7 @@
 <label><span data-es="Nombre completo" data-en="Full name">Nombre completo</span><input name="name" autocomplete="name" required></label>
 <label><span data-es="Correo electrónico" data-en="Email address">Correo electrónico</span><input name="email" type="email" autocomplete="email" required></label>
 <label><span data-es="WhatsApp" data-en="WhatsApp">WhatsApp</span><input name="phone" type="tel" autocomplete="tel" required></label>
-<label><span data-es="Procedimiento de interés" data-en="Procedure of interest">Procedimiento de interés</span><select name="procedure" required><option value="" data-es="Selecciona una opción" data-en="Select an option">Selecciona una opción</option><option>Liposucción de alta definición</option><option>Remodelación de costillas</option><option>Athletic Mom</option><option data-es="Otro procedimiento" data-en="Another procedure">Otro procedimiento</option></select></label>
+<label><span data-es="Procedimiento de interés" data-en="Procedure of interest">Procedimiento de interés</span><select name="procedure" required><option value="" data-es="Selecciona una opción" data-en="Select an option">Selecciona una opción</option><option data-es="Liposucción de alta definición" data-en="High-definition liposuction">Liposucción de alta definición</option><option data-es="Remodelación de costillas" data-en="Rib remodeling">Remodelación de costillas</option><option>Athletic Mom</option><option data-es="Otro procedimiento" data-en="Another procedure">Otro procedimiento</option></select></label>
 </div>
 <label><span data-es="Cuéntanos brevemente qué te gustaría consultar" data-en="Tell us briefly what you would like to discuss">Cuéntanos brevemente qué te gustaría consultar</span><textarea name="message" rows="4" required></textarea></label>
 <label class="privacy-check"><input name="privacy" type="checkbox" required><span data-es="Autorizo el uso de mis datos para atender esta solicitud." data-en="I authorize the use of my data to respond to this request.">Autorizo el uso de mis datos para atender esta solicitud.</span></label>
@@ -295,7 +315,7 @@
 <a target="_blank" rel="noopener" href="https://g.page/r/Cbsh7niJZ2iSEBM/review">Google</a>
 </div>
 </div>
-<p>Registro médico 1018470985<br>© 2026</p>
+<p><span data-es="Registro médico 1018470985" data-en="Medical registration number 1018470985">Registro médico 1018470985</span><br>© 2026</p>
 </footer>
   <a class="whatsapp-float" href="https://wa.me/573171398481?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20valoraci%C3%B3n%20con%20el%20Dr.%20Daniel%20Medina" target="_blank" rel="noopener" aria-label="WhatsApp">
 <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -328,33 +348,8 @@
 <a class="button" href="#contacto" data-es="Solicitar información" data-en="Request information">Solicitar información</a>
 </div>
 </dialog>
-  <dialog class="diploma-modal" id="diploma-modal">
-<button class="modal-close diploma-close" type="button" aria-label="Cerrar">×</button>
-<div class="diploma-stage">
-<button class="diploma-prev" type="button" aria-label="Anterior">‹</button>
-<div class="diploma-viewport" id="diploma-viewport" tabindex="0" aria-label="Galería de formación y trayectoria">
-<div class="diploma-track">
-<figure class="diploma-slide" data-title-es="Certificación profesional" data-title-en="Professional certification"><img src="assets/career-1.webp" alt="Dr. Daniel Medina durante una certificación profesional" decoding="async"></figure>
-<figure class="diploma-slide" data-title-es="Formación internacional" data-title-en="International training"><img src="assets/career-2.webp" alt="Dr. Daniel Medina en una formación internacional de cirugía plástica" decoding="async"></figure>
-<figure class="diploma-slide" data-title-es="Actualización y entrenamiento" data-title-en="Continuing education and training"><img src="assets/career-3.webp" alt="Certificación de formación internacional del Dr. Daniel Medina" decoding="async"></figure>
-<figure class="diploma-slide" data-title-es="Trayectoria profesional" data-title-en="Professional experience"><img src="assets/career-4.webp" alt="Dr. Daniel Medina con una certificación de su trayectoria" decoding="async"></figure>
-</div>
-</div>
-<button class="diploma-next" type="button" aria-label="Siguiente">›</button>
-</div>
-<div class="diploma-caption">
-<div class="diploma-meta"><span class="eyebrow" data-es="Formación y trayectoria" data-en="Training and experience">Formación y trayectoria</span><span id="diploma-description">Certificación profesional</span></div>
-<div class="diploma-pagination" aria-label="Seleccionar imagen">
-<button class="diploma-dot active" type="button" aria-label="Imagen 1" aria-current="true"><img src="assets/career-1.webp" alt=""></button>
-<button class="diploma-dot" type="button" aria-label="Imagen 2"><img src="assets/career-2.webp" alt=""></button>
-<button class="diploma-dot" type="button" aria-label="Imagen 3"><img src="assets/career-3.webp" alt=""></button>
-<button class="diploma-dot" type="button" aria-label="Imagen 4"><img src="assets/career-4.webp" alt=""></button>
-</div>
-<strong id="diploma-counter">1 / 4</strong>
-</div>
-</dialog>
   <script src="assets/procedure-details.js?v=20261201-1"></script>
-  <script src="assets/site.js?v=20261209-9">
+  <script src="assets/site.js?v=20261212-3">
 </script>
 </body>
 </html>

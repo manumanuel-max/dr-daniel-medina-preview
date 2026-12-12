@@ -577,3 +577,5 @@
   .diploma-dot img{display:none}
   .diploma-dot.active{width:28px;flex-basis:28px;border-radius:999px;background:#fff;opacity:1;transform:none}
 }
+
+html:lang(en) .procedure-links li::after{content:"VIEW"}

@@ -23,9 +23,9 @@ const configs=[
     key:'ribs',slug:'remodelacion-costal-bogota',
     eyebrow:'B-WAIST · REMODELACIÓN COSTAL · BOGOTÁ',
     title:'Remodelación costal en Bogotá',
-    accent:'Una cintura definida desde la estructura.',
+    accent:'La armonía de la cintura comienza con una evaluación de su estructura.',
     description:'Remodelación costal B-Waist con valoración individual, planeación médica y seguimiento en Bogotá.',
-    intro:'Una cintura más definida, trabajando la estructura y no solo la grasa.',
+    intro:'La remodelación costal busca modificar el contorno de la cintura actuando sobre las costillas inferiores.',
     hero:'assets/doctor-surgery.jpg',gallery:[]
   },
   {
@@ -64,7 +64,7 @@ const secondarySpecs=[
 const secondaryAccents={
   'Abdominoplastia':'Cuando el cambio que buscas va más allá de la grasa localizada.',
   'Aumento de glúteos':'Volumen y proporción en armonía con tu cuerpo.',
-  'Cirugía de lipedema':'Comprender tu cuerpo es el primer paso para tratarlo.',
+  'Cirugía de lipedema':'Comprender lo que ocurre en tu cuerpo es el primer paso.',
   'Mamoplastia de aumento con implantes':'Proporción, volumen y naturalidad en equilibrio.',
   'Pexia mamaria con o sin implantes':'Recuperar la posición y la armonía del busto.',
   'Reducción mamaria':'Menos volumen, mayor comodidad y una proporción más armónica.',
@@ -75,12 +75,12 @@ const secondaryAccents={
   'Lifting facial':'Rejuvenecer sin perder tu expresión.',
   'Otoplastia':'Armonía y proporción en los detalles de tu perfil.',
   'Bichectomía':'La definición facial comienza con una buena indicación.',
-  'Toxina botulínica':'Suavizar las líneas, conservando tu expresión.',
+  'Toxina botulínica':'Suavizar las líneas, conservar tu expresión.',
   'Ácido hialurónico':'Armonía facial a partir de tus propias proporciones.',
-  'Bioestimulación de colágeno':'Un enfoque gradual para mejorar la calidad de la piel.',
+  'Bioestimulación de colágeno':'Un enfoque gradual para la calidad de la piel.',
   'Plasma rico en plaquetas':'Tu propio plasma como parte de un tratamiento personalizado.',
-  'Skinboosters e hidratación profunda':'Hidratación y calidad de la piel con un enfoque personalizado.',
-  'Tratamientos para mejorar la calidad y textura de la piel':'Cada piel necesita un plan diferente.'
+  'Skinboosters e hidratación profunda':'Hidratación y calidad de la piel desde un enfoque personalizado.',
+  'Tratamientos para mejorar la calidad y textura de la piel':'El cuidado de la piel comienza por comprender sus necesidades.'
 };
 
 const escape=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -143,13 +143,24 @@ function renderBlocks(blocks,{faq=false,data=false,omit=[]}={}){
   }).join('');
 }
 
+function treatmentAreas(config,group){
+  const index=group.blocks.findIndex(block=>/^ZONAS? /i.test(block.text||''));
+  const areas={
+    lipo:'Abdomen, cintura, espalda, flancos, brazos, muslos y otras zonas que resulten apropiadas después de una valoración.',
+    ribs:'Región costal inferior y contorno de la cintura, según la técnica indicada.',
+  }[config.key] || (index>=0 ? group.blocks[index+1]?.text : '');
+  if(!areas)return '';
+  const label=group.blocks[index]?.text?.toLowerCase().includes('afectar')?'Zonas que puede afectar':'Zonas de tratamiento';
+  return `<div class="pp-areas"><h3>${label}</h3><p>${escape(clean(areas))}</p></div>`;
+}
+
 function renderPilotCards(config,group){
   if(config.key==='lipo'){
     const blocks=group.blocks;
     const cards=[
       ['Una definición diseñada para tu cuerpo',blocks.slice(0,2)],
       ['Tecnología al servicio de la precisión',blocks.slice(2,4)],
-      ['Un resultado atlético, pero natural',blocks.slice(4,6)]
+      ['Recuperación y expectativas',blocks.slice(4,6)]
     ];
     return `<div class="pp-pilot-grid">${cards.map(([title,items],index)=>`<article class="pp-info-card ${index===0?'pp-info-card-wide':''}"><span>0${index+1}</span><h3>${escape(title)}</h3><div class="pp-info-copy">${renderBlocks(items)}</div></article>`).join('')}</div>`;
   }
@@ -168,6 +179,7 @@ function renderPilotCards(config,group){
   let skipSection=false;
   for(const block of group.blocks){
     const rawText=String(block.text||'').trim();
+    if(/^Frase:/i.test(rawText))continue;
     if(block.type==='p'&&(/^\s*\d+\.\s+/.test(rawText)||/^PORTADA$/i.test(rawText)))break;
     if(block.type==='p'&&/^LA DIFERENCIA$/i.test(rawText)){
       skipSection=false;
@@ -195,10 +207,13 @@ function renderPilotCards(config,group){
     }
     const normalized=block.type==='list'?'':clean(block.text).toLocaleLowerCase('es');
     if(skipSection||omitted.includes(normalized)||skip(block.text))continue;
-    if(block.type==='p'&&/^Galería/i.test(clean(block.text))&&!config.gallery.length)continue;
+    if(block.type==='p'&&/^(Galería|Fotografías autorizadas)/i.test(clean(block.text)))continue;
     if(current)current.blocks.push(block);else if(!skipSection)prelude.push(block);
   }
   const populated=sections.filter(section=>section.blocks.length);
+  // A question with its answer already in the hero still names the introductory card.
+  const question=sections.find(section=>!section.blocks.length && section.title.startsWith('¿'));
+  if(question && populated[0] && !populated[0].title.startsWith('¿'))populated[0].title=question.title;
   return `<div class="pp-pilot-grid">${populated.map((section,index)=>`<article class="pp-info-card ${index===0?'pp-info-card-wide':''} ${section.blocks.some(block=>block.type==='list')?'pp-info-card-points':''}"><span>0${index+1}</span><h3>${escape(section.title)}</h3><div class="pp-info-copy">${renderBlocks(section.blocks)}</div></article>`).join('')}</div>`;
 }
 
@@ -317,14 +332,14 @@ function page(config){
 <meta property="og:url" content="${canonical}"><meta property="og:image" content="${base}assets/doctor-surgery.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(seoTitle)} | Dr. Daniel Medina"><meta name="twitter:description" content="${escape(config.description)}"><meta name="twitter:image" content="${base}assets/doctor-surgery.jpg">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
-<link rel="stylesheet" href="assets/styles.css?v=20261207-1"><link rel="stylesheet" href="assets/final-pass.css?v=20261209-2"><link rel="stylesheet" href="assets/procedure-page.css?v=20261209-9">
+<link rel="stylesheet" href="assets/styles.css?v=20261207-1"><link rel="stylesheet" href="assets/final-pass.css?v=20261209-2"><link rel="stylesheet" href="assets/procedure-page.css?v=20261212-3">
 </head>
 <body class="procedure-page procedure-${config.className||config.key}${pilot?' procedure-pilot':''}">
-<header class="site-header pp-header"><a class="brand" href="index.html"><img src="assets/logo-medina.svg" alt="Dr. Daniel Medina, Cirugía Plástica"></a><nav aria-label="Navegación del procedimiento"><a href="#procedimiento">Procedimiento</a>${recovery?'<a href="#recuperacion">Recuperación</a>':''}${config.gallery.length?'<a href="#resultados">Resultados</a>':''}${questions?'<a href="#faq">Preguntas</a>':''}</nav><a class="button button-small" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agenda tu valoración</a></header>
+<header class="site-header pp-header"><a class="brand" href="index.html"><img src="assets/logo-medina.svg" alt="Dr. Daniel Medina, Cirugía Plástica"></a><nav aria-label="Navegación del procedimiento"><a href="#procedimiento">Procedimiento</a>${recovery?'<a href="#recuperacion">Recuperación</a>':''}${config.gallery.length?'<a href="#resultados">Resultados</a>':''}${questions?'<a href="#faq">Preguntas</a>':''}</nav><div class="pp-tools"><button type="button" class="pp-lang" aria-label="English">EN</button><a class="button button-small" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agenda tu valoración</a></div></header>
 <main>
 <section class="pp-hero"><span class="pp-shape pp-shape-ring" aria-hidden="true"></span><span class="pp-shape pp-shape-pill" aria-hidden="true"></span><span class="pp-shape pp-shape-orb" aria-hidden="true"></span><div class="pp-hero-copy"><p class="eyebrow">${escape(config.eyebrow)}</p><h1>${heroTitle(config)}</h1><p class="pp-accent">${escape(config.accent)}</p><p class="lead">${escape(config.intro)}</p><div class="pp-actions"><a class="button" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agendar una valoración</a><a class="button button-ghost" href="#procedimiento">Conocer el procedimiento</a></div></div><figure><img src="${config.hero}" alt="Dr. Daniel Medina durante un procedimiento"><figcaption>Dr. Daniel Medina · Cirujano plástico</figcaption></figure></section>
 <section class="pp-trust" aria-label="Credenciales"><div><strong>Formación médica</strong><span>Pontificia Universidad Javeriana</span></div><div><strong>Especialización</strong><span>FUCS · Hospital de San José</span></div><div><strong>Formación complementaria</strong><span>Total Definer Fellowship</span></div></section>
-<section class="pp-section pp-intro" id="procedimiento"><div class="pp-heading"><p class="eyebrow">EL PROCEDIMIENTO</p><h2>${escape(clean(groups[0].title))}</h2>${pilot?`<p>${escape(config.accent)}</p>`:''}</div><div class="pp-prose">${pilot?renderPilotCards(config,groups[0]):`${secondary?`<h3 class="pp-content-title">${escape(config.accent)}</h3>`:''}${renderBlocks(groups[0].blocks,{omit:secondary?[config.title,config.accent,config.intro]:[]})}`}</div></section>
+<section class="pp-section pp-intro" id="procedimiento"><div class="pp-heading"><p class="eyebrow">EL PROCEDIMIENTO</p><h2>${escape(clean(groups[0].title))}</h2>${treatmentAreas(config,groups[0])}</div><div class="pp-prose">${pilot?renderPilotCards(config,groups[0]):`${secondary?`<h3 class="pp-content-title">${escape(config.accent)}</h3>`:''}${renderBlocks(groups[0].blocks,{omit:secondary?[config.title,config.accent,config.intro]:[]})}`}</div></section>
 ${general.slice(1).map((group,index)=>`<section class="pp-section pp-editorial ${index%2?'pp-soft':''}"><div class="pp-heading"><p class="eyebrow">${index?'SEGURIDAD Y CRITERIO':'PLANEACIÓN INDIVIDUAL'}</p><h2>${escape(clean(group.title))}</h2></div><div class="pp-prose">${['lipo','ribs','mom'].includes(config.key)&&/para quién/i.test(clean(group.title))?renderCandidateCards(group.blocks):config.key==='ribs'&&/^Riesgos/i.test(clean(group.title))?renderRiskMatrix(group.blocks):renderBlocks(group.blocks)}</div></section>`).join('')}
 ${pilotPairs.length?`<section class="pp-section pp-quick"><div class="pp-heading"><p class="eyebrow">TU PROCEDIMIENTO EN DETALLE</p><h2>Datos clave</h2><p>Los tiempos y las indicaciones definitivas dependen de tu valoración médica y de tu evolución.</p></div>${renderPilotData(pilotPairs)}</section>`:''}
 ${recovery?`<section class="pp-section pp-recovery" id="recuperacion"><div class="pp-heading"><p class="eyebrow">RECUPERACIÓN</p><h2>${escape(clean(recovery.title))}</h2></div><div class="pp-prose pp-timeline">${pilot?renderPilotTimeline(recovery.blocks):renderBlocks(recovery.blocks)}</div></section>`:''}
@@ -336,7 +351,8 @@ ${questions?`<section class="pp-section pp-faq" id="faq"><div class="pp-heading"
 <footer class="pp-footer-main"><a href="index.html"><img src="assets/logo-medina.svg" alt="Dr. Daniel Medina"></a><div><p>Torre Platino · Carrera 19 # 95-31 · Consultorio 606 · Bogotá</p><a class="map-card footer-map" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Daniel+Medina+-+Cirug%C3%ADa+Pl%C3%A1stica/@4.712019,-74.0346243,17z/data=!3m1!4b1!4m6!3m5!1s0x8e3f854c8ba809a9:0x9268678978ee21bb!8m2!3d4.712019!4d-74.032044!16s%2Fg%2F11nqy4nzf3?entry=ttu" aria-label="Abrir Daniel Medina - Cirugía Plástica en Google Maps"><iframe title="Ubicación de Daniel Medina - Cirugía Plástica" src="https://www.google.com/maps?q=4.712019,-74.032044&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe></a><div class="site-footer-links"><a href="mailto:dmnplasticsurgery@gmail.com">dmnplasticsurgery@gmail.com</a><a target="_blank" rel="noopener" href="https://www.instagram.com/dr.danielmedinan/">Instagram</a><a target="_blank" rel="noopener" href="https://g.page/r/Cbsh7niJZ2iSEBM/review">Google</a></div></div><p>Registro médico 1018470985<br>© 2026</p></footer>
 <a class="whatsapp" href="https://wa.me/573171398481" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">WhatsApp</a>
 <dialog class="pp-lightbox" aria-label="Imagen ampliada"><button class="pp-lightbox-close" type="button" aria-label="Cerrar imagen">×</button><img src="" alt=""></dialog>
-<script src="assets/procedure-page.js?v=20261207-1"></script>
+<script src="assets/procedure-en.js"></script>
+<script src="assets/procedure-page.js?v=20261212-1"></script>
 </body></html>`;
 }
 
@@ -344,6 +360,7 @@ for(const config of configs)await writeFile(new URL(`${config.slug}.html`,dist),
 const sitemap=`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${base}</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>${base}trayectoria.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>${base}otros-procedimientos.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 ${configs.map(config=>`  <url><loc>${base}${config.slug}.html</loc><changefreq>monthly</changefreq><priority>${['lipo','ribs','mom'].includes(config.key)?'0.9':'0.8'}</priority></url>`).join('\n')}
 </urlset>

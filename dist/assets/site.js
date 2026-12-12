@@ -4,13 +4,41 @@ document.head.appendChild(fontStyle);
 
 const button=document.querySelector('.lang');
 let language=localStorage.getItem('dm-lang')||'es';
+const accessibilityLabels = {
+  'Inicio':'Home', 'Navegación principal':'Main navigation', 'Cambiar idioma':'Change language',
+  'Formación y experiencia':'Training and experience', 'Reseña anterior':'Previous review',
+  'Siguiente reseña':'Next review', 'Cerrar':'Close',
+  'Abrir Daniel Medina - Cirugía Plástica en Google Maps':'Open Daniel Medina – Plastic Surgery in Google Maps'
+};
+const labelled = [...document.querySelectorAll('[aria-label]')].map(el=>[el,el.ariaLabel]);
+const whatsappLinks = [...document.querySelectorAll('a[href^="https://wa.me/"][href*="text="]')].map(el=>[el,el.href]);
 function applyLanguage(){
+  for(const [el,label] of labelled){
+    if(accessibilityLabels[label])el.ariaLabel=language==='en'?accessibilityLabels[label]:label;
+  }
+  for(const [el,href] of whatsappLinks){
+    const url=new URL(href);
+    const subject=url.searchParams.get('text').includes('procedimiento')?'a procedure':'a consultation';
+    if(language==='en')url.searchParams.set('text',`Hello, I would like information about ${subject} with Dr. Daniel Medina.`);
+    el.href=url.href;
+  }
   document.documentElement.lang=language;
   document.querySelectorAll('[data-es]').forEach(el=>{el.textContent=el.dataset[language]});
+  document.querySelectorAll('.review-more').forEach(updateReviewLabel);
+  document.querySelectorAll('.review-google').forEach(icon=>{
+    const label=language==='es'?'Publicado en Google':'Posted on Google';
+    icon.setAttribute('aria-label',label);
+    const tip=icon.querySelector('.review-google-tooltip');
+    if(tip)tip.textContent=label;
+  });
   button?.querySelectorAll('span').forEach((el,i)=>el.classList.toggle('active',(language==='es'&&i===0)||(language==='en'&&i===1)));
 }
 button?.addEventListener('click',()=>{language=language==='es'?'en':'es';localStorage.setItem('dm-lang',language);applyLanguage()});
 applyLanguage();
+window.addEventListener('pageshow',()=>{
+  language=localStorage.getItem('dm-lang')||'es';
+  applyLanguage();
+});
 
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
@@ -150,6 +178,11 @@ modal?.querySelector('.modal-gallery')?.addEventListener('click',event=>{
 
 const next=document.querySelector('.review-next'),prev=document.querySelector('.review-prev');
 
+function updateReviewLabel(button){
+  const expanded=button.getAttribute('aria-expanded')==='true';
+  button.textContent=language==='es'?(expanded?'Ver menos':'Ver más'):(expanded?'Read less':'Read more');
+}
+
 // Keep long reviews compact while preserving their complete original text.
 document.querySelectorAll('.review-slide>p').forEach(text=>{
   if(text.textContent.trim().length<260)return;
@@ -157,12 +190,12 @@ document.querySelectorAll('.review-slide>p').forEach(text=>{
   const more=document.createElement('button');
   more.type='button';
   more.className='review-more';
-  more.textContent=language==='es'?'Ver más':'Read more';
+  updateReviewLabel(more);
   more.setAttribute('aria-expanded','false');
   more.addEventListener('click',()=>{
     const expanded=text.classList.toggle('expanded');
-    more.textContent=expanded?(language==='es'?'Ver menos':'Read less'):(language==='es'?'Ver más':'Read more');
     more.setAttribute('aria-expanded',String(expanded));
+    updateReviewLabel(more);
   });
   text.insertAdjacentElement('afterend',more);
 });
@@ -231,88 +264,9 @@ document.querySelectorAll('.procedure-links li').forEach((item,index)=>{
   item.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProcedure(slug)}});
 });
 
-// Diploma and career gallery.
-const diplomaModal=document.querySelector('#diploma-modal');
-const diplomaViewport=diplomaModal?.querySelector('.diploma-viewport');
-const diplomaSlides=[...(diplomaModal?.querySelectorAll('.diploma-slide')||[])];
-const diplomaDots=[...(diplomaModal?.querySelectorAll('.diploma-dot')||[])];
-const diplomaTrack=diplomaModal?.querySelector('.diploma-track');
-if(diplomaTrack&&diplomaSlides.length>1){
-  const lastClone=diplomaSlides.at(-1).cloneNode(true);
-  const firstClone=diplomaSlides[0].cloneNode(true);
-  lastClone.dataset.clone='last';
-  firstClone.dataset.clone='first';
-  lastClone.setAttribute('aria-hidden','true');
-  firstClone.setAttribute('aria-hidden','true');
-  diplomaTrack.prepend(lastClone);
-  diplomaTrack.append(firstClone);
-}
-const diplomaPhysicalSlides=[...(diplomaTrack?.querySelectorAll('.diploma-slide')||[])];
-let diplomaIndex=0;
-let diplomaAnimationFrame=0;
-let diplomaSettleTimer=0;
-function setDiplomaState(index){
-  diplomaIndex=(index+diplomaSlides.length)%diplomaSlides.length;
-  diplomaDots.forEach((dot,i)=>{dot.classList.toggle('active',i===diplomaIndex);dot.toggleAttribute('aria-current',i===diplomaIndex)});
-  diplomaModal.querySelector('#diploma-counter').textContent=`${diplomaIndex+1} / ${diplomaSlides.length}`;
-  const description=diplomaModal.querySelector('#diploma-description');
-  if(description)description.textContent=diplomaSlides[diplomaIndex]?.dataset[language==='es'?'titleEs':'titleEn']||'';
-}
-function showDiploma(index,behavior='quick'){
-  if(!diplomaViewport||!diplomaSlides.length)return;
-  const nextIndex=(index+diplomaSlides.length)%diplomaSlides.length;
-  setDiplomaState(nextIndex);
-  const physicalIndex=index<0?0:index>=diplomaSlides.length?diplomaPhysicalSlides.length-1:nextIndex+1;
-  const destination=diplomaPhysicalSlides[physicalIndex].offsetLeft;
-  cancelAnimationFrame(diplomaAnimationFrame);
-  if(behavior==='auto'||matchMedia('(prefers-reduced-motion: reduce)').matches){diplomaViewport.scrollLeft=destination;return}
-  const start=diplomaViewport.scrollLeft;
-  const distance=destination-start;
-  const started=performance.now();
-  const duration=180;
-  const animate=now=>{
-    const progress=Math.min(1,(now-started)/duration);
-    const eased=1-Math.pow(1-progress,3);
-    diplomaViewport.scrollLeft=start+distance*eased;
-    if(progress<1)diplomaAnimationFrame=requestAnimationFrame(animate);
-    else settleDiplomaLoop();
-  };
-  diplomaAnimationFrame=requestAnimationFrame(animate);
-}
-function settleDiplomaLoop(){
-  if(!diplomaViewport||diplomaPhysicalSlides.length<3)return;
-  const center=diplomaViewport.scrollLeft+diplomaViewport.clientWidth/2;
-  let nearest=0;
-  diplomaPhysicalSlides.forEach((slide,index)=>{if(Math.abs(slide.offsetLeft+slide.clientWidth/2-center)<Math.abs(diplomaPhysicalSlides[nearest].offsetLeft+diplomaPhysicalSlides[nearest].clientWidth/2-center))nearest=index});
-  if(nearest===0)diplomaViewport.scrollLeft=diplomaPhysicalSlides[diplomaSlides.length].offsetLeft;
-  else if(nearest===diplomaPhysicalSlides.length-1)diplomaViewport.scrollLeft=diplomaPhysicalSlides[1].offsetLeft;
-}
-function openDiplomas(index=0){if(!diplomaModal)return;diplomaModal.showModal();document.body.style.overflow='hidden';requestAnimationFrame(()=>showDiploma(index,'auto'))}
-document.querySelectorAll('[data-gallery-index]').forEach(trigger=>trigger.addEventListener('click',()=>openDiplomas(Number(trigger.dataset.galleryIndex)||0)));
-diplomaModal?.querySelector('.diploma-prev')?.addEventListener('click',()=>showDiploma(diplomaIndex-1));
-diplomaModal?.querySelector('.diploma-next')?.addEventListener('click',()=>showDiploma(diplomaIndex+1));
-diplomaDots.forEach((dot,index)=>dot.addEventListener('click',()=>showDiploma(index)));
-// Reuse each image as a soft backdrop so all aspect ratios feel intentional.
-diplomaPhysicalSlides.forEach(slide=>{
-  const image=slide.querySelector('img');
-  if(image)slide.style.setProperty('--slide-image',`url("${image.getAttribute('src')}")`);
+document.querySelectorAll('[data-gallery-index]').forEach(trigger=>{
+  trigger.addEventListener('click',()=>location.assign('trayectoria.html#'+trigger.dataset.galleryIndex));
 });
-let diplomaScrollFrame;
-diplomaViewport?.addEventListener('scroll',()=>{
-  cancelAnimationFrame(diplomaScrollFrame);
-  clearTimeout(diplomaSettleTimer);
-  diplomaScrollFrame=requestAnimationFrame(()=>{
-    const center=diplomaViewport.scrollLeft+diplomaViewport.clientWidth/2;
-    let nearest=0;
-    diplomaPhysicalSlides.forEach((slide,index)=>{if(Math.abs(slide.offsetLeft+slide.clientWidth/2-center)<Math.abs(diplomaPhysicalSlides[nearest].offsetLeft+diplomaPhysicalSlides[nearest].clientWidth/2-center))nearest=index});
-    setDiplomaState((nearest-1+diplomaSlides.length)%diplomaSlides.length);
-  });
-  diplomaSettleTimer=setTimeout(settleDiplomaLoop,90);
-},{passive:true});
-diplomaViewport?.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();showDiploma(diplomaIndex-1)}if(e.key==='ArrowRight'){e.preventDefault();showDiploma(diplomaIndex+1)}});
-diplomaModal?.querySelector('.diploma-close')?.addEventListener('click',()=>diplomaModal.close());
-diplomaModal?.addEventListener('click',e=>{if(e.target===diplomaModal)diplomaModal.close()});
-diplomaModal?.addEventListener('close',()=>{document.body.style.overflow=''});
 
 // Reviews use a true horizontal carousel: arrows, autoplay and touch scrolling.
 const reviewTrack=document.querySelector('.review-track');
