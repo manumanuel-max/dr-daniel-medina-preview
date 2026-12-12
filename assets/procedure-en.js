@@ -1,4 +1,6 @@
 const procedureEnglish = {
+  "Antes": "Before",
+  "Después": "After",
   "Dr. Daniel Medina, Cirugía Plástica": "Dr. Daniel Medina, Plastic Surgery",
   "Navegación del procedimiento": "Procedure navigation",
   "Procedimiento": "Procedure",
